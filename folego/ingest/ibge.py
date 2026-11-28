@@ -87,10 +87,9 @@ def _health_regions(raw: Path, *, refresh: bool) -> dict:
     staging = raw / "health-pages.tmp"
     shutil.rmtree(staging, ignore_errors=True)
     pages = []
-    # The API treats `offset` as a page index, not a record offset (offset=1 with
-    # limit=500 starts at record 500); record offsets broke the daily audit in Nov 2026.
+    step = _offset_step(staging)
     for page_number in range(MAX_HEALTH_PAGES):
-        url = f"{HEALTH_URL}?limit={HEALTH_PAGE_SIZE}&offset={page_number}"
+        url = f"{HEALTH_URL}?limit={HEALTH_PAGE_SIZE}&offset={page_number * step}"
         page = _read_page(cached_download(url, staging / f"page-{page_number}.json", refresh=True))
         if not page:
             break
@@ -99,11 +98,38 @@ def _health_regions(raw: Path, *, refresh: bool) -> dict:
         health = _index_health_pages(pages)
     else:
         raise ValueError("Unexpected pagination; refusing partial lookup")
+    # A full last page means the empty one after it was not the end: the API most likely
+    # changed its offset semantics mid-run, which would silently truncate the lookup.
+    if pages and len(pages[-1]) == HEALTH_PAGE_SIZE:
+        raise ValueError("Ministry of Health pages ended on a full page; refusing partial lookup")
     health = _index_health_pages(pages)
-    (staging / "complete.json").write_text(json.dumps({"pages": len(pages)}))
+    (staging / "complete.json").write_text(json.dumps({"pages": len(pages), "offset_step": step}))
     shutil.rmtree(pages_dir, ignore_errors=True)
     staging.rename(pages_dir)
     return health
+
+
+def _offset_step(staging: Path) -> int:
+    """How far `offset` moves per page: 1 when it is a page index, the page size for records.
+
+    The API has switched between the two, so each refresh probes it instead of assuming.
+    """
+    first, second = (
+        _read_page(
+            cached_download(
+                f"{HEALTH_URL}?limit={HEALTH_PAGE_SIZE}&offset={offset}",
+                staging / f"probe-{offset}.json",
+                refresh=True,
+            )
+        )
+        for offset in (0, 1)
+    )
+    for probe in staging.glob("probe-*"):
+        probe.unlink()
+    if len(first) > 1 and second and second[0] == first[1]:
+        return HEALTH_PAGE_SIZE
+    # Anything else is read as a page index; overlapping pages still fail below.
+    return 1
 
 
 def _read_page(path: Path) -> list:
