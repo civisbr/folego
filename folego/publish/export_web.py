@@ -101,26 +101,38 @@ def _commit(report: dict) -> str:
     return commit
 
 
-def export_study(era5: Path, merra2: Path, spec6: Path, output: Path) -> dict:
-    """Pooled relative risks only: no counts, no region-level estimates."""
+def export_study(
+    era5: Path, output: Path, *, merra2: Path | None = None, spec6: Path | None = None
+) -> dict:
+    """Pooled relative risks only: no counts, no region-level estimates.
+
+    The MERRA-2 and version 6 comparisons are optional, but only as a pair: the page
+    contrasts them with each other on the same panel.
+    """
+    if (merra2 is None) != (spec6 is None):
+        raise ValueError("The MERRA-2 and version 6 comparisons go together")
     main = _pooled(era5, "ERA5", 7)
-    alternative = _pooled(merra2, "MERRA-2", 7)
-    previous = _pooled(spec6, "MERRA-2", 6)
-    reports = (main, alternative, previous)
-    if not main["regions"] == alternative["regions"] == previous["regions"]:
+    compared = []
+    if merra2 is not None:
+        compared = [
+            ("merra2", merra2, _pooled(merra2, "MERRA-2", 7)),
+            ("spec6", spec6, _pooled(spec6, "MERRA-2", 6)),
+        ]
+    reports = (main, *(r for _, _, r in compared))
+    if len({json.dumps(r["regions"]) for r in reports}) != 1:
         raise ValueError("Pooled reports cover different regions")
     for field in ("exposure_source", "basis"):
         if len({json.dumps(r.get(field), sort_keys=True) for r in reports}) != 1:
             raise ValueError(f"Pooled reports differ in {field}")
     # The page compares versions 6 and 7 on the same panel.
-    if alternative["panel_sha256"] != previous["panel_sha256"]:
+    if compared and compared[0][2]["panel_sha256"] != compared[1][2]["panel_sha256"]:
         raise ValueError("Versions 6 and 7 were pooled from different panels")
     keys = [{(r["outcome"], r["age_group"]) for r in report["results"]} for report in reports]
-    if not keys[0] == keys[1] == keys[2]:
+    if any(k != keys[0] for k in keys):
         raise ValueError("Pooled reports differ in strata")
     by_stratum = {
         name: {(r["outcome"], r["age_group"]): r for r in report["results"]}
-        for name, report in (("merra2", alternative), ("spec6", previous))
+        for name, _, report in compared
     }
     strata = []
     for result in main["results"]:
@@ -131,7 +143,8 @@ def export_study(era5: Path, merra2: Path, spec6: Path, output: Path) -> dict:
         entry = {"outcome": key[0], "age_group": key[1]}
         for field, name in STUDY_EFFECTS.items():
             entry[name] = _summary(result.get(field) or {})
-        for name, results in by_stratum.items():
+        for name in ("merra2", "spec6"):
+            results = by_stratum.get(name, {})
             entry[name] = _summary((results.get(key) or {}).get("effect") or {})
         strata.append(entry)
     basis = main["basis"]
@@ -164,11 +177,7 @@ def export_study(era5: Path, merra2: Path, spec6: Path, output: Path) -> dict:
                 "model_spec_version": report["model_spec_version"],
                 "generated_at": report["generated_at"],
             }
-            for role, path, report in (
-                ("main", era5, main),
-                ("merra2", merra2, alternative),
-                ("spec6", spec6, previous),
-            )
+            for role, path, report in (("main", era5, main), *compared)
         ],
         "strata": strata,
     }

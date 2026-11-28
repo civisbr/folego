@@ -25,7 +25,7 @@ function sorted(strata) {
   );
 }
 
-function forest(rows, step) {
+function forest(rows, step, compared) {
   const W = 760,
     L = 250,
     R = 24,
@@ -83,7 +83,10 @@ function forest(rows, step) {
   }
   s += `<text x="${L - 10}" y="${top - 12}" class="study-tick" text-anchor="end">RR ERA5</text>`;
   s += `<text x="${L + (W - L - R) / 2}" y="${H - 4}" class="study-tick" text-anchor="middle">RR para +${step} µg/m³ (escala log)</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Riscos relativos combinados por desfecho e idade, com meteorologia ERA5 e MERRA-2">${grid}${s}</svg>`;
+  const label = compared
+    ? "Riscos relativos combinados por desfecho e idade, com meteorologia ERA5 e MERRA-2"
+    : "Riscos relativos combinados por desfecho e idade";
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${grid}${s}</svg>`;
 }
 
 function sensitivity(rows) {
@@ -151,6 +154,8 @@ export function renderStudy(study) {
     ? "todas as regiões geradas sem alterações locais no código."
     : "todas as regiões geradas sem alterações locais em arquivos versionados.";
   const rows = sorted(study.strata);
+  // The national pool has no MERRA-2 or version 6 runs; their sections are left out.
+  const compared = rows.some((r) => r.merra2 && r.spec6);
   const find = (o, a) =>
     rows.find((r) => r.outcome === o && r.age_group === a)?.main;
   const headline = [
@@ -174,20 +179,29 @@ export function renderStudy(study) {
   document.getElementById("study-body").innerHTML =
     `<div class="study-headline">${headline}</div>
     <h2>Risco relativo por desfecho e idade</h2>
-    <p>Risco relativo (RR) combinado com intervalo de 95%. À direita da linha 1, mais internações com mais PM2,5. A meteorologia do modelo vem do ERA5 (quadrado) ou do MERRA-2 (círculo); o PM2,5 é sempre do CAMS. As duas fontes levam ao mesmo resultado.</p>
-    <p class="study-legend"><span><i class="study-key study-key-era5"></i>ERA5</span><span><i class="study-key study-key-merra2"></i>MERRA-2</span></p>
-    <div class="study-scroll" tabindex="0" role="region" aria-label="Gráfico de RR por desfecho">${forest(rows, step)}</div>
+    ${
+      compared
+        ? `<p>Risco relativo (RR) combinado com intervalo de 95%. À direita da linha 1, mais internações com mais PM2,5. A meteorologia do modelo vem do ERA5 (quadrado) ou do MERRA-2 (círculo); o PM2,5 é sempre do CAMS. As duas fontes levam ao mesmo resultado.</p>
+    <p class="study-legend"><span><i class="study-key study-key-era5"></i>ERA5</span><span><i class="study-key study-key-merra2"></i>MERRA-2</span></p>`
+        : `<p>Risco relativo (RR) combinado com intervalo de 95%. À direita da linha 1, mais internações com mais PM2,5. Meteorologia do ERA5, PM2,5 do CAMS.</p>`
+    }
+    <div class="study-scroll" tabindex="0" role="region" aria-label="Gráfico de RR por desfecho">${forest(rows, step, compared)}</div>
     <h2>O resultado resiste às sensibilidades</h2>
     <p>Mesmo efeito com erro padrão robusto à autocorrelação (Newey-West, 7 defasagens) e com ajuste pelas internações do dia anterior. I² mede a heterogeneidade entre regiões. Em verde, intervalos que não incluem 1.</p>
     <div class="study-scroll" tabindex="0" role="region" aria-label="Tabela de sensibilidades"><table class="study-table"><caption class="sr-only">Sensibilidades do RR combinado, meteorologia ERA5</caption><thead><tr><th scope="col">Desfecho</th><th scope="col">Regiões</th><th scope="col">RR (IC 95%)</th><th scope="col">Erro robusto (HAC)</th><th scope="col">Desfecho defasado</th><th scope="col">I²</th></tr></thead><tbody>${sensitivity(rows)}</tbody></table></div>
-    <h2>Por que o modelo mudou</h2>
+    ${
+      compared
+        ? `<h2>Por que o modelo mudou</h2>
     <p>Na versão 6, o modelo só via o clima do próprio dia. Lesões de idosos, que não deveriam responder à poluição, saíam com RR abaixo de 1, como se o PM2,5 protegesse. Na versão 7 entram as médias de temperatura dos dias 1–7 e 8–21 anteriores e de umidade dos dias 1–7: o controle negativo voltou ao nulo e o efeito respiratório cresceu.</p>
     <div class="study-shift">${shift(rows)}</div>
-    <p class="study-muted">Versão 6 em cinza, versão 7 em laranja; ambas com meteorologia do MERRA-2, no mesmo painel de ${study.regions} regiões.</p>
+    <p class="study-muted">Versão 6 em cinza, versão 7 em laranja; ambas com meteorologia do MERRA-2, no mesmo painel de ${study.regions} regiões.</p>`
+        : ""
+    }
     <h2>Limites</h2>
     <ul>
       <li>Resultado de pesquisa: as estimativas não passaram por validação externa e não servem para decisão clínica ou regulatória.</li>
-      <li>As ${study.regions} regiões são um subconjunto das regiões de saúde do país; o resultado não vale automaticamente para as demais.</li>
+      <li>Entram as ${study.regions} regiões em que o estudo pôde estimar o efeito; regiões onde o PM2,5 quase nunca passa de ${fmt(study.contrast_ug_m3[0])} µg/m³ foram recusadas, e o resultado não vale automaticamente para elas.</li>
+      <li>Prever internações com o PM2,5 não funcionou: em testes com dados de 2019 a 2025, o modelo com PM2,5, observado ou previsto, errou o mesmo que sem ele. O efeito é pequeno diante da variação diária das internações.</li>
       <li>O PM2,5 vem de reanálise ponderada pela população, não de estação de medição. Erro de exposição tende a puxar o RR para 1.</li>
       <li>Há autocorrelação residual em cerca de metade dos estratos regionais, mas pequena; com erro robusto ou desfecho defasado, o RR combinado muda no máximo ${f3(maxShift)}.</li>
       <li>Asma em 60+ e circulatórias em 0–4 anos têm poucas internações; muitos estratos regionais foram recusados pelas regras de estabilidade.</li>

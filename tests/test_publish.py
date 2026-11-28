@@ -89,7 +89,9 @@ def test_export_study_keeps_only_pooled_estimates(tmp_path):
     from folego.publish.export_web import export_study
 
     paths = _write_pooled(tmp_path)
-    payload = export_study(paths["era5"], paths["merra2"], paths["spec6"], tmp_path / "s.json")
+    payload = export_study(
+        paths["era5"], tmp_path / "s.json", merra2=paths["merra2"], spec6=paths["spec6"]
+    )
     (stratum,) = payload["strata"]
     assert stratum["main"]["rr"] == 1.02 and stratum["merra2"]["rr"] == 1.01
     assert stratum["spec6"]["rr"] == 1.0 and stratum["lagged"] is None
@@ -138,7 +140,22 @@ def test_export_study_refuses_mismatched_or_dirty_reports(tmp_path, overrides, m
 
     paths = _write_pooled(tmp_path, **overrides)
     with pytest.raises(ValueError, match=message):
-        export_study(paths["era5"], paths["merra2"], paths["spec6"], tmp_path / "s.json")
+        export_study(
+            paths["era5"], tmp_path / "s.json", merra2=paths["merra2"], spec6=paths["spec6"]
+        )
+
+
+def test_export_study_without_comparisons(tmp_path):
+    from folego.publish.export_web import export_study
+
+    paths = _write_pooled(tmp_path)
+    payload = export_study(paths["era5"], tmp_path / "s.json")
+    (stratum,) = payload["strata"]
+    assert stratum["main"]["rr"] == 1.02
+    assert stratum["merra2"] is None and stratum["spec6"] is None
+    assert [s["role"] for s in payload["sources"]] == ["main"]
+    with pytest.raises(ValueError, match="go together"):
+        export_study(paths["era5"], tmp_path / "s.json", merra2=paths["merra2"])
 
 
 def test_published_study_matches_committed_evidence(tmp_path):
@@ -148,12 +165,7 @@ def test_published_study_matches_committed_evidence(tmp_path):
 
     evidence = Path("docs/evidence")
     fresh = tmp_path / "study.json"
-    export_study(
-        evidence / "smoke-cams-era5-knots15_35-spec7.json",
-        evidence / "smoke-cams-knots15_35-spec7.json",
-        evidence / "smoke-cams-knots15_35-spec6.json",
-        fresh,
-    )
+    export_study(evidence / "national-cams-era5-knots15_35-spec7.json", fresh)
     # Fails when the evidence changed and `folego export-study` was not rerun.
     assert fresh.read_text() == Path("web/public/data/study.json").read_text()
 

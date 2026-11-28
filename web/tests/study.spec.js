@@ -16,9 +16,12 @@ test("study page shows pooled results from real data", async ({ page }) => {
   await expect(page.locator(".study-headline strong").first()).toHaveText(
     /^\+\d,\d%$/,
   );
-  await expect(page.locator(".study-scroll svg rect")).toHaveCount(strata);
+  await expect(page.locator(".study-scroll svg rect")).toHaveCount(
+    study.strata.filter((s) => s.main).length,
+  );
   await expect(page.locator(".study-table tbody tr")).toHaveCount(strata);
-  await expect(page.locator(".study-shift-row")).toHaveCount(6);
+  const compared = study.strata.some((s) => s.merra2 && s.spec6);
+  await expect(page.locator(".study-shift-row")).toHaveCount(compared ? 6 : 0);
   await expect(page).toHaveTitle("Estudo PM2,5 · Fôlego");
   await page
     .getByRole("navigation")
