@@ -968,7 +968,9 @@ dialog h2 {
     width: 100%;
     justify-content: space-between;
     margin-left: 0;
-    gap: 15px;
+    /* Six links do not fit one row on narrow phones with wider fonts. */
+    flex-wrap: wrap;
+    gap: 0 15px;
   }
   nav a {
     font-size: 13px;
