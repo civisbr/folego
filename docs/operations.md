@@ -40,6 +40,24 @@ Limitações: as fronteiras vêm da malha simplificada das regiões; pedidos fut
 
 Atribuição: WorldPop (www.worldpop.org), School of Geography and Environmental Science, University of Southampton — Population Counts, Unconstrained individual countries 2000-2020 (1 km), Brasil, 2020 ([hub.worldpop.org](https://hub.worldpop.org/Global1_2000-2020)). Confirmar o DOI do recorte nacional antes de citar em publicação.
 
+## Previsão diária de PM2,5
+
+```sh
+uv run --extra climate folego pm25-forecast --date AAAA-MM-DD
+```
+
+Baixa do ADS a rodada das 00 UTC da data (passos de 3 a 120 h, mesma área do pedido nacional), agrega como `forecast-exposure` e grava `web/public/data/pm25-forecast.json`: as datas dos dias 0–4 e, por região, os cinco valores diários em µg/m³ com uma casa decimal, marcados `mode: research`, com o SHA-256 do arquivo do ADS e o encaixe de Noronha. Recusa a rodada se faltar algum dia ou região ou houver valor não finito; o arquivo anterior fica intacto.
+
+O workflow `pm25.yml` roda às 12h30 e às 18h30 UTC (a segunda é repescagem e pula se a rodada do dia já foi publicada; o disparo manual aceita `force` para publicar de novo), só a partir da `main`. São três jobs:
+
+- `build`, só com leitura, recebe o segredo `ADS_API_KEY`, roda `folego pm25-forecast` e entrega o JSON como artefato (retido 90 dias). `~/.cdsapirc` é gravado com permissão 600 e apagado ao fim, mesmo em falha.
+- `publish` tem permissão de escrita, mas não recebe o segredo nem instala dependências. Confere o JSON com a biblioteca padrão (data de emissão, 5 dias, as mesmas regiões do `regions.geojson`, valores entre 0 e 1.000 µg/m³), recusa o commit se qualquer outro arquivo mudou, faz commit na `main` como `github-actions[bot]` com o link da execução e dispara `ci.yml`, porque pushes feitos com o token do workflow não iniciam outros workflows.
+- `alert` abre uma issue “Daily PM2.5 forecast failed”, ou comenta na que estiver aberta, quando um dos dois falha. Feche-a quando a publicação voltar.
+
+O segredo é a chave pessoal de uma conta ADS que aceitou a licença do dataset de previsões. Quem o cadastrou é o responsável por ele: para trocar de dono ou rotacionar, gere uma chave nova no perfil do ADS, atualize o segredo e revogue a antiga. O raster WorldPop fica em cache do Actions, com o hash fixado na chave do cache, e é conferido por esse hash antes do uso. Com a chave revogada ou a fila do ADS acima de 5 horas, a execução falha e o site segue mostrando a última rodada publicada, com aviso quando ela tem mais de um dia.
+
+A `main` não tem proteção de branch; o job de escrita confia nisso para o push. Se a proteção for ativada, o bot precisa de uma exceção limitada a esse arquivo, ou o JSON passa a ser publicado fora do Git.
+
 ## Meteorologia, IPCA e feriados
 
 ```sh

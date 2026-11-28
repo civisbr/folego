@@ -1258,6 +1258,10 @@ path.study-merra2 {
   color: var(--green);
   font-weight: 700;
 }
+.study-table .pm25-above {
+  color: #b5470b;
+  font-weight: 700;
+}
 .study-shift {
   display: grid;
   gap: 10px;

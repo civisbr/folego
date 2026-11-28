@@ -23,6 +23,12 @@ def study_suffix(meteorology: str, pm25: str, exposure: str, knots=None) -> str:
     return suffix
 
 
+def _iso_date(text: str):
+    from datetime import date
+
+    return date.fromisoformat(text)
+
+
 def main():
     parser = argparse.ArgumentParser(prog="folego")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -115,6 +121,16 @@ def main():
     forecast_exposure.add_argument(
         "--output", type=Path, default=Path("data/marts/exposure/pm25-forecast-daily.parquet")
     )
+    pm25_forecast = commands.add_parser(
+        "pm25-forecast", help="Publicar no site a previsão CAMS de PM2,5 do dia por região"
+    )
+    pm25_forecast.add_argument("--date", type=_iso_date, required=True)
+    pm25_forecast.add_argument(
+        "--regions", type=Path, default=Path("web/public/data/regions.geojson")
+    )
+    pm25_forecast.add_argument(
+        "--output", type=Path, default=Path("web/public/data/pm25-forecast.json")
+    )
     fires = commands.add_parser("fires", help="Focos de queimada FIRMS VIIRS por região e dia")
     fires.add_argument("--start", default="2012-01-20")
     fires.add_argument("--end", default="2025-12-31")
@@ -204,14 +220,12 @@ def main():
     )
     evidence = Path("docs/evidence")
     study_page.add_argument(
-        "--era5", type=Path, default=evidence / "smoke-cams-era5-knots15_35-spec7.json"
+        "--era5", type=Path, default=evidence / "national-cams-era5-knots15_35-spec7.json"
     )
     study_page.add_argument(
-        "--merra2", type=Path, default=evidence / "smoke-cams-knots15_35-spec7.json"
+        "--merra2", type=Path, help="Comparação com meteorologia MERRA-2 (junto com --spec6)"
     )
-    study_page.add_argument(
-        "--spec6", type=Path, default=evidence / "smoke-cams-knots15_35-spec6.json"
-    )
+    study_page.add_argument("--spec6", type=Path, help="Comparação com a versão 6 do modelo")
     study_page.add_argument("--output", type=Path, default=Path("web/public/data/study.json"))
     forecast = commands.add_parser(
         "forecast", help="Previsão de pesquisa a partir de painéis privados preparados"
@@ -609,6 +623,29 @@ def main():
             f"{series.height} linhas, {series['health_region_code'].n_unique()} regiões: "
             f"{args.output}"
         )
+    elif args.command == "pm25-forecast":
+        import zipfile
+
+        from .ingest.worldpop import WORLDPOP_ATTRIBUTION, download_worldpop
+        from .publish.pm25_forecast import publish_pm25_forecast
+
+        os.umask(0o077)
+        try:
+            payload = publish_pm25_forecast(
+                args.date,
+                download_worldpop(),
+                args.regions,
+                args.output,
+                attribution=(WORLDPOP_ATTRIBUTION,),
+            )
+        except OSError as error:
+            reason = error.strerror or str(error)
+            parser.exit(2, f"Falha de E/S em {repr(error.filename)[:200]}: {reason}\n")
+        except (ValueError, KeyError, zipfile.BadZipFile) as error:
+            parser.exit(2, f"Previsão inválida: {repr(str(error))[:300]}\n")
+        print(
+            f"{len(payload['regions'])} regiões da rodada de {payload['issued_on']}: {args.output}"
+        )
     elif args.command == "forecast-exposure":
         import zipfile
 
@@ -725,7 +762,7 @@ def main():
         from .publish.export_web import export_study
 
         try:
-            payload = export_study(args.era5, args.merra2, args.spec6, args.output)
+            payload = export_study(args.era5, args.output, merra2=args.merra2, spec6=args.spec6)
         except (OSError, ValueError, KeyError, TypeError) as error:
             parser.exit(2, f"Não foi possível exportar o estudo: {error}\n")
         print(json.dumps({"regions": payload["regions"], "strata": len(payload["strata"])}))
