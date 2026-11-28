@@ -1,0 +1,3728 @@
+{
+  "generated_at": "2026-11-28T15:00:23.118406+00:00",
+  "software": {
+    "pyreaddbc": "2.0.4",
+    "dbfread": "2.0.7",
+    "polars": "2.1.0",
+    "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+    "git_dirty": false,
+    "git_dirty_includes_untracked": true
+  },
+  "mode": "research",
+  "validated": false,
+  "inputs": [
+    {
+      "region": "11001",
+      "path": "11001-forecast-backtest-knots15_35.json",
+      "sha256": "971ef2ba30408ec8643389b2e6255832a8e34c6a1828e3fec439cd1bfccc79a6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "11002",
+      "path": "11002-forecast-backtest-knots15_35.json",
+      "sha256": "65663bb2d24393ac147555f0d98e5a54838aade7b53f89719983e71e19d44dd1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "11003",
+      "path": "11003-forecast-backtest-knots15_35.json",
+      "sha256": "fdd0a22df669f80eac43bdbb4b52a359f648de5b1cc1baa92397a64c1bdbf021",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "11004",
+      "path": "11004-forecast-backtest-knots15_35.json",
+      "sha256": "5ba169f696ca7fdf6885049fb5e0bc8b690f73363af5533a477a30e77c52b6bc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "11005",
+      "path": "11005-forecast-backtest-knots15_35.json",
+      "sha256": "b23aa7656fa1a4e975aba6c81efc9e352ad11641f24eb8fb2517aa09f616ecd6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "11006",
+      "path": "11006-forecast-backtest-knots15_35.json",
+      "sha256": "877409ebd126dabc373941fa49b07fb9d6a7796fbdf72a3ce00d45be565587a9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "11007",
+      "path": "11007-forecast-backtest-knots15_35.json",
+      "sha256": "18e8664ff1312b57ef87fc04d6eb261812ea0f6f7c637fa993cd13e8e06dc70d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "12001",
+      "path": "12001-forecast-backtest-knots15_35.json",
+      "sha256": "ad8e0abc1274e04fae88a7af6317c4c04e1089a770aee09174e799fe59b5912c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "12002",
+      "path": "12002-forecast-backtest-knots15_35.json",
+      "sha256": "bc6f86b5c2cf8c864d401b403b1dc211b43215920ca6c532a7efb634eee1c624",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "12003",
+      "path": "12003-forecast-backtest-knots15_35.json",
+      "sha256": "60d30e4ff95caf2bab114181a6ccfa17713655b0f583231d6c0b1a0891b4cf40",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13001",
+      "path": "13001-forecast-backtest-knots15_35.json",
+      "sha256": "bddcea5b25f008fa434e831ebed53111776e9d826ff1880a75f37035c1a3c6a0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13002",
+      "path": "13002-forecast-backtest-knots15_35.json",
+      "sha256": "9d856d689c7e3728e946ec160fbb2e1017501afef0026dcf7ad3482ba5ce86b3",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13003",
+      "path": "13003-forecast-backtest-knots15_35.json",
+      "sha256": "483a80e9ec3a221c40c8069f43bc1ccd70b115f1e58ed60ffa71c892830be449",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13004",
+      "path": "13004-forecast-backtest-knots15_35.json",
+      "sha256": "98902b2ac9cde442da1f15f5fef75d0b2e5a058fb913f9d32c4eedf1d561314e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13005",
+      "path": "13005-forecast-backtest-knots15_35.json",
+      "sha256": "d7438b74d5f85f380b9c19babbb75efe2a5c341c4f3047db6434fe6355afa399",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13006",
+      "path": "13006-forecast-backtest-knots15_35.json",
+      "sha256": "3e17597b5872ee7f8027216883d5f05a0060483393c679e7de18a7f501ad349a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13007",
+      "path": "13007-forecast-backtest-knots15_35.json",
+      "sha256": "c19484a058ade5917812a8a5aed10ec9d61ec916ff0d0c43a5947cb41f5d9a3d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13008",
+      "path": "13008-forecast-backtest-knots15_35.json",
+      "sha256": "06a4a91985afe23bba3cb7b5681585a92c4ffc1125d101807b3a3892d61a2f41",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "13009",
+      "path": "13009-forecast-backtest-knots15_35.json",
+      "sha256": "68ce276124dcb4c2c9d6ae084bbe3053646fd1e446d4a1c84e615a1f93871fea",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "14001",
+      "path": "14001-forecast-backtest-knots15_35.json",
+      "sha256": "3a974499c613c784ab347c4ed68108caaeac95e3de996d1429b441f7679d1883",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "14002",
+      "path": "14002-forecast-backtest-knots15_35.json",
+      "sha256": "139af11ad257632ce2958f2143cf4cd6c62d24b68b8ca0bc51f4eac0d0488b79",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15001",
+      "path": "15001-forecast-backtest-knots15_35.json",
+      "sha256": "a5c85ff7e4558a04dbfe1081f0519e5583f347179adf472414c9948ca92c552b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15002",
+      "path": "15002-forecast-backtest-knots15_35.json",
+      "sha256": "3c420291d17090fd5f2c99bdccd257549fc9df444cdd088e5a427d3e8fcd901a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15003",
+      "path": "15003-forecast-backtest-knots15_35.json",
+      "sha256": "04941a6edf74d11621a3196fd2e87dced5433dd95a0ae34c8bc316204eec9b3a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15004",
+      "path": "15004-forecast-backtest-knots15_35.json",
+      "sha256": "d2145af8f5ff2d6de265f12af3bac1cec5e6a4bc82385a04ffd7256cad104115",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15006",
+      "path": "15006-forecast-backtest-knots15_35.json",
+      "sha256": "04ec41117841f2e15ea8b4d1226792b1ad888397e69add0dff7a62245ff2f7a1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15007",
+      "path": "15007-forecast-backtest-knots15_35.json",
+      "sha256": "46b957569d82a926cc30549b0749ebcb4f0bf7099402801934abf7190a48e2df",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15008",
+      "path": "15008-forecast-backtest-knots15_35.json",
+      "sha256": "dfe4a644b998dce329f3bf737d524567e554c0255043343ef8bcd47776861a03",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15009",
+      "path": "15009-forecast-backtest-knots15_35.json",
+      "sha256": "d629b611483745f4cdb42cf0b9fecadd4c683b6dd614ab3ad6826ead7c5f8a24",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15010",
+      "path": "15010-forecast-backtest-knots15_35.json",
+      "sha256": "10a3038fbdb7c22a9f434b17bfd68cf7293c03df544ed65e80ba23d90a884d58",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15011",
+      "path": "15011-forecast-backtest-knots15_35.json",
+      "sha256": "14cc2ffe8c07de695cca012cf1675ff5436b6382256a45a75f5a603ae11ae944",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15012",
+      "path": "15012-forecast-backtest-knots15_35.json",
+      "sha256": "7c5062f2190a89ba09e403a2d40b547f84508bc0537008584327d8c8849e5499",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15013",
+      "path": "15013-forecast-backtest-knots15_35.json",
+      "sha256": "59a564897945cc40f825273115c60ffcc4f580165e7f8d6f4364bdc474524162",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "15014",
+      "path": "15014-forecast-backtest-knots15_35.json",
+      "sha256": "7c63abc7a3b40367ec685a324364e84cbcd739dd8fac050c5d6023fb2be78a6c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "16001",
+      "path": "16001-forecast-backtest-knots15_35.json",
+      "sha256": "edfba3333135a283aad116bb8a86aff7f495c824ee8d4994c6773118d4568800",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "16002",
+      "path": "16002-forecast-backtest-knots15_35.json",
+      "sha256": "9bb43c26aa7ac333c2c560a6e62715208ba9048a224ebdfa695dd21981505119",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "16003",
+      "path": "16003-forecast-backtest-knots15_35.json",
+      "sha256": "d6465e3dba348b4a5e46c9db0b809927915b48fa7739fa21765093c6a06b2ef3",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17001",
+      "path": "17001-forecast-backtest-knots15_35.json",
+      "sha256": "3f8b7214943c6c8da795b2b8e0f39b01300c10cf593bba2a6bee89a181109d79",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17002",
+      "path": "17002-forecast-backtest-knots15_35.json",
+      "sha256": "ff1d3d011ac1572a139c425c22e43dea418e8a848d7cebd47e0c22a31a41ac79",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17003",
+      "path": "17003-forecast-backtest-knots15_35.json",
+      "sha256": "3e775623410e8dcb5829bdb1e42c456c81dc8488e36386c6a92ec36a3f6d7ead",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17004",
+      "path": "17004-forecast-backtest-knots15_35.json",
+      "sha256": "bebb3952866c5a3e99336af352dede04e97472ca57bd28ea92f8f4b3172ff559",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17005",
+      "path": "17005-forecast-backtest-knots15_35.json",
+      "sha256": "e9c46aeb46b461d9132f168e3f4a5586f4b2e4ef64fbbc51a1c319fce207606c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17006",
+      "path": "17006-forecast-backtest-knots15_35.json",
+      "sha256": "e3422ffa02ff88db65423c648be293192292fd9cfd4e015eb61bc147060732f8",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17007",
+      "path": "17007-forecast-backtest-knots15_35.json",
+      "sha256": "c7569a306623d05d6b39d9655486e8c06e315faaccb86aa6fce21e91fb57ad53",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "17008",
+      "path": "17008-forecast-backtest-knots15_35.json",
+      "sha256": "666294ca75ecda1d21f5e467b9f05e6d0c8e6757a9e7ee3cd033f97365f8acb7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21001",
+      "path": "21001-forecast-backtest-knots15_35.json",
+      "sha256": "1b7f6a255b6d82a8c23bd7b18e917ca5986d952d84a9edc903ebe1bf4561b70b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21002",
+      "path": "21002-forecast-backtest-knots15_35.json",
+      "sha256": "8cba17b885168dab025e9580baf17498411ee811234bbbcfbf63820291b70ce8",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21003",
+      "path": "21003-forecast-backtest-knots15_35.json",
+      "sha256": "1f1ebf8c257ca2e8b58e1440e9099fe9500d3b7db10053892d97fab16e4a67c5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21004",
+      "path": "21004-forecast-backtest-knots15_35.json",
+      "sha256": "abbfadbeddc88a4d5fa9623ee8c314c3c446a183b310d2f013ddebfafa76db8d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21005",
+      "path": "21005-forecast-backtest-knots15_35.json",
+      "sha256": "b61e01c6736644b95f2d2c54159d13a2fd36e9ff5a0d7fbde3ade149b199e092",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21006",
+      "path": "21006-forecast-backtest-knots15_35.json",
+      "sha256": "8c9b9b803155ab069d8649c1fbe81d3f54e2fc4bc1f900642c37928890691fe6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21007",
+      "path": "21007-forecast-backtest-knots15_35.json",
+      "sha256": "8ad46a4bd98c4142431e4638458b14e4e907ab9a3aa4b2d367e8ff0929c73ab5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21008",
+      "path": "21008-forecast-backtest-knots15_35.json",
+      "sha256": "46ac32db6bde228a7c7f24b6dc6b56e455c455de6178b321b62921169573a15f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21009",
+      "path": "21009-forecast-backtest-knots15_35.json",
+      "sha256": "1f54fa4453e16836d48d311e8f7b0f292721b9d2e6f102c475d9917dcb686950",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21010",
+      "path": "21010-forecast-backtest-knots15_35.json",
+      "sha256": "5888a704839dda27594b1659015e0540e94fac69e8e5bcdf63cdc7ef5dc78b9b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21011",
+      "path": "21011-forecast-backtest-knots15_35.json",
+      "sha256": "75584465603e712c57688ed49d1c1d5fd0714e604977b286ffc9763c7cc4e4f9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21012",
+      "path": "21012-forecast-backtest-knots15_35.json",
+      "sha256": "d27d0b336af02cdce28d7b802592d1922583644cec2051cf8628b36348ac8696",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21013",
+      "path": "21013-forecast-backtest-knots15_35.json",
+      "sha256": "5fa457987e257a813a0c1330e7dd5135c346d1c2ca42f197839f5ec9cbf80de1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21014",
+      "path": "21014-forecast-backtest-knots15_35.json",
+      "sha256": "ee8044221d0aef60ff913d5fee62a87729d0fd3bae6c926363e8a47912d7471e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21015",
+      "path": "21015-forecast-backtest-knots15_35.json",
+      "sha256": "41c2d9ff05a20f6b4ad3d4ccab791f4a082d45c9e161ce59990d16c99cd6aecb",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21016",
+      "path": "21016-forecast-backtest-knots15_35.json",
+      "sha256": "bf6511e82135bc5d51dbd1f93bd9165aca95a4587a443683adbb7c3c21571ace",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21017",
+      "path": "21017-forecast-backtest-knots15_35.json",
+      "sha256": "dbbffb384ece0d91b8273399aeb0bd61c737d23c910b7fdb273303b70227e209",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21018",
+      "path": "21018-forecast-backtest-knots15_35.json",
+      "sha256": "69a8909b28f9e5a0da1775964787a4d9f8d0082bcd443c1b96136e16c139d36d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "21019",
+      "path": "21019-forecast-backtest-knots15_35.json",
+      "sha256": "08996ec53c4344bc06da35281bfabfcb262bf3de04ae269a1f720b16babb1b22",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22001",
+      "path": "22001-forecast-backtest-knots15_35.json",
+      "sha256": "3dd49406200fc76ac32a0e8cc56b68f6dcfff7739b462c3ae76310d8e8ec61a9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22002",
+      "path": "22002-forecast-backtest-knots15_35.json",
+      "sha256": "1a2d43492e0472b5a0253548fa0aded2c8d4e2f53bcd0b35451094c6c75d13dd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22003",
+      "path": "22003-forecast-backtest-knots15_35.json",
+      "sha256": "1a30275d443639935763f091d39887c2b452f58b98d2606323ba3a3ea6c19c7f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22004",
+      "path": "22004-forecast-backtest-knots15_35.json",
+      "sha256": "40fb00d15d49ac182ae5f23c3d068b357482a579e77d616ef2970ec02515f17e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22005",
+      "path": "22005-forecast-backtest-knots15_35.json",
+      "sha256": "d52f473a49cdcf7824ab3755ac2d86970b726bc421f35950ec195aead94b1304",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22006",
+      "path": "22006-forecast-backtest-knots15_35.json",
+      "sha256": "3fcfd6b31f72e323cf081b2df8a1c6ab27cf1b372957780af45702f6acfbd268",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22007",
+      "path": "22007-forecast-backtest-knots15_35.json",
+      "sha256": "e40a481eef93880854f6e1a6ecda6e476cf88df978db2f0d9bb623d2f6eae8e2",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22008",
+      "path": "22008-forecast-backtest-knots15_35.json",
+      "sha256": "49805817145ffc72497d876f62c945f714ac776b7f6691d187609ac43584aaf4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22009",
+      "path": "22009-forecast-backtest-knots15_35.json",
+      "sha256": "921bb942553fade59962d196f3e5efec1fe12590397b6a270c56a2b1ef657a74",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22010",
+      "path": "22010-forecast-backtest-knots15_35.json",
+      "sha256": "103548576a9d9fe3de2a92544b2ac7cac26141979572f2d8284e8ba78ba68751",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22011",
+      "path": "22011-forecast-backtest-knots15_35.json",
+      "sha256": "e49bea79aa845f3fdfde3432517a7e8b1b8e85952eed7a09917fc1d2b5f3bb81",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "22012",
+      "path": "22012-forecast-backtest-knots15_35.json",
+      "sha256": "0f7da7f7bfb4bfd85481864ec7921c91f0ba7e29b86811b4cb34759482649546",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "23001",
+      "path": "23001-forecast-backtest-knots15_35.json",
+      "sha256": "56a67c0b28e985ff637e43087201392e3ef1d9c616028fd98a9041b3bbc5b456",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "23011",
+      "path": "23011-forecast-backtest-knots15_35.json",
+      "sha256": "87ee0bd0c513fabbdf119100a05dc3d07a20a256c444f18339b3f466400a568b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "23023",
+      "path": "23023-forecast-backtest-knots15_35.json",
+      "sha256": "3221e6e8a73c0d300fab07c5804bbd50df340ddd3a4a751ce33a311044e95192",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "23024",
+      "path": "23024-forecast-backtest-knots15_35.json",
+      "sha256": "be823bdfb90b0c54e5b8255dcd3d60ab9f4417aafe8348dd0cf1a4dc4cbafe88",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "23025",
+      "path": "23025-forecast-backtest-knots15_35.json",
+      "sha256": "dce42481c7030fcd3640dc1bb510b99d0020db4155a037884a332914cbe6e529",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24001",
+      "path": "24001-forecast-backtest-knots15_35.json",
+      "sha256": "cd4da808afc02176e0ed4a4503cd2e41d0e42c99abfb7679d745f4ef9c5afdd5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24002",
+      "path": "24002-forecast-backtest-knots15_35.json",
+      "sha256": "d5b67ddd6eca694b616a50668b75a2bbdf793b2013a5ad9dcd29f79f5d3bdc06",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24003",
+      "path": "24003-forecast-backtest-knots15_35.json",
+      "sha256": "306a187b0f397c3edf5d297364ed7405e851069817ca25179ce8833fbb0dca21",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24004",
+      "path": "24004-forecast-backtest-knots15_35.json",
+      "sha256": "6586547cc03d0f3bb6fe66024cdc06535f122293e8bad083342b137672aceb15",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24005",
+      "path": "24005-forecast-backtest-knots15_35.json",
+      "sha256": "0330238e87b6ade95ff3883ea7e51aef471d56d3701b0c5156f55fae7d6e8ce5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24006",
+      "path": "24006-forecast-backtest-knots15_35.json",
+      "sha256": "025b89de97c50465fe7cfbebb995accc13c17f6f3ff59031d1ae9fc74e5f5c7d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24007",
+      "path": "24007-forecast-backtest-knots15_35.json",
+      "sha256": "e4988b6498c021a04e04d5a98b2693f3f83e9bbda43f25b276bfa4ac647c0526",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "24008",
+      "path": "24008-forecast-backtest-knots15_35.json",
+      "sha256": "ca2aef4cb7382569a84344edbafdd3ea51841d28ee6c6497755d9a7c107646b0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25001",
+      "path": "25001-forecast-backtest-knots15_35.json",
+      "sha256": "2727ca546cf53d45bf2a2fd85b1eb177c92d94b6000d9203211a1fc36c535899",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25002",
+      "path": "25002-forecast-backtest-knots15_35.json",
+      "sha256": "01654181306ba80fc4992f058f24620ac684dcb6930bfc7e179499f79ae6bc60",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25003",
+      "path": "25003-forecast-backtest-knots15_35.json",
+      "sha256": "81f47e7ac92eeff9276117a7223e621dd0cbe10c8c465cc2761653b3c34e05c6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25004",
+      "path": "25004-forecast-backtest-knots15_35.json",
+      "sha256": "99bd6f632bbc905c84eaa1ebe3b6ab10eee4ea4b29619b0a916a73d8d637c775",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25006",
+      "path": "25006-forecast-backtest-knots15_35.json",
+      "sha256": "d179bb1405ee4bec74180f8a82293ae19e14198ec8af0c31202fd1719de48a21",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25007",
+      "path": "25007-forecast-backtest-knots15_35.json",
+      "sha256": "422c8d1b237e6c588b0fdf8678e1b8ae52806ccf6b5e0bc6145ac5387d6cfe17",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25008",
+      "path": "25008-forecast-backtest-knots15_35.json",
+      "sha256": "a4b166e402f65aacb050933ef3d7cca796c2586717ca9e9e41fe59cbf0f70005",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25009",
+      "path": "25009-forecast-backtest-knots15_35.json",
+      "sha256": "26d5d3fded9981483000db74eb95b75b13a07d0c3dd6398a41c9e129f2dd2685",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25010",
+      "path": "25010-forecast-backtest-knots15_35.json",
+      "sha256": "d0bddd7ba68a9fa05fb58a6a156ca37b2b865ad0bc7db1cd1588e461ed12ea2d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25011",
+      "path": "25011-forecast-backtest-knots15_35.json",
+      "sha256": "39bd5e40249b4cc3d9cc1c9fdee49cbcc56ad30a65483f07100c8ad233dfaeb0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25012",
+      "path": "25012-forecast-backtest-knots15_35.json",
+      "sha256": "ebbe5c3b8d2fe0fed6f256ff92f6f913d62e234c4a574c944f489849509c0e81",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25013",
+      "path": "25013-forecast-backtest-knots15_35.json",
+      "sha256": "776c6b36b4c78f11b4ba0136356926c9d262256559191487d4c4fb4ce52e09ea",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25014",
+      "path": "25014-forecast-backtest-knots15_35.json",
+      "sha256": "5bc393c9f682924a27d1a7f5c4fb541440e251f8f82743d7ebf71145db577fb5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25015",
+      "path": "25015-forecast-backtest-knots15_35.json",
+      "sha256": "392f370a641bd15ac752fe111ccae31cf97a013c5095c8878eaa707f25c5efd5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "25016",
+      "path": "25016-forecast-backtest-knots15_35.json",
+      "sha256": "ec2e616a1ac977ed68815e6411293a182e44c9552817f5e014c74c8e53d208ee",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26001",
+      "path": "26001-forecast-backtest-knots15_35.json",
+      "sha256": "85f8e9e2066b7ee121900b09ce5946d52ca0f5b941d9553bec6f06a24b57fa80",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26003",
+      "path": "26003-forecast-backtest-knots15_35.json",
+      "sha256": "c516395b3b580b7cee3c70b0c2594bc6f25754a56a4c6cb8b7a9854f0511cb0a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26004",
+      "path": "26004-forecast-backtest-knots15_35.json",
+      "sha256": "5b3b59a693696ea822eb81ca00536bfeea03dad71e571fa2d889af5bf9e1534d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26005",
+      "path": "26005-forecast-backtest-knots15_35.json",
+      "sha256": "d63eab4a467162268bea28444b086ab50fc647d609e3ed75643a1c5338659579",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26006",
+      "path": "26006-forecast-backtest-knots15_35.json",
+      "sha256": "38536e5017014d71452b7a3a93fd71c4b9156c1b7180937f5e78bd7126160215",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26007",
+      "path": "26007-forecast-backtest-knots15_35.json",
+      "sha256": "cc357c6cebf407e73c28260dc3eaf14d4e9c95bb6c32e036656e092d59e6230e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26008",
+      "path": "26008-forecast-backtest-knots15_35.json",
+      "sha256": "6ae3622a32bb5d3d8f12a9677285479b72a07f3bbc19608539391e9d02221689",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26010",
+      "path": "26010-forecast-backtest-knots15_35.json",
+      "sha256": "d8c6cdead1efcf32470432e9f4ec6a30c202948071f6ae92cac97b4e2a91840d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26011",
+      "path": "26011-forecast-backtest-knots15_35.json",
+      "sha256": "afc8e3f5770dd3b521135b7a75b48efe995da8b40912b662b665c1e5c01530c9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "26012",
+      "path": "26012-forecast-backtest-knots15_35.json",
+      "sha256": "bf96beef5177fd2ba80c22b460e616503578d5b73b792d38eb88d4c4f073fafa",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27001",
+      "path": "27001-forecast-backtest-knots15_35.json",
+      "sha256": "9fb3da4fe0fb0242ac9415b375bcebe365b82a23c26cfdc3c745c6b5ac3106b0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27003",
+      "path": "27003-forecast-backtest-knots15_35.json",
+      "sha256": "10692afb2fc853362b6b10b7067c295050b2db1dbfd48d2a90728429171469bb",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27004",
+      "path": "27004-forecast-backtest-knots15_35.json",
+      "sha256": "ce04c86ede233461421a315ee588471e86597b8970b3782da572bd3b2ba61bf1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27005",
+      "path": "27005-forecast-backtest-knots15_35.json",
+      "sha256": "6b38af4f73cf832bc98b69ce95c34ac5dfc159d093eda6f9c13680bbd6fb778d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27006",
+      "path": "27006-forecast-backtest-knots15_35.json",
+      "sha256": "ad94d6007070951939737d574065828e58e2876da5454e3e9bf802dc42ff4e90",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27007",
+      "path": "27007-forecast-backtest-knots15_35.json",
+      "sha256": "769b3d37ca293e6be6eb4f65d334a3e4e6303174a723fdf11f33169523d2a570",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27008",
+      "path": "27008-forecast-backtest-knots15_35.json",
+      "sha256": "23f83613b7f9d854d69948d6fe795801671416c8aa816db9eeb94ea66ab88e22",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "27009",
+      "path": "27009-forecast-backtest-knots15_35.json",
+      "sha256": "764be7ac88f6aff9d26792bdbe944c0dad9eff0bff65838d0ac9070df88bc1c6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "28003",
+      "path": "28003-forecast-backtest-knots15_35.json",
+      "sha256": "7e9d6e97ad1ebe1ad6743349db1ba798dae0245409c063e5c42ba16e473d5d6e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "28005",
+      "path": "28005-forecast-backtest-knots15_35.json",
+      "sha256": "2c05a613ae4616543d3e91bae7db867f67b4b41545f992163ae7ed2fbac70794",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29002",
+      "path": "29002-forecast-backtest-knots15_35.json",
+      "sha256": "2e886029394c7fc161b0842c7390c27637a85fe3e2341eb0cefd138a65f3f7fb",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29003",
+      "path": "29003-forecast-backtest-knots15_35.json",
+      "sha256": "18f3f3e420b2ffc81eec719508430649ecfc5ae32acb4e3960558ffaa2f75902",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29005",
+      "path": "29005-forecast-backtest-knots15_35.json",
+      "sha256": "9102abb5a81997c2589ac8c1f487d145b2b6c753837077bdf65b7d30e167aa29",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29007",
+      "path": "29007-forecast-backtest-knots15_35.json",
+      "sha256": "f308636a7d259577ba6be9a9282b34703564f63566f58d65d4607c37e68328e9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29008",
+      "path": "29008-forecast-backtest-knots15_35.json",
+      "sha256": "1a022a60d9bbe9ff2dcfa8ba57b5482908fe340be5769b7f6b14e2da96821722",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29013",
+      "path": "29013-forecast-backtest-knots15_35.json",
+      "sha256": "43be5cddf46ecdac38e810b43e75c4b51227f68ca34d900c2a8ca9a0030575ac",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29014",
+      "path": "29014-forecast-backtest-knots15_35.json",
+      "sha256": "633f0bb0279c173c5fe234d1a52569e99cb8e462feecac2baf53fe359634e7a2",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29020",
+      "path": "29020-forecast-backtest-knots15_35.json",
+      "sha256": "5e1c3003b9df07c2c94bd140ee800def6d5db949185220de38735af45287e4f0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29021",
+      "path": "29021-forecast-backtest-knots15_35.json",
+      "sha256": "3f21fac18c4ab3580b6f1a7492d8dea78a030200180a46dfebf0d0894af582c0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29023",
+      "path": "29023-forecast-backtest-knots15_35.json",
+      "sha256": "b7ec51b1f1513999858aca16e9176013d92221aaeae0a331c38782090b33ca92",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29024",
+      "path": "29024-forecast-backtest-knots15_35.json",
+      "sha256": "37d7a152abbd129b1cd01ec28e1c31fe1c19ad7ef9a34540c3f58ee8e44a6bb9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "29028",
+      "path": "29028-forecast-backtest-knots15_35.json",
+      "sha256": "63d7c8acd067bbd0195bd7d60aa48a0bc5c21587ecb7e34cd6e6f30e666b5217",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31001",
+      "path": "31001-forecast-backtest-knots15_35.json",
+      "sha256": "47599c5816aa46fc0521356426a1c7f14619cc4525e89961589d933632ee364a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31002",
+      "path": "31002-forecast-backtest-knots15_35.json",
+      "sha256": "4e8c9424a026dff52ced5c6be55e4934c80a5d7f846cd89a7b8ca182d70edf85",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31003",
+      "path": "31003-forecast-backtest-knots15_35.json",
+      "sha256": "50515c730a6de7b93b1306d91477b7203a01ace1db18c81a992ea13f06d2806b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31004",
+      "path": "31004-forecast-backtest-knots15_35.json",
+      "sha256": "d5318564023c7b543692256b8ba8a5995b0b6addabc8d518618e8c25b51a1cca",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31006",
+      "path": "31006-forecast-backtest-knots15_35.json",
+      "sha256": "fd5e961828a27152dc31abc109ac620d04fb3cc2225ed5fa0efe588c7ffad03d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31007",
+      "path": "31007-forecast-backtest-knots15_35.json",
+      "sha256": "662f9132340806559c1048f217e50aa7badec642116adbd1749935b187b03421",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31008",
+      "path": "31008-forecast-backtest-knots15_35.json",
+      "sha256": "925c5f1b32c0f93f95b1e0056621b85ab6cf1e1dd68258cc2492c0feb07c2edc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31009",
+      "path": "31009-forecast-backtest-knots15_35.json",
+      "sha256": "df160d3da516adc7430ef137e7bbd528b5b899d507a0119deabe24271cd549be",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31010",
+      "path": "31010-forecast-backtest-knots15_35.json",
+      "sha256": "970c1ca1191f4f02d1dd79c66bd8092edc8e05062c7df6da97c397c0cd6b1db6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31011",
+      "path": "31011-forecast-backtest-knots15_35.json",
+      "sha256": "edc8cda5022dd6e5c3fa4964473518ef47cad9a59710dbb5b19a5425daa5c256",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31012",
+      "path": "31012-forecast-backtest-knots15_35.json",
+      "sha256": "1c55d83b548d5da0fb211510ca750914d9d79bb38c8c3ea300b773cf0240c328",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31013",
+      "path": "31013-forecast-backtest-knots15_35.json",
+      "sha256": "e89032da0cf7d6080bab8449f5085b25e3a8c8ea13d9cb761e0621afaf85b15c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31015",
+      "path": "31015-forecast-backtest-knots15_35.json",
+      "sha256": "4e6a1e8f55ef893e9b8a619ab9eb3a787043666d95edcd3c4a6577162e7b78d4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31016",
+      "path": "31016-forecast-backtest-knots15_35.json",
+      "sha256": "00cabd0dbee5892ff0727aece53ac3f590eb3ea201bfbeacf81157bc6b384a31",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31017",
+      "path": "31017-forecast-backtest-knots15_35.json",
+      "sha256": "fe6e6b8281d6c073e2810611855144ea3418c19047d478e004ba7aa0bc71a10f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31018",
+      "path": "31018-forecast-backtest-knots15_35.json",
+      "sha256": "2dfbb9831e99e4f80f95236cc4629d9852e520424b663c0e7c3c631fdc887e76",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31019",
+      "path": "31019-forecast-backtest-knots15_35.json",
+      "sha256": "812ae80d13af682c30b098fefebee5138cf47ee0ed05bab77f86719b32d811cc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31020",
+      "path": "31020-forecast-backtest-knots15_35.json",
+      "sha256": "747c1eb1f2497b7fdf68b341f7a73634755c591b3b347ae8a155f59377c10370",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31021",
+      "path": "31021-forecast-backtest-knots15_35.json",
+      "sha256": "8795624eb956c57f4ebe95dfd0d206ce02782217769a3224ef4ce7af6b2f7010",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31022",
+      "path": "31022-forecast-backtest-knots15_35.json",
+      "sha256": "0e97f96f8e8ce95bc8f09f614a6b924f2721389e20580c7cd4fb2d98042c2620",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31023",
+      "path": "31023-forecast-backtest-knots15_35.json",
+      "sha256": "f2d7d3e83bd28b9d7bda6263d5d025f5c4e9e9142958554cbc3e9aac3ef6dd1f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31024",
+      "path": "31024-forecast-backtest-knots15_35.json",
+      "sha256": "ece91f8306a3a67ee9e1a375cbbc9f0bb3f1c346c42ab51a2ec661ea79f27707",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31025",
+      "path": "31025-forecast-backtest-knots15_35.json",
+      "sha256": "572aea86d39bbe7337969a465d4bbef8d000e8522ec296a9f999986f4dcbe8af",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31026",
+      "path": "31026-forecast-backtest-knots15_35.json",
+      "sha256": "3a1690daf8ea7d6061ee62d7ac928278b256fe6b73a17e8784b7429b756b9edc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31027",
+      "path": "31027-forecast-backtest-knots15_35.json",
+      "sha256": "f19d59cc94673bb86559518e5048d6cb3cf6184fa027291186f97c3d041a2197",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31028",
+      "path": "31028-forecast-backtest-knots15_35.json",
+      "sha256": "49a75d46243dbbcc17faff56940c0b1736d3add2522c74898741f310a76f388f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31030",
+      "path": "31030-forecast-backtest-knots15_35.json",
+      "sha256": "9f9323e91c7c9cf4ec39501358be2ab0261f35af883766178f1bfa76a381ed56",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31031",
+      "path": "31031-forecast-backtest-knots15_35.json",
+      "sha256": "a042d7e62534cb3445a399a377a8691f19e3f7a7abf2cfb332c3d9161a27ba64",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31032",
+      "path": "31032-forecast-backtest-knots15_35.json",
+      "sha256": "fce5c33cc63a49a306f70251f0b81c1490cd11f6e80c1e401af0842df9b140aa",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31034",
+      "path": "31034-forecast-backtest-knots15_35.json",
+      "sha256": "6a2839fc8697be985695041ab2e0bae34ef68b67d417c395c3bc5912b5447b29",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31035",
+      "path": "31035-forecast-backtest-knots15_35.json",
+      "sha256": "414496cfadbf8986b97e0b4349b02b78dd68d4daaebf0ebfc3df7f8c8399a89c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31036",
+      "path": "31036-forecast-backtest-knots15_35.json",
+      "sha256": "ecf902643cf84dc1571fd64a1de26e10e4d1a69a9adc8e888630b6c767d7d6fa",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31037",
+      "path": "31037-forecast-backtest-knots15_35.json",
+      "sha256": "557dc6d9ae050e7144c96901a63abf7c5b1d6ea7cd412640eb4045d5ee0b892f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31038",
+      "path": "31038-forecast-backtest-knots15_35.json",
+      "sha256": "6290000525fdf8d7c5d1c30684f9535f1935c4a8a0f84917badb04ea46d80552",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31040",
+      "path": "31040-forecast-backtest-knots15_35.json",
+      "sha256": "fa399debd72ead7639a99d817e77d9cc59e799dca3c78d61af00586367406ef3",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31041",
+      "path": "31041-forecast-backtest-knots15_35.json",
+      "sha256": "c119fb52691c71c7cbcb5d5327f87082c3e390411cdb0cb05c05b592660ce0aa",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31042",
+      "path": "31042-forecast-backtest-knots15_35.json",
+      "sha256": "1281bd2369e437e41bd7db969df302e6111c18f3b998825319b315336b422dcb",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31044",
+      "path": "31044-forecast-backtest-knots15_35.json",
+      "sha256": "6df5ab3748059df0014c64fc098550fabdef946d6c26362d5779bb67a34e0c86",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31045",
+      "path": "31045-forecast-backtest-knots15_35.json",
+      "sha256": "81ad10955805c43751b555cc45d327db24d416e737d38fa7b8e559dd9e4c62c0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31046",
+      "path": "31046-forecast-backtest-knots15_35.json",
+      "sha256": "7c13a64abc886b811bf20f483e399a34fdaec763c8cbe55fe911c35e4bdb00c7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31047",
+      "path": "31047-forecast-backtest-knots15_35.json",
+      "sha256": "108e06820c347a8647235d59e4a77860e0f3be5e574b5d071d7c11b181c204ee",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31048",
+      "path": "31048-forecast-backtest-knots15_35.json",
+      "sha256": "e0a9c33d71be2255c20837870851c584d240decb8faa7493ea2a34f4b8ae6d36",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31050",
+      "path": "31050-forecast-backtest-knots15_35.json",
+      "sha256": "322403fced1d9efd7af92ec6961668e3b2044a7cf9866cc8a1fa732de7cf1f8c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31051",
+      "path": "31051-forecast-backtest-knots15_35.json",
+      "sha256": "919ce1fdbe4fa7845cf7ea6de6cdb284b81b76a5ea1f34b59224838217edca01",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31052",
+      "path": "31052-forecast-backtest-knots15_35.json",
+      "sha256": "eca70d32fa515b24e8bf7b0ebbd2f120af1398395117d347d1053d117c089911",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31053",
+      "path": "31053-forecast-backtest-knots15_35.json",
+      "sha256": "a1c86179110ee7189b5920bc79fadd57a637785c1acf542a93f9311fcf34c389",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31055",
+      "path": "31055-forecast-backtest-knots15_35.json",
+      "sha256": "6c9b4895c48050db5958bed4e12ff8b6c898c6011b723ca9f6571a46b2fafb30",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31057",
+      "path": "31057-forecast-backtest-knots15_35.json",
+      "sha256": "e5ff54c76e8107d544344f844d059c49085c222ba41341b81b9167870f8d1a82",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31058",
+      "path": "31058-forecast-backtest-knots15_35.json",
+      "sha256": "7fcb2098c113e8951769bb5b45be1360ab53dd532e42dbbb1fb9ca8b79713e37",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31059",
+      "path": "31059-forecast-backtest-knots15_35.json",
+      "sha256": "68916ca7bf12565072e9c4f93c1a84413c1d275de8ea8eb3ed6310819f9daae7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31060",
+      "path": "31060-forecast-backtest-knots15_35.json",
+      "sha256": "f238667d9b518463b1f52c6286ee3e72a20fd9d24d8317429f0fcd5adcb5d6b4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31061",
+      "path": "31061-forecast-backtest-knots15_35.json",
+      "sha256": "0e897559cff0564dc73d7d2e9441ee44482850a759f391ddcbf52b5d82ce86b9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31062",
+      "path": "31062-forecast-backtest-knots15_35.json",
+      "sha256": "a084d09a53bfa1b87ff3e1831fee5b47ed4673dc0fa241635175d7b18bca9694",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31064",
+      "path": "31064-forecast-backtest-knots15_35.json",
+      "sha256": "e9ff995e89567af6e3aeb70e9ec745a5976408fd2b17fb8d6b5a6c42263a1440",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31065",
+      "path": "31065-forecast-backtest-knots15_35.json",
+      "sha256": "ad8129817ab88eb0b80797dd30ed0de9c32ca58e3cc8143628909d59ad3d864d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31066",
+      "path": "31066-forecast-backtest-knots15_35.json",
+      "sha256": "796ecbbba1b75df7008b390fd6a164700b8e20ee1c8b70f6a2842688ee8ae651",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31067",
+      "path": "31067-forecast-backtest-knots15_35.json",
+      "sha256": "71ad6cedfa0f5eb99657bc3dd789732de0728039552eb20e951229e604bda442",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31068",
+      "path": "31068-forecast-backtest-knots15_35.json",
+      "sha256": "07929f4656756c3577fb7eac7eae69a17a083c51b4f2d4e0fdeab6b0b31f6a06",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31070",
+      "path": "31070-forecast-backtest-knots15_35.json",
+      "sha256": "4f96f17cfa736e2817f1078ba274dc1279b471182384738c38098a9b8940aa5b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31071",
+      "path": "31071-forecast-backtest-knots15_35.json",
+      "sha256": "37517731a3fe509a981a0dd33eda4b1ada3d6f724882b96757958f0d9b7cfa4c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31072",
+      "path": "31072-forecast-backtest-knots15_35.json",
+      "sha256": "20ce10f8e142d949b9344df9c2f1c43f5160c2d0ad104656dafd464ea8060dec",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31073",
+      "path": "31073-forecast-backtest-knots15_35.json",
+      "sha256": "631eaf5d3182c58c60799203b8884da5022d071db81a7af22f4e11edfa3211fd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31074",
+      "path": "31074-forecast-backtest-knots15_35.json",
+      "sha256": "2cfb3d47abec9f01b42fb0aaf09edcac32592585bda76c7a8a752beb7df3851c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31075",
+      "path": "31075-forecast-backtest-knots15_35.json",
+      "sha256": "089127af66715c56dce1241b545e5db7199614fe2a26e9dfd9f6d3a1048ca701",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31076",
+      "path": "31076-forecast-backtest-knots15_35.json",
+      "sha256": "9ba78eb7c3b3351a762807a51215d8a01428a227bc13ae1badff4ff6601a5dfe",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31077",
+      "path": "31077-forecast-backtest-knots15_35.json",
+      "sha256": "4666e10ace9eb5c8bbd6144785582adcb435fb24999567016b93e013303a73a9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31078",
+      "path": "31078-forecast-backtest-knots15_35.json",
+      "sha256": "5a01be56d3998fd4c8f3133b9bebb6a20abddfdd750933ec576c5e57c1cf92d6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31079",
+      "path": "31079-forecast-backtest-knots15_35.json",
+      "sha256": "8ed4ca15e39c49d2abbeb4f80eb299ae5a53ea4f8c1fe1b2b823b4928ba00ebc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31082",
+      "path": "31082-forecast-backtest-knots15_35.json",
+      "sha256": "e7acec09650b5fc8eb94a5515b34867540714d6b1f4075ca78c1845c500575b6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31083",
+      "path": "31083-forecast-backtest-knots15_35.json",
+      "sha256": "90a6df72944ed437dfefcd31afeb3690d3ffa30425002e309c3ace53d6b19938",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31084",
+      "path": "31084-forecast-backtest-knots15_35.json",
+      "sha256": "e2c61fe9c962cf57526e6c49cbf89a6de1b40f3f101e5cfc28296b954e43b474",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31085",
+      "path": "31085-forecast-backtest-knots15_35.json",
+      "sha256": "23721a13f0de1c8a5c35144fed8c3d7c49ea687815116d9b8c2ccdb7f6d10751",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31086",
+      "path": "31086-forecast-backtest-knots15_35.json",
+      "sha256": "e78063ba8d26a4b5bec9ff4c9333693bb82887cbaad12a19d668c8fe85f3c8b0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31087",
+      "path": "31087-forecast-backtest-knots15_35.json",
+      "sha256": "99f775665c8114267ab2f54175d264e3d9aadc93bdd195edd5487b653421ea1d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31088",
+      "path": "31088-forecast-backtest-knots15_35.json",
+      "sha256": "8f1fe352de4f3479772a2e41b1d615150d612f08f592ef4213319131268f1a91",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31089",
+      "path": "31089-forecast-backtest-knots15_35.json",
+      "sha256": "f3b13e2912fca60a0f193c032331c6b57c40ea3c73a3cab2b660425e999cd36e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31090",
+      "path": "31090-forecast-backtest-knots15_35.json",
+      "sha256": "9fb7885a5b3122d74eb136a4094c37d8a78febf00e73408ae66047f6c6a2d55a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31091",
+      "path": "31091-forecast-backtest-knots15_35.json",
+      "sha256": "220ae6a7cea549a65c8fb885b6493b893d75aded467c4088335a2ac3f56aa13d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31092",
+      "path": "31092-forecast-backtest-knots15_35.json",
+      "sha256": "b6ed10fab8b175fdf55a50a86da60803bcbbcf9110373f24308f4bd8485a5202",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31093",
+      "path": "31093-forecast-backtest-knots15_35.json",
+      "sha256": "1909b3c22d809dad625e5498b69ae8037e22d76a78c18dc4c7be8915e900ec10",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31094",
+      "path": "31094-forecast-backtest-knots15_35.json",
+      "sha256": "81fdd8e625410b5c4e682516331f5f9c436bd50f3fbf005f4cf01e8deb464e66",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31095",
+      "path": "31095-forecast-backtest-knots15_35.json",
+      "sha256": "798f17afffd45597e2f9e13e64f4158bb54b2f17e8fdc25a5728b88548c46b14",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31096",
+      "path": "31096-forecast-backtest-knots15_35.json",
+      "sha256": "0d1afba0bba5f0ccfdfc8deae66451c5bc46ef57dd7b8caac2f10108eab8161a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31097",
+      "path": "31097-forecast-backtest-knots15_35.json",
+      "sha256": "55300c12dfcdc7adb4c814ad1e716da54333c10569fd772908309f40d3ffd037",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31098",
+      "path": "31098-forecast-backtest-knots15_35.json",
+      "sha256": "6ac117d0ebca6ad91b519f0879feda8b1557d4385eddf06e547d34a933ea8d65",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31099",
+      "path": "31099-forecast-backtest-knots15_35.json",
+      "sha256": "d2bd7899868ea793653d25b69da92a84def8e3b6ed68a534ed59ac1b48e45bb4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31100",
+      "path": "31100-forecast-backtest-knots15_35.json",
+      "sha256": "423687d768cb37307ec9dd585ccd0531bdea02692a6ef76595508e272cc3ab0d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31101",
+      "path": "31101-forecast-backtest-knots15_35.json",
+      "sha256": "53a392542d8b3a5221ea4655c95fa9ad0fbd94e53f206d2ac86da31a6552d20e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "31102",
+      "path": "31102-forecast-backtest-knots15_35.json",
+      "sha256": "8e8f09edc3c9e040f52326e855c48d0af28897db048dbe94a636c67a749e06c8",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "32001",
+      "path": "32001-forecast-backtest-knots15_35.json",
+      "sha256": "2acf4d0ab54bd2cfe6e644556138b27ea4f9f89b4215614f9448545c06234157",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "32002",
+      "path": "32002-forecast-backtest-knots15_35.json",
+      "sha256": "3fe799900de8e9ca5a492b6ea84e9322b84f4e19cf9d4f934933654f5fc4dd9d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "32003",
+      "path": "32003-forecast-backtest-knots15_35.json",
+      "sha256": "d1ca99a5b1c6a1d5e0413cac3c6df7c745bcd10cb5912141df80dca3f6d00e95",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "32004",
+      "path": "32004-forecast-backtest-knots15_35.json",
+      "sha256": "ce6cec96094ba3a50a0f006be58fa503c27e859def6f5beb66155938859c2a32",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33001",
+      "path": "33001-forecast-backtest-knots15_35.json",
+      "sha256": "bc1d9669384ab31e679c173666126613e5d6f7b55daaf9324811e4ea6d1d5442",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33002",
+      "path": "33002-forecast-backtest-knots15_35.json",
+      "sha256": "ea6d1b3278da064bc6f0a8ec7da3085dd561dafd08999fbd2637d1bd56523e8d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33003",
+      "path": "33003-forecast-backtest-knots15_35.json",
+      "sha256": "7204d21c0f0cdf16089d53d93b2be04e0cdad0d03e2039a4e2db27b327bad11c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33004",
+      "path": "33004-forecast-backtest-knots15_35.json",
+      "sha256": "64715c8b5d40990eb1e911f30cb7bacec64232d1d615afea336c35989bfcb936",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33005",
+      "path": "33005-forecast-backtest-knots15_35.json",
+      "sha256": "93d5aa8af36b74cc918201864f28609646df09f7e053ac49afdb9468eb9ca62f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33006",
+      "path": "33006-forecast-backtest-knots15_35.json",
+      "sha256": "1f3029068af00bec38c7d83209ab0369a2b3a602b9fad7a9f64bb66d4545ffdc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33007",
+      "path": "33007-forecast-backtest-knots15_35.json",
+      "sha256": "27b1c9041f25064088b04595392d6cbb9958538b48f8983fce059a6eaabaef97",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33008",
+      "path": "33008-forecast-backtest-knots15_35.json",
+      "sha256": "8dba6d904014f9f19e854ded2d5ded7f6d2afd69b1a9ba8283bcab7f2aaef88b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "33009",
+      "path": "33009-forecast-backtest-knots15_35.json",
+      "sha256": "7b9200fbe00ad0fa37e3b1e37570d8573ad7a6032a2a35671a6726caf924b85c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35011",
+      "path": "35011-forecast-backtest-knots15_35.json",
+      "sha256": "81268d27afe75989076ad0c3dcd6d730451930500501a1ffdb3d0a806492cfa5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35012",
+      "path": "35012-forecast-backtest-knots15_35.json",
+      "sha256": "17f5b36f4ae66cd9f63978092c3c07fbdd7f0c756eb6ead25112f060fcf6eb2e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35013",
+      "path": "35013-forecast-backtest-knots15_35.json",
+      "sha256": "7966bfbe670692639133b427765608d2e4615949dfde09d276760cabfcc10e38",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35014",
+      "path": "35014-forecast-backtest-knots15_35.json",
+      "sha256": "84cac3aaf393d0891a347fd6824434ef085b6416a8aaca4c0cdb42113c384acb",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35015",
+      "path": "35015-forecast-backtest-knots15_35.json",
+      "sha256": "11edd8eacf535097d1a38cd569d5600821878a26e44d130306cb9b0804e0e87a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35016",
+      "path": "35016-forecast-backtest-knots15_35.json",
+      "sha256": "f9f6384f96eb70dc6e09186b73aee5850aa433d349ab3d8a29d9462e4b3c469d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35021",
+      "path": "35021-forecast-backtest-knots15_35.json",
+      "sha256": "26770927e4a6074bbd13f04e866e68a80b226db9d05c4a01708b4b3008f73a37",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35022",
+      "path": "35022-forecast-backtest-knots15_35.json",
+      "sha256": "fbb9a56956b010e2fe7285cea910cdc317d5f6ab641a881974da6ee156e9ac78",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35023",
+      "path": "35023-forecast-backtest-knots15_35.json",
+      "sha256": "4166df5655f0fafd1fb6ed86489be8747c8e80a49d6f58d0d624a726711424fa",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35031",
+      "path": "35031-forecast-backtest-knots15_35.json",
+      "sha256": "f511104206b2472e186bfdf5776604ba8867320aaa6c1eea47bd49c03401f270",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35032",
+      "path": "35032-forecast-backtest-knots15_35.json",
+      "sha256": "7975634bf378d8fb19fa5f77f111224754e2a92f0ad3e3299d28660e6e1ec0da",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35033",
+      "path": "35033-forecast-backtest-knots15_35.json",
+      "sha256": "5876c4f1f4c636efd0a2bb8d03cf681868a4e1ae84d3f3fde2aea9f0939d8c9f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35041",
+      "path": "35041-forecast-backtest-knots15_35.json",
+      "sha256": "9b95bca0d9d5727873766889be48b2835267b4048b0b69baecc3f9613247b142",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35051",
+      "path": "35051-forecast-backtest-knots15_35.json",
+      "sha256": "f18b1c424ab27845dc2ef1ad4071d870cbc245444aa2eb0bd6ebedf321511201",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35052",
+      "path": "35052-forecast-backtest-knots15_35.json",
+      "sha256": "69d007db92e65d3894decad46c0017308a59bbb153521178b8417ec6c73b376e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35061",
+      "path": "35061-forecast-backtest-knots15_35.json",
+      "sha256": "65e07799ecdb717540dd94a58c1f7c810159cb81307d407ca86a2da52ff5695f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35062",
+      "path": "35062-forecast-backtest-knots15_35.json",
+      "sha256": "a32256b5e94013618d533ce9d4612fb78b04aa94a25c9b551a9a80af34e77c4a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35063",
+      "path": "35063-forecast-backtest-knots15_35.json",
+      "sha256": "1dd348c2e86aca4e4d7eb2f943eaec67416415666db5360eab63cc52a971e92f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35064",
+      "path": "35064-forecast-backtest-knots15_35.json",
+      "sha256": "0d0a77634cc68a454a6c81e4e62ef4709af545e043472ccf340d058626832bb3",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35065",
+      "path": "35065-forecast-backtest-knots15_35.json",
+      "sha256": "cf09e264db71fba1191e114af4dab93303c23ed988608666c8c6bd12c4cfc8da",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35071",
+      "path": "35071-forecast-backtest-knots15_35.json",
+      "sha256": "56c4734e2b3efc8235f844bc27b1a3bfa2021d504552347fc4f7c4590f435f7e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35072",
+      "path": "35072-forecast-backtest-knots15_35.json",
+      "sha256": "ed20dc31a12eb978de4d3ec3428df99f199a2cc723a2429d3825db9b7565c18f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35073",
+      "path": "35073-forecast-backtest-knots15_35.json",
+      "sha256": "9dbe346d82aa3898033af2c7a09aa052ba745980d37c500e632daa4398311f82",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35074",
+      "path": "35074-forecast-backtest-knots15_35.json",
+      "sha256": "01c162033a94e2ecbe132c934ad6cd2e58688e25b2677336772a5c0dab0fb6ec",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35081",
+      "path": "35081-forecast-backtest-knots15_35.json",
+      "sha256": "d23acb82338df84e2ba239759d9f31864bc1314a999ca1730043b024b50088bd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35082",
+      "path": "35082-forecast-backtest-knots15_35.json",
+      "sha256": "104af96ef27553088dc42b5e7d3c4ce23b6fc2b183903aa84d5c8c60ec19df31",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35083",
+      "path": "35083-forecast-backtest-knots15_35.json",
+      "sha256": "2deb1d071bfbdaf15dddb409c89bc62225fdf4e90af143670997d6cfdf0e19bf",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35091",
+      "path": "35091-forecast-backtest-knots15_35.json",
+      "sha256": "75292c72f96894dfa2b3b70dfb46f07eaf4c01a3b49fd35c5a8c20efa233a025",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35092",
+      "path": "35092-forecast-backtest-knots15_35.json",
+      "sha256": "15b670ffe35499cbd08cc7b7d3863228afde4a536f7defad0ca62d957185d4a9",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35093",
+      "path": "35093-forecast-backtest-knots15_35.json",
+      "sha256": "1113c007cee07a902da29ca95d83b6466a7c0f04959f933d8a6f55ba56b72af5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35094",
+      "path": "35094-forecast-backtest-knots15_35.json",
+      "sha256": "65f991c87c882055f58985e81b56827501877fa3625102c1279601a405b4303c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35095",
+      "path": "35095-forecast-backtest-knots15_35.json",
+      "sha256": "1a2a97ec07cd72af71973a6a6e5eb633cb9474a5eb3b67f9f193460d5dae4538",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35101",
+      "path": "35101-forecast-backtest-knots15_35.json",
+      "sha256": "65f7c7c2e5914ca69f5a148b4d32fdde8765c94c24e6c72a6e197b56ac0c6015",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35102",
+      "path": "35102-forecast-backtest-knots15_35.json",
+      "sha256": "8c41f39963f899e7a4aa8cac04cafdf97ffaf6b6910d6345b3e8e60d02c3a899",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35103",
+      "path": "35103-forecast-backtest-knots15_35.json",
+      "sha256": "5ecbe098fe5d03411fef263e23421ee2330d3048087f26497a7dba1ebb5f9d77",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35104",
+      "path": "35104-forecast-backtest-knots15_35.json",
+      "sha256": "7e2cfaa747bf7d52f0f00fd00df82b3fe54c7a5318470d01d873a54e4c0946e2",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35111",
+      "path": "35111-forecast-backtest-knots15_35.json",
+      "sha256": "9aee3e538fe83ab087dc37c6e18dac5c9ae877db7ee18e8e5ba79754a1237790",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35112",
+      "path": "35112-forecast-backtest-knots15_35.json",
+      "sha256": "d6ea5d14bdfcc4556d5d1fff031c8e3bfef54748a3d92088d0ff1c2f8412849e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35113",
+      "path": "35113-forecast-backtest-knots15_35.json",
+      "sha256": "15b7eefd97854797ab4474501c6eb3f03fcae5f55b300b6a694e86c7ecbffd68",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35114",
+      "path": "35114-forecast-backtest-knots15_35.json",
+      "sha256": "8dc5abb3f609ecaec8a376b0ff613ad15fccf48ecff7006efccf313a737fcf1b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35115",
+      "path": "35115-forecast-backtest-knots15_35.json",
+      "sha256": "00d9dc212d7f18f028c7b63e530694c354cf1ec954f6f28b63275060148e0aa6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35121",
+      "path": "35121-forecast-backtest-knots15_35.json",
+      "sha256": "836104fba272bdf63360f0acc75674ed122d41d46b48ded71170fef4a7980b6d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35131",
+      "path": "35131-forecast-backtest-knots15_35.json",
+      "sha256": "1eac9c333b80a2dc75805876d14d4f7a87406448892e8c6ab2e3c405ff214a4e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35132",
+      "path": "35132-forecast-backtest-knots15_35.json",
+      "sha256": "bc80c403ac539c1289860cfc4b1165379be4c9b81ae4dbc4b40272d05ba42db0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35133",
+      "path": "35133-forecast-backtest-knots15_35.json",
+      "sha256": "5bb042414c6e4c9ff3ed0618b14497361905cbd3a5662bbaaf336e61dfedf141",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35141",
+      "path": "35141-forecast-backtest-knots15_35.json",
+      "sha256": "da2787aa150c853811d34c07aa391e0010f56ca30a66b76cfb56d9b500f96e8d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35142",
+      "path": "35142-forecast-backtest-knots15_35.json",
+      "sha256": "4e307a0fd43183456e7bf8d8e9f026b0cba9048e558b5aa5457d2a390ce5e194",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35143",
+      "path": "35143-forecast-backtest-knots15_35.json",
+      "sha256": "bee4fe26a358a20fca2828a38b6c04ef3708779e5c51bf2f448cfe6e717c1ca7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35151",
+      "path": "35151-forecast-backtest-knots15_35.json",
+      "sha256": "da8cdd5acda0904dc7abcfbb822e5e0ab919282f1c91bda33b045075483a3b51",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35152",
+      "path": "35152-forecast-backtest-knots15_35.json",
+      "sha256": "851261fe356c5546725b7c0badc66805ee81f269b46727e5fbc901070c8c9a18",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35153",
+      "path": "35153-forecast-backtest-knots15_35.json",
+      "sha256": "c5145b617d23ed0a9b6b7581ab86806e15bff38bc542649ec01c73bcff8fcaf2",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35154",
+      "path": "35154-forecast-backtest-knots15_35.json",
+      "sha256": "bbbe0c1babd287d0fbe03eb48197fb0a3d35b8786c0023a6685a807dfd500dec",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35155",
+      "path": "35155-forecast-backtest-knots15_35.json",
+      "sha256": "3940dd262c2ae644a41e9f864ee2780f46839555bead2300c0f2fdba0ea8e378",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35156",
+      "path": "35156-forecast-backtest-knots15_35.json",
+      "sha256": "852e293d51c2131ad27c54410f544132e2d449c2027b3c743cdc9acdb9ceed94",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35157",
+      "path": "35157-forecast-backtest-knots15_35.json",
+      "sha256": "5779099dcf450ffcda31b8b8893e1b6e6235445d18e5dab4f68f4161fa734cd6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35161",
+      "path": "35161-forecast-backtest-knots15_35.json",
+      "sha256": "abab2e2a2f621a4fce3910b2b7d18b7c4730d5769215d475b71155a56541c4dd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35162",
+      "path": "35162-forecast-backtest-knots15_35.json",
+      "sha256": "3269fd29a31b4c24995a370a5fc22f194e27af0a746c7b7f025a84ed81af9a5b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35163",
+      "path": "35163-forecast-backtest-knots15_35.json",
+      "sha256": "798e01d8a32da564b56e1352d86721238cbc6352230671b0f79ee480eaf4e6be",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35171",
+      "path": "35171-forecast-backtest-knots15_35.json",
+      "sha256": "6c3fa8cba79e3ee4fb7c2c318abe1a888868b549b5d597e91331a1932477e554",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35172",
+      "path": "35172-forecast-backtest-knots15_35.json",
+      "sha256": "747514c44ecffb1047f9f573df83c9b0fa1837d927bcbf97c10ebf0f59c3f0df",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35173",
+      "path": "35173-forecast-backtest-knots15_35.json",
+      "sha256": "0c510f06c98a503113d72cd4914959c1db74b3804b4132da691c7e006fd04113",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "35174",
+      "path": "35174-forecast-backtest-knots15_35.json",
+      "sha256": "4ae60cfc1b7d004fc7ac3ff405e5c4d7bfcd56d82df1aed6765452d58fa43673",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41001",
+      "path": "41001-forecast-backtest-knots15_35.json",
+      "sha256": "523d7628546a63ceb87ecb4194bb975294823498f8d983c29325a2f79ecb498f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41002",
+      "path": "41002-forecast-backtest-knots15_35.json",
+      "sha256": "306f1391aa78d9ee554d277dadd396d46f641771ed32cd35706566ba6b8f5ca3",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41003",
+      "path": "41003-forecast-backtest-knots15_35.json",
+      "sha256": "a9a0f71bd954bacd2103b3f067cfcf497f4e5585d8f26c8e46e7b0ad7b0a4539",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41004",
+      "path": "41004-forecast-backtest-knots15_35.json",
+      "sha256": "e81ebc09a4a8a690d5f8f280f1c3483f7032ba9e262db4cd6cf21a10e6a53e00",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41005",
+      "path": "41005-forecast-backtest-knots15_35.json",
+      "sha256": "61cda9149c0ef929e6f0af89960178d3426781fa77ae3a39cf09ae24f2138727",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41006",
+      "path": "41006-forecast-backtest-knots15_35.json",
+      "sha256": "30871dda453c9768bcf3c96677749ad7a8682fc6bd601dbdf8ba7ca0ff523f72",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41007",
+      "path": "41007-forecast-backtest-knots15_35.json",
+      "sha256": "4e531ae84edf9bd106260f6006dea1c3a5d7d943eff8221d354828e6c3e99e10",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41008",
+      "path": "41008-forecast-backtest-knots15_35.json",
+      "sha256": "97edbf0a73309bcc4fd36a53d550e9185b2e35f166e18f88ce77899631b653c4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41009",
+      "path": "41009-forecast-backtest-knots15_35.json",
+      "sha256": "995b6287e04cd370bb50808919f72238a9c1d2cfced4439e212475e9e1d279ec",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41010",
+      "path": "41010-forecast-backtest-knots15_35.json",
+      "sha256": "a0c29541602d6839c09e84630055c6b7f90e8a3ee8e88013e715432336a3c836",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41011",
+      "path": "41011-forecast-backtest-knots15_35.json",
+      "sha256": "8846d990a60ac48c1be7c7dae8e28b4c10f9696dc4d8bfd569aa918697b44c23",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41012",
+      "path": "41012-forecast-backtest-knots15_35.json",
+      "sha256": "4df0e735fd83f609464250f73e2ea8fbc140c20954afd837a0a2c58878ba41ca",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41013",
+      "path": "41013-forecast-backtest-knots15_35.json",
+      "sha256": "938a401c694017c3588f34715e26e55c91d29011b26b7cae5d86b371df8f50fc",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41014",
+      "path": "41014-forecast-backtest-knots15_35.json",
+      "sha256": "7c0c8bb0d2411fc2567d4ea0997932203c7030328140b3ad78325b974ca6621b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41015",
+      "path": "41015-forecast-backtest-knots15_35.json",
+      "sha256": "0462df6bcfd9909f5e3819128be9c109765f243cebe84ed9ccd1d81be7add5bd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41016",
+      "path": "41016-forecast-backtest-knots15_35.json",
+      "sha256": "b1fcae20248765db13762c1f52be88c172c78cc9d433bc171242841c1c3dad57",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41017",
+      "path": "41017-forecast-backtest-knots15_35.json",
+      "sha256": "98e75bcfec681aa43b029f4c2a3113d93a8fca72a6206d715e3f7476de4bb572",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41018",
+      "path": "41018-forecast-backtest-knots15_35.json",
+      "sha256": "91682304a5291f46678025284fa8ec0812ffc88064944e5dc1ea4a3e95872788",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41019",
+      "path": "41019-forecast-backtest-knots15_35.json",
+      "sha256": "06459797e33ebb4d69153c71c21d4d49a83aefdba684080906be3729d99d8da6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41020",
+      "path": "41020-forecast-backtest-knots15_35.json",
+      "sha256": "d491f002071b4050b40ba92a7b4daacad88b8e2bdba8f0d29b23e774672b683e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41021",
+      "path": "41021-forecast-backtest-knots15_35.json",
+      "sha256": "d905e9964acf885d9e7d435581343562dad8f11c44d95d2b95393fe047d2da08",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "41022",
+      "path": "41022-forecast-backtest-knots15_35.json",
+      "sha256": "0a7125ff598e53f90d8e3b17a7da270ffb99af1892616a1c4f7e71af2572a892",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42001",
+      "path": "42001-forecast-backtest-knots15_35.json",
+      "sha256": "9a0549657a1fe8420720eceebc85d732191faba5b702d8af44e244ca4e426a28",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42002",
+      "path": "42002-forecast-backtest-knots15_35.json",
+      "sha256": "b7edd369e266e146a4946e68f46448bba3491477cacceaccf083c7c09c554231",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42003",
+      "path": "42003-forecast-backtest-knots15_35.json",
+      "sha256": "3322cb10a875181212615070ab330d5e98d963c57cd7cebaa35b8405ca2a1750",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42004",
+      "path": "42004-forecast-backtest-knots15_35.json",
+      "sha256": "80d955d10f08c2de4044f934123e29e8120e528fb18b0cd2550c7eb4ff04fd35",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42005",
+      "path": "42005-forecast-backtest-knots15_35.json",
+      "sha256": "40a6e8fceb4371c824b6e328397d017fb48b2fe844739013260dde82dd76bd23",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42006",
+      "path": "42006-forecast-backtest-knots15_35.json",
+      "sha256": "a8cc15a5cebb9acc2d54f19360ec482a533734e172e64daf385775b553023e80",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42007",
+      "path": "42007-forecast-backtest-knots15_35.json",
+      "sha256": "0da963aaf8722685ed88b14740566aa4e65b7767fa364a732af97fb96134783f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42008",
+      "path": "42008-forecast-backtest-knots15_35.json",
+      "sha256": "4aa8c78bcacfa5331c4dc0dcd32c619eb02582faaf9ed4dc996532fa01fd3b0c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42009",
+      "path": "42009-forecast-backtest-knots15_35.json",
+      "sha256": "72eb8e2ec5bbd2d0bcc46076838b886a380597f27752656b03b30b654ca29c6b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42010",
+      "path": "42010-forecast-backtest-knots15_35.json",
+      "sha256": "5951bbc6a201444fa3857220c2bc99378fc85b89a7809efdf8257ba05a01dc8f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42011",
+      "path": "42011-forecast-backtest-knots15_35.json",
+      "sha256": "83bb1d1fa6478f35a62a4e8aadc4488bae35660adc98630ce4f7df7d701f50af",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42012",
+      "path": "42012-forecast-backtest-knots15_35.json",
+      "sha256": "fb6dabdafe892ab5da8af1c3afdd82b0530fa43c4bf44d438469e6874e106ae7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42013",
+      "path": "42013-forecast-backtest-knots15_35.json",
+      "sha256": "208b2b6b9beac0bd98cc3ec9cd5ae57ee5b8c992da8f65ff37ff04d73a09d6d5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42014",
+      "path": "42014-forecast-backtest-knots15_35.json",
+      "sha256": "e07b30ffc211ebe04f64d1a0737c1f6c5d119e71ccd01c35b036ef42f55bd04c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42015",
+      "path": "42015-forecast-backtest-knots15_35.json",
+      "sha256": "078b3b06f1ed7064b475406c237f5f600e202df3ae1094ec7b3836c9db7da1ae",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42016",
+      "path": "42016-forecast-backtest-knots15_35.json",
+      "sha256": "f0a6d20d65d231f38aabcd5021393cb505b828cc4601b7582b95d21c6ea7f4f7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "42017",
+      "path": "42017-forecast-backtest-knots15_35.json",
+      "sha256": "1d2df165ba21ca25bdc628ba41fee857ae42cb363ad8d7110e7245ac79aa3ee1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43001",
+      "path": "43001-forecast-backtest-knots15_35.json",
+      "sha256": "acebcb17c8e0f390ecb0f4923bf81af4c37c8a26e1d16e7166ad2fc20e36b9c6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43002",
+      "path": "43002-forecast-backtest-knots15_35.json",
+      "sha256": "98c349161632159c8238dc9cdf8abc9f8c9a431332d979dc6f37859603ebdcb4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43003",
+      "path": "43003-forecast-backtest-knots15_35.json",
+      "sha256": "c16e55ac45787d1d43af841615f3db41133afed4b2ec031bb0117d9c3034496b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43004",
+      "path": "43004-forecast-backtest-knots15_35.json",
+      "sha256": "196868613d3219df4d3d8eb4055e694a843872e3e02140157cee68327e782631",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43005",
+      "path": "43005-forecast-backtest-knots15_35.json",
+      "sha256": "9d8bb55c51f2cbfafe8e3daf901da6f114bcae496144cff8253a6af12a7d26ea",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43006",
+      "path": "43006-forecast-backtest-knots15_35.json",
+      "sha256": "0baf756fe823539517e3c12f7a4026e46018a395e8e1433056d8d62b833b6bd0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43007",
+      "path": "43007-forecast-backtest-knots15_35.json",
+      "sha256": "1d97ad11785a1440f2367a7be78f4f4810920c55b5bed3fc6e62a49591076c76",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43008",
+      "path": "43008-forecast-backtest-knots15_35.json",
+      "sha256": "68a4cd8d8b05c79a035d293bd1c05bf14e53f30bea2295b8ac01ecb296d90815",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43009",
+      "path": "43009-forecast-backtest-knots15_35.json",
+      "sha256": "0212a81e91459cb1c461569119a95efaeb68d2e27320ef56ed43502c13240f03",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43010",
+      "path": "43010-forecast-backtest-knots15_35.json",
+      "sha256": "8cdd3db43a10c4cf4a8656d679f6b1122bca3fcd68f3658542293585f9924fb4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43011",
+      "path": "43011-forecast-backtest-knots15_35.json",
+      "sha256": "1877e0efd0fe8f7ed5a6b5bea790052f98b5c4c4a39a39d4f9839abb1c28a4cb",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43012",
+      "path": "43012-forecast-backtest-knots15_35.json",
+      "sha256": "8aedd1d2490e81aeee7c82e5ed4050b240233f06f2d1c0b3e26e924520b7b7a4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43013",
+      "path": "43013-forecast-backtest-knots15_35.json",
+      "sha256": "7f456619fbc19c53d42e151cf249e0aeb9423b78475fee72abb836c48d42e963",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43014",
+      "path": "43014-forecast-backtest-knots15_35.json",
+      "sha256": "0f20edb8130a7201a1383f15cc2f56b34176e7e73a885f6cce079c9e2631dee0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43015",
+      "path": "43015-forecast-backtest-knots15_35.json",
+      "sha256": "d04f2e9d8599d88ca8724ae4b5a10a499309a7f1102895629e6c66c4e8b50122",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43016",
+      "path": "43016-forecast-backtest-knots15_35.json",
+      "sha256": "a34587a6b22b6af7939c90d1663219df117e7c228fe49450009209965caf857a",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43017",
+      "path": "43017-forecast-backtest-knots15_35.json",
+      "sha256": "f1be8bf830b249c5bf279599f40edcb91dd30d81f9fc66f525fd68f89cec6ae7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43018",
+      "path": "43018-forecast-backtest-knots15_35.json",
+      "sha256": "5ca12b23116e76526281a35aecba99ae36a5604d22d6da77d5b4f1e69de70581",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43019",
+      "path": "43019-forecast-backtest-knots15_35.json",
+      "sha256": "8cf4f727256cd8e60eaca9261a8283a323da8582406abea16dbd6e45458919c2",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43020",
+      "path": "43020-forecast-backtest-knots15_35.json",
+      "sha256": "a26f357aa64e5034a9dbbc4e9017f247107952bac260a3d10f8b94966a790ccf",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43021",
+      "path": "43021-forecast-backtest-knots15_35.json",
+      "sha256": "52c7534a7fe135b410ba3a8f4b2ea3392b2dcd12c155cfdf921731c3b74da8c6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43022",
+      "path": "43022-forecast-backtest-knots15_35.json",
+      "sha256": "c56d40d272835b7918f5044fa5d37db2ef18f100a7ff4e3623ea0133bf75961e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43023",
+      "path": "43023-forecast-backtest-knots15_35.json",
+      "sha256": "d4749ef95bc8571d51029d977130e7b446dd2180debb5063f85e41515b9bbe5f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43024",
+      "path": "43024-forecast-backtest-knots15_35.json",
+      "sha256": "60a9954c2dbeb6cd94a2a87b060285a91dfb82e1ab4de1778764c1be23f75896",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43025",
+      "path": "43025-forecast-backtest-knots15_35.json",
+      "sha256": "eef1972d138415a768eba3bca995f70ff7aed3954164c6e69f4e159370367607",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43026",
+      "path": "43026-forecast-backtest-knots15_35.json",
+      "sha256": "86832c9e83d6a7ff59220490da52cf36911a6e13e07b97351ece2069b0036d55",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43027",
+      "path": "43027-forecast-backtest-knots15_35.json",
+      "sha256": "6bd6a1abd44de00206f40785abb441fe8b32281684caf9c9b40b40c43b1bf2f6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43028",
+      "path": "43028-forecast-backtest-knots15_35.json",
+      "sha256": "25824d14d157c3541219e7486c1f3bdd12decf61207a9d4f8c59a559471e30f7",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43029",
+      "path": "43029-forecast-backtest-knots15_35.json",
+      "sha256": "c038afa0ad9628ac526acff7a999604d8137f2cc3a9a59d85f7347dcd32ecf9b",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "43030",
+      "path": "43030-forecast-backtest-knots15_35.json",
+      "sha256": "fb1bddeeb033ed925b22f6b481e9e617dc00c3899997e89812644b893e6143f8",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50009",
+      "path": "50009-forecast-backtest-knots15_35.json",
+      "sha256": "678cf871504541a32ac8e25a9ac199b5516b1b0e99568bf59557a11ec5b58bea",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50010",
+      "path": "50010-forecast-backtest-knots15_35.json",
+      "sha256": "9e8c40292d6ea61dbd81ec6466fefa0e94dd5a8cd122d0f0aacfab86ca6644f6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50011",
+      "path": "50011-forecast-backtest-knots15_35.json",
+      "sha256": "696d8c5b8359e88b8a66c78c98d1481af6bd0e1fbe780b38270a9c270cafcec3",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50012",
+      "path": "50012-forecast-backtest-knots15_35.json",
+      "sha256": "3da5e13becf854360fe94a4e93860710ab7b61adeb6749461af77737e006abf0",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50013",
+      "path": "50013-forecast-backtest-knots15_35.json",
+      "sha256": "4ccc6fe9ee023f1e93c47d863b752b987c265d9cfa1610b52177640fc29150dd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50014",
+      "path": "50014-forecast-backtest-knots15_35.json",
+      "sha256": "2c09ce7d4822f39f37201fc079b306bed94739388ba10eba76643bf75242929c",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50015",
+      "path": "50015-forecast-backtest-knots15_35.json",
+      "sha256": "154feefe52a5f7febc021bc94c8f34e14254a0f718f63b7b338bbb228213e795",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50016",
+      "path": "50016-forecast-backtest-knots15_35.json",
+      "sha256": "6750f2d1aa981e3468c480dc0aa9d09c03c3f6dd1d8cee37b90132cb248bb523",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "50017",
+      "path": "50017-forecast-backtest-knots15_35.json",
+      "sha256": "1b928899e82d73fe201d9a36bb16440fa8d30472cc584faf290c8546086e45b1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51001",
+      "path": "51001-forecast-backtest-knots15_35.json",
+      "sha256": "ab935720216b8a12935e8371096bb793156632266f99908c7256151009550b63",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51002",
+      "path": "51002-forecast-backtest-knots15_35.json",
+      "sha256": "d1b0221a1280164c74c219f96b3cd571ccc5a4a61d64c3d748adebdc7ec3b334",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51003",
+      "path": "51003-forecast-backtest-knots15_35.json",
+      "sha256": "40056e77f07a74538c6b3a68f0a0dea556b2d04c1d7e53b40d51d82608bfd3c6",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51004",
+      "path": "51004-forecast-backtest-knots15_35.json",
+      "sha256": "36485ab8e914181288b34a9cd4ab1010d1aaabd9e76366848412f54e6131a5de",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51005",
+      "path": "51005-forecast-backtest-knots15_35.json",
+      "sha256": "2f8bb14ba666168e94d507b0c427c9d8827c055b30f59ea50f2eb2a943b53189",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51006",
+      "path": "51006-forecast-backtest-knots15_35.json",
+      "sha256": "e61c792ecb0804fb5ce735da1b8b644b3bcc1a35a7ac1451197b1c18d758577f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51007",
+      "path": "51007-forecast-backtest-knots15_35.json",
+      "sha256": "a6a5e858a02f1c2783b3309a249d13a465e873f988a1ec63aebf3075809a78b5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51008",
+      "path": "51008-forecast-backtest-knots15_35.json",
+      "sha256": "e78c30234ac4a4c45a0a19d162377a36116c0da9d47f2b95c6eda806919b00bd",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51009",
+      "path": "51009-forecast-backtest-knots15_35.json",
+      "sha256": "8f913539bcc115365eb5e7f31dafcb71c43f14d1a6ee484169876b264677c972",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51010",
+      "path": "51010-forecast-backtest-knots15_35.json",
+      "sha256": "2223e7490f01a3e88939946a537b26a89175c2c6f0542182d5fc6759e5764417",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51011",
+      "path": "51011-forecast-backtest-knots15_35.json",
+      "sha256": "66e8edaeed2516f126a1bc62011f5980ae33b7c30b4627598f300780d2dd5b6e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51012",
+      "path": "51012-forecast-backtest-knots15_35.json",
+      "sha256": "244235004a42cebeb82e14ac4e97ab0e08417b8c263e518a1d2492a9ad32db95",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51013",
+      "path": "51013-forecast-backtest-knots15_35.json",
+      "sha256": "a71f220ce33d1f783010eb68233fcae563457db21422e5ff7bd2b5c8cc6d813d",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51014",
+      "path": "51014-forecast-backtest-knots15_35.json",
+      "sha256": "39e9c4908260950fbfffeef3abac93432f6789817d13a16e453062efed8f7b0e",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51015",
+      "path": "51015-forecast-backtest-knots15_35.json",
+      "sha256": "daed8a77db1d4b289bff2c66f92f5f50adc0456bf32a1af38d8344b5963e4375",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "51016",
+      "path": "51016-forecast-backtest-knots15_35.json",
+      "sha256": "2ab44b9e228eb2606e0e535c78be2f4b471494320310ebe71a7ecc403fa53140",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52001",
+      "path": "52001-forecast-backtest-knots15_35.json",
+      "sha256": "f9d57dc299129018d213161ab968d65940b6908228dbece28b2197e5896de161",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52002",
+      "path": "52002-forecast-backtest-knots15_35.json",
+      "sha256": "2a8be0e6caa806b18ba422d39056a2d0133a863247b2d0996e4f6d5b73786ae8",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52003",
+      "path": "52003-forecast-backtest-knots15_35.json",
+      "sha256": "c271f518356362dd199f9b088498bff3ec725d7b9fd05a7421a41cd64f8a5516",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52004",
+      "path": "52004-forecast-backtest-knots15_35.json",
+      "sha256": "2a761867bdcfa703ea4a975a287fd8a39721e7018fc08dcba57e043843997e31",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52005",
+      "path": "52005-forecast-backtest-knots15_35.json",
+      "sha256": "ac464f8e5eb60b6fd37a9a8f62057975f0be8ddf0a68ec7e696f98ee3b0329d5",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52006",
+      "path": "52006-forecast-backtest-knots15_35.json",
+      "sha256": "bc1b8749cce816d4990656933f07f785dc2d12e454f4ae560779e76ec51fa686",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52007",
+      "path": "52007-forecast-backtest-knots15_35.json",
+      "sha256": "53fefa840c6253ee4745270416efd2323bb0bb99b024188b3e9cbc3183414307",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52008",
+      "path": "52008-forecast-backtest-knots15_35.json",
+      "sha256": "871b657ccfd9c9cbacda1397fbb796cc7bab77d5d602dad3d52a2196116aa573",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52009",
+      "path": "52009-forecast-backtest-knots15_35.json",
+      "sha256": "3553bab6e5473965c936b543c40496da3d5e052315a2a56b80463af70ddbb372",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52010",
+      "path": "52010-forecast-backtest-knots15_35.json",
+      "sha256": "8e155d5c4b56e3675066c041011fcda6081f70fbe0cd580700d7a392079c29d4",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52011",
+      "path": "52011-forecast-backtest-knots15_35.json",
+      "sha256": "6423831cde04adc319673eecb41d02ccb82518a65f6066933a21dde08c4947ab",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52012",
+      "path": "52012-forecast-backtest-knots15_35.json",
+      "sha256": "5d475265faee9cf80c80e3a6ffe21f1e65f851d1ec804935fe084727b63cb04f",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52013",
+      "path": "52013-forecast-backtest-knots15_35.json",
+      "sha256": "5d687b4d6231d4c6c2b86a02e973f167a99cc0d56a8486b7f03389c7b4926a11",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52014",
+      "path": "52014-forecast-backtest-knots15_35.json",
+      "sha256": "3728cee6ad657f767b128f9aed533f122f1cb159c29bcd6c780b36cc293c5604",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52015",
+      "path": "52015-forecast-backtest-knots15_35.json",
+      "sha256": "92b34286ffb5c5f3978b481f1e14d72f46cce785e73c91a7623a8547b6bb42ab",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52016",
+      "path": "52016-forecast-backtest-knots15_35.json",
+      "sha256": "42b5c7ebcd4d958f5f3d3da6e42242af6d622afab013b637f2569e365a0ef7ee",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52017",
+      "path": "52017-forecast-backtest-knots15_35.json",
+      "sha256": "d4831a06c7209758dd4360ced1bddc3cf4752b1ecb04371df6a0262c3f7ac482",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "52018",
+      "path": "52018-forecast-backtest-knots15_35.json",
+      "sha256": "d89affb2d3423ec609dae3971c34773aa367100b04685157a801cd23e6eadce1",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    },
+    {
+      "region": "53001",
+      "path": "53001-forecast-backtest-knots15_35.json",
+      "sha256": "ae06367c7fa833ee8484d23ecbbcf13440869e7c09c9fa5f25ef555e966fa299",
+      "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+      "git_dirty": false
+    }
+  ],
+  "method": "Per region and outcome (all ages), one fold per year; each issue day predicts lead days 0-4 with the archived forecast as future PM2.5 (forecast), with the observed PM2.5 (observed, an oracle) and without PM2.5 (baseline). MAE/MAPE of each issue's 5-day total; peaks are 5-day totals above the training P90. Consecutive issues overlap by four days, so one high stretch can count as several observed peaks and hits.",
+  "exposure": "pm25",
+  "meteorology": "ERA5",
+  "exposure_source": "CAMS",
+  "design": "issue days 1 Jul-31 Oct 2019-2025, model trained up to 1 July - 62 days; lead days 0-4 of the 00 UTC CAMS forecast, earlier lags observed; scored on daily counts per lead day and on each issue's 5-day total; oracle = same model with observed PM2.5, baseline = refit without PM2.5; time spline 6 df + 3 harmonics; peaks are 5-day totals above the training P90",
+  "backtest_inputs": "archived CAMS PM2.5 forecasts; weather, holidays and SRAG observed",
+  "model_spec_version": 7,
+  "basis": {
+    "max_lag": 7,
+    "requested_knots": [
+      15.0,
+      35.0
+    ],
+    "reference": 15.0
+  },
+  "panel_sha256": [
+    "74e8373d28d11cb69a10b72da675ef30ccbc7b5c401f337e1e582a8e10b1fddf"
+  ],
+  "forecasts_sha256": [
+    "31e9bdd6d01292fdb56970ea8f19f2bd20015714b58cd9d6a6c5483d0bbcf3d9"
+  ],
+  "regions": [
+    "11001",
+    "11002",
+    "11003",
+    "11004",
+    "11005",
+    "11006",
+    "11007",
+    "12001",
+    "12002",
+    "12003",
+    "13001",
+    "13002",
+    "13003",
+    "13004",
+    "13005",
+    "13006",
+    "13007",
+    "13008",
+    "13009",
+    "14001",
+    "14002",
+    "15001",
+    "15002",
+    "15003",
+    "15004",
+    "15006",
+    "15007",
+    "15008",
+    "15009",
+    "15010",
+    "15011",
+    "15012",
+    "15013",
+    "15014",
+    "16001",
+    "16002",
+    "16003",
+    "17001",
+    "17002",
+    "17003",
+    "17004",
+    "17005",
+    "17006",
+    "17007",
+    "17008",
+    "21001",
+    "21002",
+    "21003",
+    "21004",
+    "21005",
+    "21006",
+    "21007",
+    "21008",
+    "21009",
+    "21010",
+    "21011",
+    "21012",
+    "21013",
+    "21014",
+    "21015",
+    "21016",
+    "21017",
+    "21018",
+    "21019",
+    "22001",
+    "22002",
+    "22003",
+    "22004",
+    "22005",
+    "22006",
+    "22007",
+    "22008",
+    "22009",
+    "22010",
+    "22011",
+    "22012",
+    "23001",
+    "23011",
+    "23023",
+    "23024",
+    "23025",
+    "24001",
+    "24002",
+    "24003",
+    "24004",
+    "24005",
+    "24006",
+    "24007",
+    "24008",
+    "25001",
+    "25002",
+    "25003",
+    "25004",
+    "25006",
+    "25007",
+    "25008",
+    "25009",
+    "25010",
+    "25011",
+    "25012",
+    "25013",
+    "25014",
+    "25015",
+    "25016",
+    "26001",
+    "26003",
+    "26004",
+    "26005",
+    "26006",
+    "26007",
+    "26008",
+    "26010",
+    "26011",
+    "26012",
+    "27001",
+    "27003",
+    "27004",
+    "27005",
+    "27006",
+    "27007",
+    "27008",
+    "27009",
+    "28003",
+    "28005",
+    "29002",
+    "29003",
+    "29005",
+    "29007",
+    "29008",
+    "29013",
+    "29014",
+    "29020",
+    "29021",
+    "29023",
+    "29024",
+    "29028",
+    "31001",
+    "31002",
+    "31003",
+    "31004",
+    "31006",
+    "31007",
+    "31008",
+    "31009",
+    "31010",
+    "31011",
+    "31012",
+    "31013",
+    "31015",
+    "31016",
+    "31017",
+    "31018",
+    "31019",
+    "31020",
+    "31021",
+    "31022",
+    "31023",
+    "31024",
+    "31025",
+    "31026",
+    "31027",
+    "31028",
+    "31030",
+    "31031",
+    "31032",
+    "31034",
+    "31035",
+    "31036",
+    "31037",
+    "31038",
+    "31040",
+    "31041",
+    "31042",
+    "31044",
+    "31045",
+    "31046",
+    "31047",
+    "31048",
+    "31050",
+    "31051",
+    "31052",
+    "31053",
+    "31055",
+    "31057",
+    "31058",
+    "31059",
+    "31060",
+    "31061",
+    "31062",
+    "31064",
+    "31065",
+    "31066",
+    "31067",
+    "31068",
+    "31070",
+    "31071",
+    "31072",
+    "31073",
+    "31074",
+    "31075",
+    "31076",
+    "31077",
+    "31078",
+    "31079",
+    "31082",
+    "31083",
+    "31084",
+    "31085",
+    "31086",
+    "31087",
+    "31088",
+    "31089",
+    "31090",
+    "31091",
+    "31092",
+    "31093",
+    "31094",
+    "31095",
+    "31096",
+    "31097",
+    "31098",
+    "31099",
+    "31100",
+    "31101",
+    "31102",
+    "32001",
+    "32002",
+    "32003",
+    "32004",
+    "33001",
+    "33002",
+    "33003",
+    "33004",
+    "33005",
+    "33006",
+    "33007",
+    "33008",
+    "33009",
+    "35011",
+    "35012",
+    "35013",
+    "35014",
+    "35015",
+    "35016",
+    "35021",
+    "35022",
+    "35023",
+    "35031",
+    "35032",
+    "35033",
+    "35041",
+    "35051",
+    "35052",
+    "35061",
+    "35062",
+    "35063",
+    "35064",
+    "35065",
+    "35071",
+    "35072",
+    "35073",
+    "35074",
+    "35081",
+    "35082",
+    "35083",
+    "35091",
+    "35092",
+    "35093",
+    "35094",
+    "35095",
+    "35101",
+    "35102",
+    "35103",
+    "35104",
+    "35111",
+    "35112",
+    "35113",
+    "35114",
+    "35115",
+    "35121",
+    "35131",
+    "35132",
+    "35133",
+    "35141",
+    "35142",
+    "35143",
+    "35151",
+    "35152",
+    "35153",
+    "35154",
+    "35155",
+    "35156",
+    "35157",
+    "35161",
+    "35162",
+    "35163",
+    "35171",
+    "35172",
+    "35173",
+    "35174",
+    "41001",
+    "41002",
+    "41003",
+    "41004",
+    "41005",
+    "41006",
+    "41007",
+    "41008",
+    "41009",
+    "41010",
+    "41011",
+    "41012",
+    "41013",
+    "41014",
+    "41015",
+    "41016",
+    "41017",
+    "41018",
+    "41019",
+    "41020",
+    "41021",
+    "41022",
+    "42001",
+    "42002",
+    "42003",
+    "42004",
+    "42005",
+    "42006",
+    "42007",
+    "42008",
+    "42009",
+    "42010",
+    "42011",
+    "42012",
+    "42013",
+    "42014",
+    "42015",
+    "42016",
+    "42017",
+    "43001",
+    "43002",
+    "43003",
+    "43004",
+    "43005",
+    "43006",
+    "43007",
+    "43008",
+    "43009",
+    "43010",
+    "43011",
+    "43012",
+    "43013",
+    "43014",
+    "43015",
+    "43016",
+    "43017",
+    "43018",
+    "43019",
+    "43020",
+    "43021",
+    "43022",
+    "43023",
+    "43024",
+    "43025",
+    "43026",
+    "43027",
+    "43028",
+    "43029",
+    "43030",
+    "50009",
+    "50010",
+    "50011",
+    "50012",
+    "50013",
+    "50014",
+    "50015",
+    "50016",
+    "50017",
+    "51001",
+    "51002",
+    "51003",
+    "51004",
+    "51005",
+    "51006",
+    "51007",
+    "51008",
+    "51009",
+    "51010",
+    "51011",
+    "51012",
+    "51013",
+    "51014",
+    "51015",
+    "51016",
+    "52001",
+    "52002",
+    "52003",
+    "52004",
+    "52005",
+    "52006",
+    "52007",
+    "52008",
+    "52009",
+    "52010",
+    "52011",
+    "52012",
+    "52013",
+    "52014",
+    "52015",
+    "52016",
+    "52017",
+    "52018",
+    "53001"
+  ],
+  "dirty_check_includes_untracked": true,
+  "any_region_dirty": false,
+  "exposure_error": [
+    {
+      "season": "all",
+      "lead_day": 0,
+      "regions": 413,
+      "median_mean_observed": 10.256607385582312,
+      "median_bias": -2.699777575057519,
+      "median_mae": 4.5721455724579485,
+      "median_correlation": 0.5106152999159004
+    },
+    {
+      "season": "all",
+      "lead_day": 1,
+      "regions": 413,
+      "median_mean_observed": 10.257208710709223,
+      "median_bias": -3.0349654890432984,
+      "median_mae": 4.791833855384682,
+      "median_correlation": 0.4761029506221077
+    },
+    {
+      "season": "all",
+      "lead_day": 2,
+      "regions": 413,
+      "median_mean_observed": 10.258058532592003,
+      "median_bias": -3.1191664548413436,
+      "median_mae": 4.898835456295834,
+      "median_correlation": 0.43433385843091576
+    },
+    {
+      "season": "all",
+      "lead_day": 3,
+      "regions": 413,
+      "median_mean_observed": 10.259548477224518,
+      "median_bias": -3.252800986790773,
+      "median_mae": 4.9231469068526374,
+      "median_correlation": 0.42166810939435767
+    },
+    {
+      "season": "all",
+      "lead_day": 4,
+      "regions": 413,
+      "median_mean_observed": 10.260904561958123,
+      "median_bias": -3.250852744651877,
+      "median_mae": 5.015248726935462,
+      "median_correlation": 0.398365015905983
+    },
+    {
+      "season": "jul_oct",
+      "lead_day": 0,
+      "regions": 413,
+      "median_mean_observed": 13.646756392498933,
+      "median_bias": -4.538978747751217,
+      "median_mae": 6.23245789331526,
+      "median_correlation": 0.5510137726265404
+    },
+    {
+      "season": "jul_oct",
+      "lead_day": 1,
+      "regions": 413,
+      "median_mean_observed": 13.646756392498933,
+      "median_bias": -4.572245372597358,
+      "median_mae": 6.510143923032473,
+      "median_correlation": 0.5148345765358594
+    },
+    {
+      "season": "jul_oct",
+      "lead_day": 2,
+      "regions": 413,
+      "median_mean_observed": 13.646756392498933,
+      "median_bias": -4.640085585482819,
+      "median_mae": 6.666125612012305,
+      "median_correlation": 0.47156150340647934
+    },
+    {
+      "season": "jul_oct",
+      "lead_day": 3,
+      "regions": 413,
+      "median_mean_observed": 13.646756392498933,
+      "median_bias": -4.696477142418265,
+      "median_mae": 6.846861775909771,
+      "median_correlation": 0.4440490509359923
+    },
+    {
+      "season": "jul_oct",
+      "lead_day": 4,
+      "regions": 413,
+      "median_mean_observed": 13.646756392498933,
+      "median_bias": -4.738248100568296,
+      "median_mae": 6.872461548715662,
+      "median_correlation": 0.4148822998152565
+    }
+  ],
+  "results": [
+    {
+      "outcome": "asthma",
+      "regions": 411,
+      "folds": 2842,
+      "issue_days": 349566,
+      "fold_errors": 49,
+      "stratum_errors": 0,
+      "median_mae_ratio_forecast_baseline": 1.0010188472980066,
+      "median_mae_ratio_observed_baseline": 1.0017448437048737,
+      "median_mae_ratio_forecast_observed": 0.999446061980063,
+      "share_folds_forecast_better_than_baseline": 0.47994370161857847,
+      "median_mape_forecast": 64.2433711882,
+      "median_mape_observed": 64.6510911191,
+      "median_mape_baseline": 63.1754222044,
+      "observed_peaks": 17724,
+      "peaks_forecast": {
+        "precision": 0.1682056401297729,
+        "recall": 0.30422026630557436,
+        "hits": 5392
+      },
+      "peaks_observed": {
+        "precision": 0.1673785453092831,
+        "recall": 0.30732340329496727,
+        "hits": 5447
+      },
+      "peaks_baseline": {
+        "precision": 0.1709194133417442,
+        "recall": 0.3057436244640036,
+        "hits": 5419
+      },
+      "by_lead": [
+        {
+          "lead_day": 0,
+          "median_mae_ratio_forecast_baseline": 1.0001353374866873,
+          "median_mae_ratio_forecast_observed": 0.9998754247361444
+        },
+        {
+          "lead_day": 1,
+          "median_mae_ratio_forecast_baseline": 0.9997993644255502,
+          "median_mae_ratio_forecast_observed": 0.9995920638515376
+        },
+        {
+          "lead_day": 2,
+          "median_mae_ratio_forecast_baseline": 0.9996023639029101,
+          "median_mae_ratio_forecast_observed": 0.9994263062844776
+        },
+        {
+          "lead_day": 3,
+          "median_mae_ratio_forecast_baseline": 0.9991898911592421,
+          "median_mae_ratio_forecast_observed": 0.9991453599890947
+        },
+        {
+          "lead_day": 4,
+          "median_mae_ratio_forecast_baseline": 0.9991818265567198,
+          "median_mae_ratio_forecast_observed": 0.9992552903823426
+        }
+      ]
+    },
+    {
+      "outcome": "circulatory",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "median_mae_ratio_forecast_baseline": 1.0045540134208866,
+      "median_mae_ratio_observed_baseline": 1.0042956775892533,
+      "median_mae_ratio_forecast_observed": 0.9994155652643419,
+      "share_folds_forecast_better_than_baseline": 0.4394572025052192,
+      "median_mape_forecast": 25.374650231300002,
+      "median_mape_observed": 25.4728074856,
+      "median_mape_baseline": 24.93514609465,
+      "observed_peaks": 67155,
+      "peaks_forecast": {
+        "precision": 0.4565227187382651,
+        "recall": 0.45257985257985256,
+        "hits": 30393
+      },
+      "peaks_observed": {
+        "precision": 0.4562542156936221,
+        "recall": 0.4532648350830169,
+        "hits": 30439
+      },
+      "peaks_baseline": {
+        "precision": 0.4625385867003239,
+        "recall": 0.4529372347554166,
+        "hits": 30417
+      },
+      "by_lead": [
+        {
+          "lead_day": 0,
+          "median_mae_ratio_forecast_baseline": 1.001890256031483,
+          "median_mae_ratio_forecast_observed": 0.9997862478049095
+        },
+        {
+          "lead_day": 1,
+          "median_mae_ratio_forecast_baseline": 1.0019677310631685,
+          "median_mae_ratio_forecast_observed": 0.9997843556684648
+        },
+        {
+          "lead_day": 2,
+          "median_mae_ratio_forecast_baseline": 1.0018648082436798,
+          "median_mae_ratio_forecast_observed": 0.9997493443403698
+        },
+        {
+          "lead_day": 3,
+          "median_mae_ratio_forecast_baseline": 1.001810945744984,
+          "median_mae_ratio_forecast_observed": 0.9997028561462574
+        },
+        {
+          "lead_day": 4,
+          "median_mae_ratio_forecast_baseline": 1.0018682775053058,
+          "median_mae_ratio_forecast_observed": 0.9995523115962142
+        }
+      ]
+    },
+    {
+      "outcome": "negative_control",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "median_mae_ratio_forecast_baseline": 1.0066958093197163,
+      "median_mae_ratio_observed_baseline": 1.0061710057916522,
+      "median_mae_ratio_forecast_observed": 0.9991251217944135,
+      "share_folds_forecast_better_than_baseline": 0.4144050104384134,
+      "median_mape_forecast": 22.277126685749998,
+      "median_mape_observed": 22.190410292400003,
+      "median_mape_baseline": 21.70099426815,
+      "observed_peaks": 112993,
+      "peaks_forecast": {
+        "precision": 0.5382974299635693,
+        "recall": 0.526997247617109,
+        "hits": 59547
+      },
+      "peaks_observed": {
+        "precision": 0.5379743964289279,
+        "recall": 0.5247670209659006,
+        "hits": 59295
+      },
+      "peaks_baseline": {
+        "precision": 0.5427345322220486,
+        "recall": 0.5227049463241086,
+        "hits": 59062
+      },
+      "by_lead": [
+        {
+          "lead_day": 0,
+          "median_mae_ratio_forecast_baseline": 1.0025331319871573,
+          "median_mae_ratio_forecast_observed": 0.9998436103952655
+        },
+        {
+          "lead_day": 1,
+          "median_mae_ratio_forecast_baseline": 1.0025353109526147,
+          "median_mae_ratio_forecast_observed": 0.9998090229536758
+        },
+        {
+          "lead_day": 2,
+          "median_mae_ratio_forecast_baseline": 1.0026481166230374,
+          "median_mae_ratio_forecast_observed": 0.9995915542917297
+        },
+        {
+          "lead_day": 3,
+          "median_mae_ratio_forecast_baseline": 1.002455748031803,
+          "median_mae_ratio_forecast_observed": 0.9994188583117651
+        },
+        {
+          "lead_day": 4,
+          "median_mae_ratio_forecast_baseline": 1.0021655597010768,
+          "median_mae_ratio_forecast_observed": 0.9992998595270645
+        }
+      ]
+    },
+    {
+      "outcome": "pneumonia",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "median_mae_ratio_forecast_baseline": 1.0029829127594376,
+      "median_mae_ratio_observed_baseline": 1.002717634910826,
+      "median_mae_ratio_forecast_observed": 0.9991520500865385,
+      "share_folds_forecast_better_than_baseline": 0.4488517745302714,
+      "median_mape_forecast": 45.6009076859,
+      "median_mape_observed": 45.86473556505,
+      "median_mape_baseline": 45.2228111415,
+      "observed_peaks": 33674,
+      "peaks_forecast": {
+        "precision": 0.22085048010973937,
+        "recall": 0.37770980578487856,
+        "hits": 12719
+      },
+      "peaks_observed": {
+        "precision": 0.2209460841115125,
+        "recall": 0.38504484171764564,
+        "hits": 12966
+      },
+      "peaks_baseline": {
+        "precision": 0.22038917826594429,
+        "recall": 0.3756904436657362,
+        "hits": 12651
+      },
+      "by_lead": [
+        {
+          "lead_day": 0,
+          "median_mae_ratio_forecast_baseline": 1.0014156245195953,
+          "median_mae_ratio_forecast_observed": 0.9996405491150591
+        },
+        {
+          "lead_day": 1,
+          "median_mae_ratio_forecast_baseline": 1.0014691994115663,
+          "median_mae_ratio_forecast_observed": 0.9993435928437042
+        },
+        {
+          "lead_day": 2,
+          "median_mae_ratio_forecast_baseline": 1.0012638389693298,
+          "median_mae_ratio_forecast_observed": 0.9991592281609374
+        },
+        {
+          "lead_day": 3,
+          "median_mae_ratio_forecast_baseline": 1.0012697732005127,
+          "median_mae_ratio_forecast_observed": 0.9993583932480596
+        },
+        {
+          "lead_day": 4,
+          "median_mae_ratio_forecast_baseline": 1.0012964854347433,
+          "median_mae_ratio_forecast_observed": 0.9992583448339274
+        }
+      ]
+    },
+    {
+      "outcome": "respiratory",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "median_mae_ratio_forecast_baseline": 1.003033897245764,
+      "median_mae_ratio_observed_baseline": 1.0029401253912158,
+      "median_mae_ratio_forecast_observed": 0.9993199410570717,
+      "share_folds_forecast_better_than_baseline": 0.45128740431454417,
+      "median_mape_forecast": 34.57899564755,
+      "median_mape_observed": 34.83108105885,
+      "median_mape_baseline": 34.579262341749995,
+      "observed_peaks": 38579,
+      "peaks_forecast": {
+        "precision": 0.2501583782071587,
+        "recall": 0.40941963244252055,
+        "hits": 15795
+      },
+      "peaks_observed": {
+        "precision": 0.2497395792845038,
+        "recall": 0.41636641696259624,
+        "hits": 16063
+      },
+      "peaks_baseline": {
+        "precision": 0.24862201304546963,
+        "recall": 0.4080458280411623,
+        "hits": 15742
+      },
+      "by_lead": [
+        {
+          "lead_day": 0,
+          "median_mae_ratio_forecast_baseline": 1.0014409933291157,
+          "median_mae_ratio_forecast_observed": 0.9996974873940996
+        },
+        {
+          "lead_day": 1,
+          "median_mae_ratio_forecast_baseline": 1.001535070275814,
+          "median_mae_ratio_forecast_observed": 0.9994127896962977
+        },
+        {
+          "lead_day": 2,
+          "median_mae_ratio_forecast_baseline": 1.0015466324988616,
+          "median_mae_ratio_forecast_observed": 0.9991798306948911
+        },
+        {
+          "lead_day": 3,
+          "median_mae_ratio_forecast_baseline": 1.0015897176593844,
+          "median_mae_ratio_forecast_observed": 0.9992123652373166
+        },
+        {
+          "lead_day": 4,
+          "median_mae_ratio_forecast_baseline": 1.001522747039397,
+          "median_mae_ratio_forecast_observed": 0.9991771623708028
+        }
+      ]
+    }
+  ]
+}

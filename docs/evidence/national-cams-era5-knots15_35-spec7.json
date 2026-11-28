@@ -1,0 +1,4457 @@
+{
+  "generated_at": "2026-11-28T15:00:19.576243+00:00",
+  "software": {
+    "pyreaddbc": "2.0.4",
+    "dbfread": "2.0.7",
+    "polars": "2.1.0",
+    "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+    "git_dirty": false,
+    "git_dirty_includes_untracked": true
+  },
+  "mode": "research",
+  "validated": false,
+  "inputs": [
+    {
+      "region": "11001",
+      "path": "11001-knots15_35.json",
+      "sha256": "a9d44a8c52f00084976487d3bbfa86810e01ee6121d1bf2f75ddbf0864d49616",
+      "generated_at": "2026-11-26T12:08:26.514789+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "11002",
+      "path": "11002-knots15_35.json",
+      "sha256": "f812acbb24ac8391390e45fa5390574265e4ed752b325a6e0890ed7e18599628",
+      "generated_at": "2026-11-26T12:08:29.280591+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "11003",
+      "path": "11003-knots15_35.json",
+      "sha256": "9e350f132cc79ad52ca6a159ecb43f6f06be95e702da658fa0e90d8fba239205",
+      "generated_at": "2026-11-26T12:09:52.003225+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "11004",
+      "path": "11004-knots15_35.json",
+      "sha256": "121ec0c28410e354011e5342ee85afd774ea63d22623ccdca1aec151899a3850",
+      "generated_at": "2026-11-26T12:10:00.842866+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "11005",
+      "path": "11005-knots15_35.json",
+      "sha256": "2b5abe07280e5b9cdc280b0e55519639c53c914de01eca2fb44122258d7ae69e",
+      "generated_at": "2026-11-26T12:11:34.664211+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "11006",
+      "path": "11006-knots15_35.json",
+      "sha256": "a2ed53fc4649afed721c8074da5ffa0fb8bfe42fff4386942d6dd28a02b1504c",
+      "generated_at": "2026-11-26T12:11:21.636893+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "11007",
+      "path": "11007-knots15_35.json",
+      "sha256": "7d97d4265292e2b0885b96b54b26070c6f9c9a20505141370107dc41df11ab5a",
+      "generated_at": "2026-11-26T12:13:22.450354+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "12001",
+      "path": "12001-knots15_35.json",
+      "sha256": "b27ef6bc4213aff3eafc7804b99507141e571a0d7a35b58635334c9b1f3f8f4a",
+      "generated_at": "2026-11-26T12:13:07.752720+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "12002",
+      "path": "12002-knots15_35.json",
+      "sha256": "c4b73641bd53e0de03519847173adea1dc6678d979a0c13a64b1a730cf589ac9",
+      "generated_at": "2026-11-26T12:14:56.184864+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "12003",
+      "path": "12003-knots15_35.json",
+      "sha256": "059c7b6b05d7a883bdcc9756c4ec0d95d4632206d55f335c7a67769983b98792",
+      "generated_at": "2026-11-26T12:15:08.568240+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13001",
+      "path": "13001-knots15_35.json",
+      "sha256": "755560287be48d3e7ad3da78f5a078e0a7ba035a68427b5e6c7945cd390481df",
+      "generated_at": "2026-11-26T12:16:59.242828+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13002",
+      "path": "13002-knots15_35.json",
+      "sha256": "033b36c30c95fc80d05e883d845e325b94cdd8b15641cb3790b7eb411757df1a",
+      "generated_at": "2026-11-26T12:17:13.510690+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13003",
+      "path": "13003-knots15_35.json",
+      "sha256": "9cf67566d8285bd720d345a5e5f0e12c855d183aef485f378c6f29eaa7b12df6",
+      "generated_at": "2026-11-26T12:18:18.711781+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13004",
+      "path": "13004-knots15_35.json",
+      "sha256": "23f2523158e60aef7720d9dd3fa252aa23d57a28f72aa9d611dd2e5520857ad4",
+      "generated_at": "2026-11-26T12:18:32.236877+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13005",
+      "path": "13005-knots15_35.json",
+      "sha256": "064e371f121ee8f5a87f02db8865a115da008d858232c5e3836d3977c456b9d0",
+      "generated_at": "2026-11-26T12:20:03.501187+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13006",
+      "path": "13006-knots15_35.json",
+      "sha256": "68acedde82523caca6a030c93d7f1a7b5bf38feced5d459748ce7b78164f27fe",
+      "generated_at": "2026-11-26T12:19:51.570847+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13007",
+      "path": "13007-knots15_35.json",
+      "sha256": "e5c06bf0547fd7044a405f90255647866ce94763dc4590ee91232c5950a655c5",
+      "generated_at": "2026-11-26T12:21:28.181690+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13008",
+      "path": "13008-knots15_35.json",
+      "sha256": "62df264a171b1ca150357ce4a1cf2538a82f0817f7029e065a3b5d6f35edd7c8",
+      "generated_at": "2026-11-26T12:21:29.391532+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "13009",
+      "path": "13009-knots15_35.json",
+      "sha256": "3ee5ebe4b8865329cff01da680cf2f56a3a4aa708b676454e7e893a3c21ec5a2",
+      "generated_at": "2026-11-26T12:23:10.162629+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "14001",
+      "path": "14001-knots15_35.json",
+      "sha256": "4500bb7ff8709a95ec783a813d785af5fb4ccb42efb53e2633e8c1804e542bfe",
+      "generated_at": "2026-11-26T12:23:19.219946+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "14002",
+      "path": "14002-knots15_35.json",
+      "sha256": "337aab8b8bdd8ee5bd5d37f47a239cc81fa144c3c54fa4ae6167639208478b0f",
+      "generated_at": "2026-11-26T12:24:19.572544+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15001",
+      "path": "15001-knots15_35.json",
+      "sha256": "74a9260607c78e6dea94094a84929b7226549ff9ba8d694d0fb5754317d8949c",
+      "generated_at": "2026-11-26T12:24:37.216862+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15002",
+      "path": "15002-knots15_35.json",
+      "sha256": "2621f0015e7897729f221aa4ba415cf7f8923c45ec8dc1206814f4b314138e79",
+      "generated_at": "2026-11-26T12:25:33.557988+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15003",
+      "path": "15003-knots15_35.json",
+      "sha256": "ffa43c1c11fe1b66e7bc939a3bc4b083c54bb7df59d4b683a72c3481dce725df",
+      "generated_at": "2026-11-26T12:25:56.660908+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15004",
+      "path": "15004-knots15_35.json",
+      "sha256": "205f8c886f33247c0204dd3ff63139070a6ca47144a78153829af817be2ab00e",
+      "generated_at": "2026-11-26T12:27:10.020970+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15006",
+      "path": "15006-knots15_35.json",
+      "sha256": "d4a3e64a7961058cf4a555c8f7cc220451915fd46a0c9553fdfdb20bff8ce0f1",
+      "generated_at": "2026-11-26T12:27:16.788882+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15007",
+      "path": "15007-knots15_35.json",
+      "sha256": "a58855fb16066da8c8cbd7798c97f6d0d9f1af1a89505d6182a8c0c09950ea29",
+      "generated_at": "2026-11-26T12:28:50.016760+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15008",
+      "path": "15008-knots15_35.json",
+      "sha256": "542a34868888031fdc6121e3706949636bb93b51bc90367a24b731a994d675cd",
+      "generated_at": "2026-11-26T12:28:53.574543+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15009",
+      "path": "15009-knots15_35.json",
+      "sha256": "7fb7f274cdee09accfa89df28f58849266456e57a1d49f1eedda3a0c35d83ab9",
+      "generated_at": "2026-11-26T12:30:29.979533+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15010",
+      "path": "15010-knots15_35.json",
+      "sha256": "9577898b7146372416aad2f32db7107f6c8bf8b221a18c585c72eeabd73d46f3",
+      "generated_at": "2026-11-26T12:30:07.506508+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15011",
+      "path": "15011-knots15_35.json",
+      "sha256": "bf6a617585b7776c6eeb403d63ede6898389629e94b4ad3969a10e5e88f06667",
+      "generated_at": "2026-11-26T12:31:20.892018+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15012",
+      "path": "15012-knots15_35.json",
+      "sha256": "6ee360933fe62de6b71fa6848abce4a8c1259f8ab48085cfa1adc33aadd0b128",
+      "generated_at": "2026-11-26T12:31:47.200739+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15013",
+      "path": "15013-knots15_35.json",
+      "sha256": "a0d07eedb329f4956c63ae86d162433679352de9264101fb63def13facc56631",
+      "generated_at": "2026-11-26T12:32:49.532086+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "15014",
+      "path": "15014-knots15_35.json",
+      "sha256": "08476c8db5f94383995d067767847deb8c0d440d1f7b1a89cf282e9efd19be4a",
+      "generated_at": "2026-11-26T12:33:16.842417+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "16001",
+      "path": "16001-knots15_35.json",
+      "sha256": "a1d252ace17fee0f73043a90642a99ca5972830c4054e863a6aa30682723787a",
+      "generated_at": "2026-11-26T12:34:32.850071+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "16002",
+      "path": "16002-knots15_35.json",
+      "sha256": "56a6aa422490b725473d73ecf7c67edf0541278dc0204664b1b1a428e557ff71",
+      "generated_at": "2026-11-26T12:35:17.135028+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "16003",
+      "path": "16003-knots15_35.json",
+      "sha256": "4b10517f0fa1db0946f5cdd07b3e14d141c7b2baaacfea0883dd466f31bad1f4",
+      "generated_at": "2026-11-26T12:36:15.412101+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17001",
+      "path": "17001-knots15_35.json",
+      "sha256": "70b618ce9484402162be0fd64cab94a3a7f79134bdbd0973a1389108abbdd1ec",
+      "generated_at": "2026-11-26T12:36:47.957692+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17002",
+      "path": "17002-knots15_35.json",
+      "sha256": "50952ef4f498e0c4bbf69bc69f1a8a0d948cb7f5b6e2cdd88db40916f4bd93fb",
+      "generated_at": "2026-11-26T12:37:57.874198+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17003",
+      "path": "17003-knots15_35.json",
+      "sha256": "5066f2cf0fc1a4d5de1287f69a5fd67f465403450d45c3cb8de1fec40064b3f0",
+      "generated_at": "2026-11-26T12:39:28.353821+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17004",
+      "path": "17004-knots15_35.json",
+      "sha256": "08d45eaf695f7419184a65c67340b07530b4c6b80b118eaf6f6bf03f43e203ab",
+      "generated_at": "2026-11-26T12:40:04.319048+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17005",
+      "path": "17005-knots15_35.json",
+      "sha256": "d5bc3b667382a7df16f06ccdac16bbc79ef1900ab3e316e8de852f19431539dc",
+      "generated_at": "2026-11-26T12:41:31.435440+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17006",
+      "path": "17006-knots15_35.json",
+      "sha256": "0d5c9618456cd7f97ca25d947e108596c982145017c0acc50b88f5e87a0c77c8",
+      "generated_at": "2026-11-26T12:42:11.476918+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17007",
+      "path": "17007-knots15_35.json",
+      "sha256": "5822b768c13dbb7bf39599add349b8225583a79bbf56a22e0401eb33a0fe1c7c",
+      "generated_at": "2026-11-26T12:42:58.590594+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "17008",
+      "path": "17008-knots15_35.json",
+      "sha256": "ffbb4d791591ea3dbf594d8bd020b66f7ddbfbeaefbc416b78a348196a9b8908",
+      "generated_at": "2026-11-26T12:43:25.240321+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21001",
+      "path": "21001-knots15_35.json",
+      "sha256": "efdda09c334154d900130d924ad8419e335ad1237d88b1e40b66cc9bb6944e38",
+      "generated_at": "2026-11-26T12:44:32.219457+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21002",
+      "path": "21002-knots15_35.json",
+      "sha256": "2d76c9ec129b5079e26f8ce2e81ff71045e74cfef215461fba7b5f33b76a3034",
+      "generated_at": "2026-11-26T12:45:01.562117+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21003",
+      "path": "21003-knots15_35.json",
+      "sha256": "fd17d404f6dcd9b46ef2743d26b829f77018a5c9277b650d4ba37c3ac0ca14fd",
+      "generated_at": "2026-11-26T12:46:12.156058+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21004",
+      "path": "21004-knots15_35.json",
+      "sha256": "8bf5f1d819cc028355f4d3e5638c4f4b154fc427d163711d677283974bdbdbd7",
+      "generated_at": "2026-11-26T12:46:41.979288+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21005",
+      "path": "21005-knots15_35.json",
+      "sha256": "7c1e2ef98e07ae430a6843faed516074e4662dd9ec9fcbf455503eb605efed9d",
+      "generated_at": "2026-11-26T12:48:05.204994+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21006",
+      "path": "21006-knots15_35.json",
+      "sha256": "95a791f37e2223285f4867c396d2a9c23b3f9711aea040e65c8712e262073679",
+      "generated_at": "2026-11-26T12:48:19.896793+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21007",
+      "path": "21007-knots15_35.json",
+      "sha256": "0e7c7144a22d881b745acb34b7d2a2cd5ff0f512190aa1bbf44ed67374f0f202",
+      "generated_at": "2026-11-26T12:49:38.762076+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21008",
+      "path": "21008-knots15_35.json",
+      "sha256": "d0ce37d2fdb190d29080bb15e89e32a1f8ec5a85534dc1073ad939291700315d",
+      "generated_at": "2026-11-26T12:49:52.015942+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21009",
+      "path": "21009-knots15_35.json",
+      "sha256": "18c89c2ad972f2352a79a9cc7194462110215a07303a39ba0886bee46d03b5d8",
+      "generated_at": "2026-11-26T12:50:57.601625+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21010",
+      "path": "21010-knots15_35.json",
+      "sha256": "b323ec628cf7cc7cfdf13fba1437fd35e56f710d533da17a75ee13aafcba14bc",
+      "generated_at": "2026-11-26T12:51:41.048876+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21011",
+      "path": "21011-knots15_35.json",
+      "sha256": "7f13dbdf668218679c786b711d5209b4c0b778f7c6f8488ca7cefe7fd8d71dbf",
+      "generated_at": "2026-11-26T12:52:28.351206+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21012",
+      "path": "21012-knots15_35.json",
+      "sha256": "d3726eec58b32be4639544e969e06ae64c1acdeaa5196223c354bf9826b561d8",
+      "generated_at": "2026-11-26T12:53:15.198122+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21013",
+      "path": "21013-knots15_35.json",
+      "sha256": "0b03456d659d25eaabe2ba5d3224ef0c2c3aa7acc9b50f95ca142034a880713c",
+      "generated_at": "2026-11-26T12:53:47.640123+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21014",
+      "path": "21014-knots15_35.json",
+      "sha256": "88292166a7299b861f54895871601794df98f64427b9126296b752e7b5289efb",
+      "generated_at": "2026-11-26T12:54:51.153788+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21015",
+      "path": "21015-knots15_35.json",
+      "sha256": "ee9589bfc2cb71608a7f86960926cc9f75cce2be88380719f0ea3756ea7a3102",
+      "generated_at": "2026-11-26T12:55:18.656632+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21016",
+      "path": "21016-knots15_35.json",
+      "sha256": "d9444dcc560b87d2c00fc9dd294c87e5cfc2042243ff29686a1ed726f053cae6",
+      "generated_at": "2026-11-26T12:56:37.538798+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21017",
+      "path": "21017-knots15_35.json",
+      "sha256": "d3421321c0298cf80bc3ec475a3ebdb6d2bb38672f512bbceda60a6c6042d2a8",
+      "generated_at": "2026-11-26T12:57:20.886957+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21018",
+      "path": "21018-knots15_35.json",
+      "sha256": "39cc46d3a5d0204e27782985d4e1254408b5703dba9ac15fb9a9bdb537488707",
+      "generated_at": "2026-11-26T12:58:15.111243+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "21019",
+      "path": "21019-knots15_35.json",
+      "sha256": "5a0efebecd26ad638daacb97cb83c0ccc4cd4b3fc0ae0831cf9e55e1d6cd4fbd",
+      "generated_at": "2026-11-26T12:59:16.371166+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22001",
+      "path": "22001-knots15_35.json",
+      "sha256": "d832c719b5cebdf7798cd03323aa12e1a1ac195e20cc36917176df530f344a45",
+      "generated_at": "2026-11-26T12:59:55.216087+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22002",
+      "path": "22002-knots15_35.json",
+      "sha256": "a27b77fd60c3fc420143b93958e74c64b94e275215b613909a8a3129ee24652c",
+      "generated_at": "2026-11-26T13:00:39.407877+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22003",
+      "path": "22003-knots15_35.json",
+      "sha256": "181ca3be3c3384b389a77235be1bf28529b4da26ad782393e4a7ffefd1cb21d0",
+      "generated_at": "2026-11-26T13:01:42.307589+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22004",
+      "path": "22004-knots15_35.json",
+      "sha256": "8a910f2c3191eb8e4220516fbd3400ca7f7af2ed3fd29cf5976dbb44a6e6c463",
+      "generated_at": "2026-11-26T13:02:05.136374+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22005",
+      "path": "22005-knots15_35.json",
+      "sha256": "69de48c6db67248f93030a533952b808c1b766494386a4852de7d88c191a57f9",
+      "generated_at": "2026-11-26T13:03:09.635980+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22006",
+      "path": "22006-knots15_35.json",
+      "sha256": "779ad282032d01470acec05ec3d9b3bcecae0e84be1788f5e83ed68068dad1e8",
+      "generated_at": "2026-11-26T13:03:54.175680+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22007",
+      "path": "22007-knots15_35.json",
+      "sha256": "7207ee11aab06437308daba4d8a783dd120d5097a7540f1da3847e5ee21f949d",
+      "generated_at": "2026-11-26T13:04:27.749224+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22008",
+      "path": "22008-knots15_35.json",
+      "sha256": "b2c15f9bd43f42ef4c6918fcc9f46352c176da0e2b5f6fca2c407971ddc98563",
+      "generated_at": "2026-11-26T13:05:27.294747+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22009",
+      "path": "22009-knots15_35.json",
+      "sha256": "13251b7bc61817098a62a24a2e99115ee97270d14ea2c84f1e5ee56b819458c8",
+      "generated_at": "2026-11-26T13:05:49.268664+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22010",
+      "path": "22010-knots15_35.json",
+      "sha256": "68f758603d7686e0e3eaa743ea3428d7ef946182074a3cf055ba8406176a8348",
+      "generated_at": "2026-11-26T13:07:11.541891+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22011",
+      "path": "22011-knots15_35.json",
+      "sha256": "897bea79a9f0eb9b8971c2267b2cb6cd8e5ff2755d05a47e6029dc9788660b73",
+      "generated_at": "2026-11-26T13:07:23.563640+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "22012",
+      "path": "22012-knots15_35.json",
+      "sha256": "88798d4b73ca95876388cf1e22520cec9850e8504c8413bae22eac1157702443",
+      "generated_at": "2026-11-26T13:09:00.777397+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "23001",
+      "path": "23001-knots15_35.json",
+      "sha256": "978a7fcbb6f81fa018d558385b2c583add8f5c503678db7f3acc28b970e21687",
+      "generated_at": "2026-11-26T13:08:50.095665+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "23011",
+      "path": "23011-knots15_35.json",
+      "sha256": "57d1f8a712f1a869d63cf982353af85a0e0c71767c319004f32ce476a953a241",
+      "generated_at": "2026-11-26T13:10:28.379845+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "23023",
+      "path": "23023-knots15_35.json",
+      "sha256": "8b460bbda65f8841a04a5f162088ec074982eda595e395e4a489712e21e9f09f",
+      "generated_at": "2026-11-26T13:10:40.286563+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "23024",
+      "path": "23024-knots15_35.json",
+      "sha256": "422d328346e841f209d9e42e999f134c6a8c08dc753e8150e187a17f3f5b9119",
+      "generated_at": "2026-11-26T13:12:27.710361+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "23025",
+      "path": "23025-knots15_35.json",
+      "sha256": "770f297b2a559969f31129ad117d527db230a0f82c498aef4799000e883c9af3",
+      "generated_at": "2026-11-26T13:12:29.805290+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24001",
+      "path": "24001-knots15_35.json",
+      "sha256": "ef7a8347fb910d29c9ced6f6b107494f75294620acdba3159241e3fbab07a732",
+      "generated_at": "2026-11-26T13:14:02.054964+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24002",
+      "path": "24002-knots15_35.json",
+      "sha256": "cecbff99c6dbe89b76fd4753ea31735c806c0ab85cd1ce58ee6b09d8d4ae0174",
+      "generated_at": "2026-11-26T13:13:53.481565+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24003",
+      "path": "24003-knots15_35.json",
+      "sha256": "b93fb4052566295aad6b1ba73835c8f4a1d6dbc1bbf59a97a8fb22c3cbb70b3f",
+      "generated_at": "2026-11-26T13:15:52.985255+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24004",
+      "path": "24004-knots15_35.json",
+      "sha256": "be1f0681a89a8cbde15d539ed49be39eac94b6c4578ffb015b7977bfc007d6d5",
+      "generated_at": "2026-11-26T13:15:51.851470+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24005",
+      "path": "24005-knots15_35.json",
+      "sha256": "4f18b5c947b17aeed0adf8af76707f2fb6e083578e8aed5ef6eba5b25686c852",
+      "generated_at": "2026-11-26T13:17:33.986090+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24006",
+      "path": "24006-knots15_35.json",
+      "sha256": "5e40ccf1851115e94b7a0669463ec01669fc278aac73b7ec0e822b86eba44b5b",
+      "generated_at": "2026-11-26T13:17:34.903136+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24007",
+      "path": "24007-knots15_35.json",
+      "sha256": "ec66b6419ad62fc611e49aa9551566a24a8d148f899e1833f91a401023b8af15",
+      "generated_at": "2026-11-26T13:18:45.519914+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "24008",
+      "path": "24008-knots15_35.json",
+      "sha256": "837fa4ea24ca6231aefe9d7e85ca2b3601d20d1fc5fd98b5b3fadfe32df6202e",
+      "generated_at": "2026-11-26T13:18:52.479353+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25001",
+      "path": "25001-knots15_35.json",
+      "sha256": "d5e317eea54148db9311464a62f17871213e471a7dda7415f30800e45ab34baa",
+      "generated_at": "2026-11-26T13:20:10.477578+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25002",
+      "path": "25002-knots15_35.json",
+      "sha256": "94b81a4918cb0d74af9536213cf5032369b7dc8c8ee31b028d36a8014c3769eb",
+      "generated_at": "2026-11-26T13:20:26.151902+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25003",
+      "path": "25003-knots15_35.json",
+      "sha256": "097cd4d4475ddad714336027ab7f548679acb073f7581f80047af6c1ccc85b51",
+      "generated_at": "2026-11-26T13:21:47.154994+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25004",
+      "path": "25004-knots15_35.json",
+      "sha256": "7229ff0d81551ef82d353b3bdc16360d962227ea789ec34d6ba053b0f9a30615",
+      "generated_at": "2026-11-26T13:21:43.570841+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25006",
+      "path": "25006-knots15_35.json",
+      "sha256": "ef918c26b952f617a870f2377236b1791f42503ab139ac41d6f6c87d70d6b3a4",
+      "generated_at": "2026-11-26T13:23:23.858259+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25007",
+      "path": "25007-knots15_35.json",
+      "sha256": "dafa4a3c29b76113566f76feb3fb07092426ee9a5050e565f18e1a6aeae19c7b",
+      "generated_at": "2026-11-26T13:23:14.869642+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25008",
+      "path": "25008-knots15_35.json",
+      "sha256": "faf5be09667679e2560559dbe26de7c91f5939344912179085138d82ca53fba9",
+      "generated_at": "2026-11-26T13:24:24.387563+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25009",
+      "path": "25009-knots15_35.json",
+      "sha256": "8ee1a0adac435e4bf339041c08e6cb43c98ee74aabb1f901a176911825397999",
+      "generated_at": "2026-11-26T13:24:53.228651+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25010",
+      "path": "25010-knots15_35.json",
+      "sha256": "b26ebf3ca1cb8eac4be4eb39bdbce3a36d2003030fde6064003cd3d74a2a5ee2",
+      "generated_at": "2026-11-26T13:26:00.218454+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25011",
+      "path": "25011-knots15_35.json",
+      "sha256": "ec5cc1ea2687611ddd30bda6813c9870c963b3afcf2e2e29028af556d8fbb010",
+      "generated_at": "2026-11-26T13:26:02.963796+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25012",
+      "path": "25012-knots15_35.json",
+      "sha256": "0d00547302f1787fc1f2fe5ea150d6e5de81d7638a6bc6038ef1627934a36fb2",
+      "generated_at": "2026-11-26T13:27:23.574208+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25013",
+      "path": "25013-knots15_35.json",
+      "sha256": "4d085565a5980067d937a8ae27c07cc9eca9ffecc88c5c757631701b282a44c0",
+      "generated_at": "2026-11-26T13:27:39.747432+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25014",
+      "path": "25014-knots15_35.json",
+      "sha256": "432cb5006ffa1a4b0f12ce86df3d572b11340f9d01ca3cf8653b51bf6f555b19",
+      "generated_at": "2026-11-26T13:28:43.568732+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25015",
+      "path": "25015-knots15_35.json",
+      "sha256": "ced506bdd5fedba04a9985f086fe52a65cfff58beaa8afd195d0240a15ffe6be",
+      "generated_at": "2026-11-26T13:28:57.721464+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "25016",
+      "path": "25016-knots15_35.json",
+      "sha256": "f59ec3270c38645b0a1c58a3f01e9364dedae24d87bde01c03611fbd7cf3bc9c",
+      "generated_at": "2026-11-26T13:30:14.995132+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26001",
+      "path": "26001-knots15_35.json",
+      "sha256": "63382efed17951caa6dedca6bd2510710de6be86d6a4b67bbe364f5a3d0a675f",
+      "generated_at": "2026-11-26T13:30:28.853363+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26003",
+      "path": "26003-knots15_35.json",
+      "sha256": "fe66f47d1a738570910c7bd5f663f757b786257fbbe82d916af14fb49e9a5c84",
+      "generated_at": "2026-11-26T13:31:40.420510+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26004",
+      "path": "26004-knots15_35.json",
+      "sha256": "ada672dfe04e2182f7ef7c6fdc96596b1de141cab461a6cc8b5910899ded95ff",
+      "generated_at": "2026-11-26T13:31:46.316396+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26005",
+      "path": "26005-knots15_35.json",
+      "sha256": "fcc02eefb8a72879dafcef981fdcd07c808213b029fe90f2b904def0a85bcd73",
+      "generated_at": "2026-11-26T13:32:58.461648+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26006",
+      "path": "26006-knots15_35.json",
+      "sha256": "f7c1e693e5994c8c92c54a34dcb4fab4a556e9ec0b9d10b52f9633da3cd789ef",
+      "generated_at": "2026-11-26T13:33:07.426945+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26007",
+      "path": "26007-knots15_35.json",
+      "sha256": "1afa9c3bde075054f3bf23ae43dff7b82ed605c41102cf19bd43b4366d6e9cd3",
+      "generated_at": "2026-11-26T13:34:48.690987+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26008",
+      "path": "26008-knots15_35.json",
+      "sha256": "8427e7fbd059c9a0149abf29f25f3490b696e4fecaaf9699210ab1e999c6aa7f",
+      "generated_at": "2026-11-26T13:34:45.811386+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26010",
+      "path": "26010-knots15_35.json",
+      "sha256": "bf855d10a6817886696ae8bd8e7809685032bd4a660b569336cd951972e2b49f",
+      "generated_at": "2026-11-26T13:36:29.031365+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26011",
+      "path": "26011-knots15_35.json",
+      "sha256": "0bc38242b8bf9cb22b392dbd8fe51ce22e303bbe875d7b415512a87c1a7bcdf1",
+      "generated_at": "2026-11-26T13:36:32.443515+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "26012",
+      "path": "26012-knots15_35.json",
+      "sha256": "9d6a46a7b27d7cc0d0652fdbb0b7fad24ca4042b62272877d730ed9b7edd2714",
+      "generated_at": "2026-11-26T13:38:20.621506+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27001",
+      "path": "27001-knots15_35.json",
+      "sha256": "c1ec86adc1f43eaba51b7444a4531b78a907941425c778ae0262c972826c289e",
+      "generated_at": "2026-11-26T13:38:08.013649+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27003",
+      "path": "27003-knots15_35.json",
+      "sha256": "ee60e95a05368b761808449c6dda7698f563001da7f4dbf5ec8f44b3a5ecb003",
+      "generated_at": "2026-11-26T13:39:58.108734+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27004",
+      "path": "27004-knots15_35.json",
+      "sha256": "a79a93a20c78dd4a89b24905a349b7fc340d8964cc73fbf589a1c1169866d084",
+      "generated_at": "2026-11-26T13:40:13.886802+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27005",
+      "path": "27005-knots15_35.json",
+      "sha256": "8815683e0a04e0a521d713e867867bec504a091c3a380bf38ab1cf9715f557ad",
+      "generated_at": "2026-11-26T13:41:39.179188+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27006",
+      "path": "27006-knots15_35.json",
+      "sha256": "21a4d81fec72e70e8403842436ae6d9d2de62065a845a1a51e01c8d5b08b1f58",
+      "generated_at": "2026-11-26T13:41:46.849987+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27007",
+      "path": "27007-knots15_35.json",
+      "sha256": "40071c99da06d77a79ef8ba15c1702d91293f34826f2fec25136b16b00a70ae1",
+      "generated_at": "2026-11-26T13:43:43.735630+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27008",
+      "path": "27008-knots15_35.json",
+      "sha256": "86810aeba536ac17d22504cc2821fe62ed90dbd89ffe2cab72ad774cecb43b6e",
+      "generated_at": "2026-11-26T13:43:19.748918+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "27009",
+      "path": "27009-knots15_35.json",
+      "sha256": "a6d8c89b4659dad4bbacef60b0b6deb2b9a27837597a2b87b94e460b333c6653",
+      "generated_at": "2026-11-26T13:45:01.579740+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "28003",
+      "path": "28003-knots15_35.json",
+      "sha256": "b419ca247fa140c77eed2a8ae06e155d2b63a3389b54c2be83dbce57a16b2917",
+      "generated_at": "2026-11-26T13:45:32.822805+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "28005",
+      "path": "28005-knots15_35.json",
+      "sha256": "8bb99dfe4604bba14b28e688da7ab04e2f2b4e1f127e535dbd1f016777becca7",
+      "generated_at": "2026-11-26T13:46:27.722330+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29002",
+      "path": "29002-knots15_35.json",
+      "sha256": "a5cff01c86c14f915d2fdbf80641134832d067c531e87ced639f0b4a07f4a46a",
+      "generated_at": "2026-11-26T13:47:06.937912+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29003",
+      "path": "29003-knots15_35.json",
+      "sha256": "704d2986138b4c3eae11e547753cfd13ac31514906e3b797494117cb64b9247f",
+      "generated_at": "2026-11-26T13:48:33.890019+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29005",
+      "path": "29005-knots15_35.json",
+      "sha256": "d5526a2e8bd11ed6451159ee04f0834f132d60236e1d204088b03bbf443096f1",
+      "generated_at": "2026-11-26T13:49:20.605633+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29007",
+      "path": "29007-knots15_35.json",
+      "sha256": "e701378bb510558d8f1363cdacb920e93541e8841162657c01b151fb8d3f537a",
+      "generated_at": "2026-11-26T13:50:25.231129+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29008",
+      "path": "29008-knots15_35.json",
+      "sha256": "2a71b950485ec75e125251382a1629441891fa74931a95ce3f438d29f6c1f4c3",
+      "generated_at": "2026-11-26T13:51:17.625181+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29013",
+      "path": "29013-knots15_35.json",
+      "sha256": "1d5778d9f9a6e05c7d4be628f036472a17e1378162e002541094837d86c4f43d",
+      "generated_at": "2026-11-26T13:52:01.930271+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29014",
+      "path": "29014-knots15_35.json",
+      "sha256": "f6ced0e255e919cb78997f9196198800a23bafc1b5349d3d8cfbfa6a6a405ca5",
+      "generated_at": "2026-11-26T13:52:57.835596+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29020",
+      "path": "29020-knots15_35.json",
+      "sha256": "fdbffdc0a2e80f05c71395c9a2de13cc8c2ccae884410d39e585cb230c76a9e5",
+      "generated_at": "2026-11-26T13:53:41.975245+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29021",
+      "path": "29021-knots15_35.json",
+      "sha256": "714c186729ccb93efd5685af08267d2ed28db18157ac4017edffb3c62e167f82",
+      "generated_at": "2026-11-26T13:54:16.471081+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29023",
+      "path": "29023-knots15_35.json",
+      "sha256": "b747a42c8d6bcfdbbcfe68e6979a2be785124f0d12d098a9781a4fcd57e5f2ca",
+      "generated_at": "2026-11-26T13:55:01.084421+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29024",
+      "path": "29024-knots15_35.json",
+      "sha256": "bc87a8846fe92a6e220514063e49429859fd73dacfa22e7ece3f65c15281a2d6",
+      "generated_at": "2026-11-26T13:55:58.063297+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "29028",
+      "path": "29028-knots15_35.json",
+      "sha256": "b6f68383070f4705e464389cb0e34069a935c260e3e6e65cb19cac36945bd621",
+      "generated_at": "2026-11-26T13:56:32.768003+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31001",
+      "path": "31001-knots15_35.json",
+      "sha256": "da4c39169be4f51ea3ebf5725f95e0cdf69807e8a058cf3d7ebd684413677b25",
+      "generated_at": "2026-11-26T13:57:36.529862+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31002",
+      "path": "31002-knots15_35.json",
+      "sha256": "ec18740d5aa4ea8f69a19850f38ee0449f9ed0a576b8f0f442e6aed747c0da9a",
+      "generated_at": "2026-11-26T13:58:12.323586+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31003",
+      "path": "31003-knots15_35.json",
+      "sha256": "78e6c7d774ab42c09f55a775e761005049a55e113fa3563ef941a9538e61f14c",
+      "generated_at": "2026-11-26T14:00:09.178505+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31004",
+      "path": "31004-knots15_35.json",
+      "sha256": "6064e4d9a293060d6ed86e4fb88417983dd31459060783c60a77534cf861996b",
+      "generated_at": "2026-11-26T14:00:16.189212+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31006",
+      "path": "31006-knots15_35.json",
+      "sha256": "80dca9e130400ab18cc45d881f7c0c75ca710bd0b4c9f4d7252ef51a820e785a",
+      "generated_at": "2026-11-26T14:01:55.068945+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31007",
+      "path": "31007-knots15_35.json",
+      "sha256": "f1d2007f4e3cfcc6a26b93508482325f7de0a478cea5e161641292801d7e7a63",
+      "generated_at": "2026-11-26T14:02:22.118034+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31008",
+      "path": "31008-knots15_35.json",
+      "sha256": "ab59d6df84cebb8306aa621749330b5bee089f7aa55cadb8e8af3ec65688ea22",
+      "generated_at": "2026-11-26T14:03:44.452908+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31009",
+      "path": "31009-knots15_35.json",
+      "sha256": "65ae0dc1cb90f642a874e7d07444bb391daab0b7c3d558f241c52ee3c56b7493",
+      "generated_at": "2026-11-26T14:04:14.602817+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31010",
+      "path": "31010-knots15_35.json",
+      "sha256": "40c70eb1f831115f872564749eb567a19d07dce3285fc6456360f7b4772876db",
+      "generated_at": "2026-11-26T14:05:05.191892+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31011",
+      "path": "31011-knots15_35.json",
+      "sha256": "eaf9fe46c4c360023d9e78499f4dac0443768be8fabefe957c3279a9b3b95f61",
+      "generated_at": "2026-11-26T14:05:54.819231+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31012",
+      "path": "31012-knots15_35.json",
+      "sha256": "44c142bd2e6759432743cc9b11beb8086cbc809446a1ab1758b2d4b65204e9fa",
+      "generated_at": "2026-11-26T14:07:10.308945+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31013",
+      "path": "31013-knots15_35.json",
+      "sha256": "cd60a361212e06bdbf16a011020939e937ada504ca38c1476666c77236d269ad",
+      "generated_at": "2026-11-26T14:07:31.620270+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31015",
+      "path": "31015-knots15_35.json",
+      "sha256": "322db9453243338703f5f6b06bb6eaca610b4262970c51e2d347569915c057fd",
+      "generated_at": "2026-11-26T14:09:13.321005+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31016",
+      "path": "31016-knots15_35.json",
+      "sha256": "3689ddb135c0f733fca7f3b91166ceb59c61ef484153cdadc0192cbe408e3ec7",
+      "generated_at": "2026-11-26T14:08:58.308433+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31017",
+      "path": "31017-knots15_35.json",
+      "sha256": "643ac9b0c6320a2f17b89d3a0ce76d281cd04271f0458e6768caa56f8ae12b64",
+      "generated_at": "2026-11-26T14:10:27.146026+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31018",
+      "path": "31018-knots15_35.json",
+      "sha256": "8084e87f328fcf4af893210d11a26b7e0b1aeae425c0735ff7c20751e6ac770d",
+      "generated_at": "2026-11-26T14:10:34.061529+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31019",
+      "path": "31019-knots15_35.json",
+      "sha256": "4bafd2c5b3088c07799e4fcb10203a0ea87e4cbb2796d2e4494183208c877e93",
+      "generated_at": "2026-11-26T14:11:52.417300+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31020",
+      "path": "31020-knots15_35.json",
+      "sha256": "e6d6a4eb52c3c2d6dd9838c93790eff0b4f63fa70796b2dfe5953b3a76d35379",
+      "generated_at": "2026-11-26T14:12:11.701317+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31021",
+      "path": "31021-knots15_35.json",
+      "sha256": "83b2e5b2f5ed9c67d68b6769e9d1d43e5f94d96fcb99a59e2ff82c0137d97cfa",
+      "generated_at": "2026-11-26T14:13:16.819585+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31022",
+      "path": "31022-knots15_35.json",
+      "sha256": "d6d06e84818a026fd658191c2bb3d453536617372aac4a6dfeaac9fe6692bfd2",
+      "generated_at": "2026-11-26T14:13:50.330077+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31023",
+      "path": "31023-knots15_35.json",
+      "sha256": "a2c08705740d86154685882e91866fe6ef37229a2895fb2eee8fa5fc05676450",
+      "generated_at": "2026-11-26T14:14:49.071326+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31024",
+      "path": "31024-knots15_35.json",
+      "sha256": "079f2aadd6393f995059eb25444befebf4b6cd4ce7b7187ca1adf45074aa8773",
+      "generated_at": "2026-11-26T14:15:09.343964+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31025",
+      "path": "31025-knots15_35.json",
+      "sha256": "f266b84d9f1b5adfbcc9818c258f959b7ccd6fb4f64fd6f116cc3b3bd87840b8",
+      "generated_at": "2026-11-26T14:16:05.762726+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31026",
+      "path": "31026-knots15_35.json",
+      "sha256": "dfa38d3dfaef3c04cf8e1a26173d0a5359ac51c6dd26b96f5cc22594a92e7d6b",
+      "generated_at": "2026-11-26T14:16:52.582240+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31027",
+      "path": "31027-knots15_35.json",
+      "sha256": "9d104044c0c4b6f731c7f95f0a5568d842f7f320ed725f6a457af73cd179e88f",
+      "generated_at": "2026-11-26T14:17:25.146562+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31028",
+      "path": "31028-knots15_35.json",
+      "sha256": "ee7f4ec555d22194be080f5d348b3148b85044c7ec4e885b35cff88818ba2d8c",
+      "generated_at": "2026-11-26T14:18:16.695567+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31030",
+      "path": "31030-knots15_35.json",
+      "sha256": "75e0f6b4272cd198daf7f8855f200d94946812bea7fb3c8eae7a74864180fdf1",
+      "generated_at": "2026-11-26T14:19:18.763970+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31031",
+      "path": "31031-knots15_35.json",
+      "sha256": "77c3988a69bb406f9eff002f9c42334562296a9f485d547174392f899f0dd9d8",
+      "generated_at": "2026-11-26T14:20:21.174029+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31032",
+      "path": "31032-knots15_35.json",
+      "sha256": "972c531a5200bc9819a9a9dc0b4748907cb2d8ee0f675ff7b4c73a81d208eee8",
+      "generated_at": "2026-11-26T14:20:35.990939+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31034",
+      "path": "31034-knots15_35.json",
+      "sha256": "ede8d15b99fc272217e23e92477d5cd3b44715f01fc37c994d22a145fea29eee",
+      "generated_at": "2026-11-26T14:21:35.956814+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31035",
+      "path": "31035-knots15_35.json",
+      "sha256": "547723728d8243f9288f34803d16f92d0230139647d3fbb5dd075a638fab4722",
+      "generated_at": "2026-11-26T14:21:44.999426+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31036",
+      "path": "31036-knots15_35.json",
+      "sha256": "e2fc6e9c287ecb3a6628fb386fa2d1b3f6cd7d7726a9232cffe8c6488116f832",
+      "generated_at": "2026-11-26T14:23:03.403793+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31037",
+      "path": "31037-knots15_35.json",
+      "sha256": "e1a31f4f229a98553e00be01c37a3f87569bb598eac7d53a098b4cd12922da08",
+      "generated_at": "2026-11-26T14:23:18.950718+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31038",
+      "path": "31038-knots15_35.json",
+      "sha256": "d33c4d51edbf8c862920c2c22cabe6aa92854af9e8d2bb2bb5b51b49bc7d75e4",
+      "generated_at": "2026-11-26T14:24:40.567860+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31040",
+      "path": "31040-knots15_35.json",
+      "sha256": "abf18843d9c1d8537e76112be67bfc538c745b6bfb7d4cee15693a45a7bb1dab",
+      "generated_at": "2026-11-26T14:24:41.401896+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31041",
+      "path": "31041-knots15_35.json",
+      "sha256": "46a5b645dc839c39765b0d3e767d8edc49932f724ff82d90e5f1207dfa9c5da3",
+      "generated_at": "2026-11-26T14:26:04.983571+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31042",
+      "path": "31042-knots15_35.json",
+      "sha256": "21e76944eccb15693c6681d2776338180b037300ec7febb6443fc47ccf577d62",
+      "generated_at": "2026-11-26T14:26:05.149164+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31044",
+      "path": "31044-knots15_35.json",
+      "sha256": "86cb990fac4afbd1960f0b0398013b4502a250f1d23cfd1064766758dc7c2201",
+      "generated_at": "2026-11-26T14:27:36.513637+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31045",
+      "path": "31045-knots15_35.json",
+      "sha256": "b4b504ecb88ffa1327c2f161009c6587ae6b1fd3c25d4c54b959f1955386f8ee",
+      "generated_at": "2026-11-26T14:27:23.896190+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31046",
+      "path": "31046-knots15_35.json",
+      "sha256": "09ec4b2cdf5f1f7750bde62892cca91be5eea38eb8ce860c8b7b18122edb5304",
+      "generated_at": "2026-11-26T14:28:34.392477+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31047",
+      "path": "31047-knots15_35.json",
+      "sha256": "947ff83b465519d67c0403452cbf1adea796b5e97e1381ceaac380d91dca0c9f",
+      "generated_at": "2026-11-26T14:28:52.973310+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31048",
+      "path": "31048-knots15_35.json",
+      "sha256": "270ae1a87188e065951b2ada2c5c880a3776655d534e7e7d4ac97beb2b189070",
+      "generated_at": "2026-11-26T14:30:08.181360+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31050",
+      "path": "31050-knots15_35.json",
+      "sha256": "16e6d22c8d40aad6294e9cad31e5764c7163bde971414da2d069d1004afb2514",
+      "generated_at": "2026-11-26T14:30:07.825854+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31051",
+      "path": "31051-knots15_35.json",
+      "sha256": "57fea8733101d213c0cf4670bac67ae20924794fa15429ddf274caea7cad2200",
+      "generated_at": "2026-11-26T14:31:48.029577+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31052",
+      "path": "31052-knots15_35.json",
+      "sha256": "0d083fd2de8d748b9f615b0952aff1cad26ad68b7c1834f6e8dca61a680bc883",
+      "generated_at": "2026-11-26T14:31:09.745822+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31053",
+      "path": "31053-knots15_35.json",
+      "sha256": "b684694d07d4cfbbb10c20827bbffbdab7e085915f8dc7bfa170c01b30983bee",
+      "generated_at": "2026-11-26T14:32:39.996400+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31055",
+      "path": "31055-knots15_35.json",
+      "sha256": "2134ed9fbcb88d3e02690b7a9f9f15ad1f553aaee8b6f9906b53118d6a2c5060",
+      "generated_at": "2026-11-26T14:33:10.225712+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31057",
+      "path": "31057-knots15_35.json",
+      "sha256": "30028301f2bd15150e73975427c0e8f26aeea308bf1fe92510944adc3ddd185d",
+      "generated_at": "2026-11-26T14:33:49.929987+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31058",
+      "path": "31058-knots15_35.json",
+      "sha256": "eafeef84e25d3f4a250e275593e6cc55f33508cf358a33844a915018f396566f",
+      "generated_at": "2026-11-26T14:34:26.965450+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31059",
+      "path": "31059-knots15_35.json",
+      "sha256": "907f2055b953d3c8b3c277b5979e603822438aa6b4a0a3909eed01d407372f24",
+      "generated_at": "2026-11-26T14:35:06.941855+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31060",
+      "path": "31060-knots15_35.json",
+      "sha256": "a6704ba8324570df23f18a6d7ea97eb4171ce94aee8c7e0f751ffd08239f3c97",
+      "generated_at": "2026-11-26T14:35:52.383435+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31061",
+      "path": "31061-knots15_35.json",
+      "sha256": "783a283d681290ceafdf675ede0d0dbcdbc3f4e35f7491cff9a76daf628a113d",
+      "generated_at": "2026-11-26T14:36:26.469051+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31062",
+      "path": "31062-knots15_35.json",
+      "sha256": "7eebbb9dde2339460e294914c6012143b2ba288777469ec34863b05d40e1ea61",
+      "generated_at": "2026-11-26T14:37:16.622036+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31064",
+      "path": "31064-knots15_35.json",
+      "sha256": "17632d7d2fb4df992b059a65e141bec994ddc8933a8d9c2aa35495ece31b2735",
+      "generated_at": "2026-11-26T14:37:58.327565+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31065",
+      "path": "31065-knots15_35.json",
+      "sha256": "4496ffb3ec6f4fc29bcf8ae12a151a3f5324c9f3da288b80823235ea329a2a39",
+      "generated_at": "2026-11-26T14:38:19.190940+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31066",
+      "path": "31066-knots15_35.json",
+      "sha256": "94c11ef9916be10b19d5417630033f52b38c27317cbb094f3b91fe454f0bb7de",
+      "generated_at": "2026-11-26T14:39:21.960651+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31067",
+      "path": "31067-knots15_35.json",
+      "sha256": "1739214761266e7bf9c81c85759c04d309420a55e32d416f54083fcb6cd2fae8",
+      "generated_at": "2026-11-26T14:39:30.490822+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31068",
+      "path": "31068-knots15_35.json",
+      "sha256": "c2167a2dd6e8d84bd6ead48011ca887907cc9d416d12dde114283e6639695427",
+      "generated_at": "2026-11-26T14:41:00.006851+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31070",
+      "path": "31070-knots15_35.json",
+      "sha256": "d84d360002cab196c2abd132ac08460716e43e77909b7c7e4365ceed8dec2d6b",
+      "generated_at": "2026-11-26T14:40:39.525583+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31071",
+      "path": "31071-knots15_35.json",
+      "sha256": "5c7c16cec5791a008d33c95b5ca780568fbcf8d16e4c5846c2343cbc9e91f28d",
+      "generated_at": "2026-11-26T14:42:12.743745+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31072",
+      "path": "31072-knots15_35.json",
+      "sha256": "d88a53501ffac9fc91f69de5aed77a6d48507279ee383aaaa0d8ecc42638aaed",
+      "generated_at": "2026-11-26T14:42:37.529356+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31073",
+      "path": "31073-knots15_35.json",
+      "sha256": "3f1730d4b659ea38445f7faf278cb364ce8e01a01fb66ca5695bd445385cef8e",
+      "generated_at": "2026-11-26T14:43:34.896934+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31074",
+      "path": "31074-knots15_35.json",
+      "sha256": "026210e397be93de079b675813ca09c1c5e814b551097e56319b412a905c5469",
+      "generated_at": "2026-11-26T14:44:22.868985+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31075",
+      "path": "31075-knots15_35.json",
+      "sha256": "547b68d0fa885c025f6c02dc3957a00be37f037ce625d5d53ddf2d5900027948",
+      "generated_at": "2026-11-26T14:44:56.326565+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31076",
+      "path": "31076-knots15_35.json",
+      "sha256": "fb6c7a11344b75196444b38a3148262a95230b4ea17c6117252da0c238ad9d48",
+      "generated_at": "2026-11-26T14:45:54.548070+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31077",
+      "path": "31077-knots15_35.json",
+      "sha256": "44fba1e59ce5aa8d6e32c4a2f641603f38894a612a86dee223c38a501403a3c5",
+      "generated_at": "2026-11-26T14:46:04.368328+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31078",
+      "path": "31078-knots15_35.json",
+      "sha256": "978852f2e408077d5ca48bef087ef993216c7694b92a4ff1b3881317a74c32a3",
+      "generated_at": "2026-11-26T14:47:27.960119+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31079",
+      "path": "31079-knots15_35.json",
+      "sha256": "50938f9ee969b4df561ec6af301e8057a9ed3fd9953d6fdbbadf3e3a2c9d0a39",
+      "generated_at": "2026-11-26T14:47:51.684383+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31082",
+      "path": "31082-knots15_35.json",
+      "sha256": "9ada246e64f823a44cd12a79e6183b19abda11e99f3c8732e5174a7fba442f17",
+      "generated_at": "2026-11-26T14:48:47.051373+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31083",
+      "path": "31083-knots15_35.json",
+      "sha256": "99a90636e60545c124554cd46a58a7411db824d7b1eca49519418e2d97b1ff1f",
+      "generated_at": "2026-11-26T14:49:10.584647+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31084",
+      "path": "31084-knots15_35.json",
+      "sha256": "280c572c4dc208709176acbb528f6df21f178a13d014ecf27984f48665425cc3",
+      "generated_at": "2026-11-26T14:50:11.043613+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31085",
+      "path": "31085-knots15_35.json",
+      "sha256": "69e607cde580b033f53146e7852ee413fe5ac619d57b2fde80f333f5e6c35db4",
+      "generated_at": "2026-11-26T14:50:48.773857+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31086",
+      "path": "31086-knots15_35.json",
+      "sha256": "d08176dc76be5d1a2b09268df2ab354c9c0e672ca9d482ef13dad5f1fb04a4b4",
+      "generated_at": "2026-11-26T14:51:58.172261+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31087",
+      "path": "31087-knots15_35.json",
+      "sha256": "006bec4f8de6e79d1b8bd08bcc4b321854765ca452bbf2bea6fde4df900e613c",
+      "generated_at": "2026-11-26T14:52:18.374992+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31088",
+      "path": "31088-knots15_35.json",
+      "sha256": "035714248fe5b600c5a02695b145dd36bb465aec85abaa53924b5eff5360c794",
+      "generated_at": "2026-11-26T14:53:26.210842+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31089",
+      "path": "31089-knots15_35.json",
+      "sha256": "ed388c21e4ca6a32d8718e1640a68f552004580a827a34775b72d912a8d4e73a",
+      "generated_at": "2026-11-26T14:53:35.331213+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31090",
+      "path": "31090-knots15_35.json",
+      "sha256": "2c44bc69118afe7a1d900103bf65c629ca3ccaa095ad54e7b2d68826882e5d5f",
+      "generated_at": "2026-11-26T14:55:03.471768+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31091",
+      "path": "31091-knots15_35.json",
+      "sha256": "dfd55f9da3b6b3f55373f7aeb4e0e4fcbd915bf9a298e3e48258139469c48829",
+      "generated_at": "2026-11-26T14:54:44.190319+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31092",
+      "path": "31092-knots15_35.json",
+      "sha256": "062d6ce8c76be64e96c33fa0a2a26580fefc9f09013018a3ca28c5ca719c054a",
+      "generated_at": "2026-11-26T14:56:17.894716+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31093",
+      "path": "31093-knots15_35.json",
+      "sha256": "a7fe4aa8ef3c763195201cb19c66bf3319694ff645672f57c98d5e25c568445a",
+      "generated_at": "2026-11-26T14:56:29.973299+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31094",
+      "path": "31094-knots15_35.json",
+      "sha256": "46127ace515e5d7c97b772ca9ae60c500f4012ebc774a8ef40a2c83d9fb56487",
+      "generated_at": "2026-11-26T14:57:53.928906+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31095",
+      "path": "31095-knots15_35.json",
+      "sha256": "a6d93006cdd4dd7581fb7c4bef03cf80f12ba217a916a4133885c4aa3f7e9c67",
+      "generated_at": "2026-11-26T14:57:50.914561+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31096",
+      "path": "31096-knots15_35.json",
+      "sha256": "08f998834bf46352adcb8ecf08c7abda6f8dc7a80078bc485f1ceacba8133f85",
+      "generated_at": "2026-11-26T14:59:00.219267+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31097",
+      "path": "31097-knots15_35.json",
+      "sha256": "2b667b4f259fc626f887771ce5747885259bec09879e7b33c5c97bea9058f451",
+      "generated_at": "2026-11-26T14:59:08.413566+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31098",
+      "path": "31098-knots15_35.json",
+      "sha256": "6f736ccc195266c34b0768b3f8b287424a1b2a04802791fa988dc2bdf8672237",
+      "generated_at": "2026-11-26T15:00:18.805582+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31099",
+      "path": "31099-knots15_35.json",
+      "sha256": "e9200ff54454a601a00232421a9adc01d5fd47c5084e5941e3c105cc15c7c757",
+      "generated_at": "2026-11-26T15:00:26.161408+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31100",
+      "path": "31100-knots15_35.json",
+      "sha256": "2cd4933fbca1bdd4b1d013918f14e230b14436c4eb57b3b2b7cd578f88bb0a04",
+      "generated_at": "2026-11-26T15:01:29.100252+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31101",
+      "path": "31101-knots15_35.json",
+      "sha256": "d629a6568066fb48fda15667321827b0f6e5c65f36424afb3e491d1b325c29c2",
+      "generated_at": "2026-11-26T15:01:41.984913+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "31102",
+      "path": "31102-knots15_35.json",
+      "sha256": "376dd903f122a5494cf3ba930b07a7e5ad73498c2be0074c30b1e0aa60938c12",
+      "generated_at": "2026-11-26T15:02:58.131763+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "32001",
+      "path": "32001-knots15_35.json",
+      "sha256": "7b36582ecaffbc177b847ff5d0ff7c37de3ea1a4fc3bda29783d8cf639f0b19e",
+      "generated_at": "2026-11-26T15:02:59.933400+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "32002",
+      "path": "32002-knots15_35.json",
+      "sha256": "d3f62bb97d37f3fd2e76b1ed1265ff22ef00cc9df7744e02894639893b977b56",
+      "generated_at": "2026-11-26T15:04:09.821524+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "32003",
+      "path": "32003-knots15_35.json",
+      "sha256": "9d49ab93231a0670b74dde4bf8abd5bc85edc6256a5b9e3fb13430bddc2bf812",
+      "generated_at": "2026-11-26T15:04:22.385725+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "32004",
+      "path": "32004-knots15_35.json",
+      "sha256": "d334d010e3f4a2933f22f82b4af7fb835b38fae5a9ca754d6f86f52fdf6a709d",
+      "generated_at": "2026-11-26T15:05:26.044378+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33001",
+      "path": "33001-knots15_35.json",
+      "sha256": "72ed026b2e56abd82da4fe301e250f491dcd30a5d6d9c28d2ff57531142191fb",
+      "generated_at": "2026-11-26T15:05:32.295816+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33002",
+      "path": "33002-knots15_35.json",
+      "sha256": "835558777e98301ec3f2ed2f172ae1a4fe21dee018883d2c9ec1ff37c0f53aa9",
+      "generated_at": "2026-11-26T15:06:37.591475+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33003",
+      "path": "33003-knots15_35.json",
+      "sha256": "50b97bdbd177f2212374fae6b54d3c7f74f1093841d35602217cfec588f57bd0",
+      "generated_at": "2026-11-26T15:06:46.970697+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33004",
+      "path": "33004-knots15_35.json",
+      "sha256": "b8dc5750f54c246eecc13436c6890681fe2b2bc8f017d1271e7d1b3263928dd7",
+      "generated_at": "2026-11-26T15:07:58.668681+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33005",
+      "path": "33005-knots15_35.json",
+      "sha256": "696a3de5911126ff284b00af7114608ca3d3027f0fc7789fe8d38b4e0b572166",
+      "generated_at": "2026-11-26T15:07:53.894071+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33006",
+      "path": "33006-knots15_35.json",
+      "sha256": "f1ce62add8d6a15846f5d96f9fa011da212104f52296632a9c3afafa7ef8d8e8",
+      "generated_at": "2026-11-26T15:09:12.001380+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33007",
+      "path": "33007-knots15_35.json",
+      "sha256": "fb597eb094db8cd048cad99e1c81bbf0402076cbe28c0e34f72d4c0ac9645f69",
+      "generated_at": "2026-11-26T15:09:18.467756+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33008",
+      "path": "33008-knots15_35.json",
+      "sha256": "f45fb1191d559b84442208454a34481697a5c0167aff3c8e5e345b34b78b80af",
+      "generated_at": "2026-11-26T15:10:21.083694+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "33009",
+      "path": "33009-knots15_35.json",
+      "sha256": "b31415e2ea2aebd2bd46116988849e362f8ceb69f32860ad1f7e3e5a3c6df180",
+      "generated_at": "2026-11-26T15:10:39.692858+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35011",
+      "path": "35011-knots15_35.json",
+      "sha256": "a1a24cb2fcf1e2f8abf2b92451c486c5c5591cb17b13c1f954f03a8daf8f3f9c",
+      "generated_at": "2026-11-26T15:11:30.148171+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35012",
+      "path": "35012-knots15_35.json",
+      "sha256": "dda2d3217e80d0eebe5a0fc58ab7a59b4abb9aae86a3175cc5e5d8b860f20b2d",
+      "generated_at": "2026-11-26T15:11:59.739397+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35013",
+      "path": "35013-knots15_35.json",
+      "sha256": "f4b23b260f418b0ce849b564f8a933bd6d86f79265fefd63a064915a33f1cbb5",
+      "generated_at": "2026-11-26T15:12:42.180507+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35014",
+      "path": "35014-knots15_35.json",
+      "sha256": "7667cfd3d99f8c1332174c5c71a44d5aa4cdd5cf710d60d81f586b24420901b4",
+      "generated_at": "2026-11-26T15:13:18.087757+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35015",
+      "path": "35015-knots15_35.json",
+      "sha256": "297fdb4de38ad39ebda3547c4a10abe5f9ef251120010dd6075f17ef1b7c9ac0",
+      "generated_at": "2026-11-26T15:13:51.112108+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35016",
+      "path": "35016-knots15_35.json",
+      "sha256": "b6f860a47e8cb8945384fbc82dd5bbb61f46a8f882c02918b96128f93177a096",
+      "generated_at": "2026-11-26T15:14:25.229297+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35021",
+      "path": "35021-knots15_35.json",
+      "sha256": "2d8bf6b70cf3e7cadabeee8a49c7cf76a96f83f875edd30e7b211f28fd531ec5",
+      "generated_at": "2026-11-26T15:15:11.924319+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35022",
+      "path": "35022-knots15_35.json",
+      "sha256": "c04c95454aace8d811b06e81968007050b5c4d812d2edae97483e39efd976d01",
+      "generated_at": "2026-11-26T15:15:42.230254+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35023",
+      "path": "35023-knots15_35.json",
+      "sha256": "9b7e296d53e6fd58543844199e306e5cff17c14c96e96edf76ec2ce5a5e8e23f",
+      "generated_at": "2026-11-26T15:16:35.979617+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35031",
+      "path": "35031-knots15_35.json",
+      "sha256": "734c3941ec885cbf00b4fbd67cc7fed3dc5317fa6777e76a55fad6d17fb2d2d5",
+      "generated_at": "2026-11-26T15:16:50.792314+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35032",
+      "path": "35032-knots15_35.json",
+      "sha256": "9e649d0916c1c843a4429ee63d0ea372cdd0f35b080f2ff2bb21d5e574b741c6",
+      "generated_at": "2026-11-26T15:18:27.271181+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35033",
+      "path": "35033-knots15_35.json",
+      "sha256": "ea1aca8cb8e19d4eb79a87875209b4e4fc87aa2bc467f9996127e0321bdeb3d5",
+      "generated_at": "2026-11-26T15:18:11.520908+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35041",
+      "path": "35041-knots15_35.json",
+      "sha256": "f77f356a79298c96083342fe1b121344b1a46948697d736e3ce9d9fd2c97c483",
+      "generated_at": "2026-11-26T15:19:35.941018+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35051",
+      "path": "35051-knots15_35.json",
+      "sha256": "fc63b9943e44eec5cc9d7fbcc8b23909f66d3c821ad2567fcf48bf7840c402b6",
+      "generated_at": "2026-11-26T15:19:47.280501+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35052",
+      "path": "35052-knots15_35.json",
+      "sha256": "1b7dace637a5ce3476f8146a20efd024389c1395dc8d7e62ad938980c7b9b576",
+      "generated_at": "2026-11-26T15:20:47.108138+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35061",
+      "path": "35061-knots15_35.json",
+      "sha256": "00f4ae70b42ddf1ef6a1f80a38e564e085f64c3b7190b2a08d4054b487a2c3e2",
+      "generated_at": "2026-11-26T15:20:57.839294+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35062",
+      "path": "35062-knots15_35.json",
+      "sha256": "fd14e34284908263fbdefcc9801d7802c30cbd9be99fa894314a286e6aa2f67e",
+      "generated_at": "2026-11-26T15:22:15.693119+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35063",
+      "path": "35063-knots15_35.json",
+      "sha256": "dcfd12268fb5e8b2ce90ddec8621fbaf58ed4647617e42bf81b51e1c0340e795",
+      "generated_at": "2026-11-26T15:22:13.860561+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35064",
+      "path": "35064-knots15_35.json",
+      "sha256": "b0ab6e3a95b0a4e17e5844ab5beb6138beec0d2b68b90895772fb11020b8936e",
+      "generated_at": "2026-11-26T15:23:32.254094+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35065",
+      "path": "35065-knots15_35.json",
+      "sha256": "121f05ec320235b7cca898aef2ed148dc0fe8c245bb1fa43091f7e0c2b506484",
+      "generated_at": "2026-11-26T15:23:33.177381+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35071",
+      "path": "35071-knots15_35.json",
+      "sha256": "e46122370b7e8acc41402e964bb667bed68d976f405c4b40ad4b37102c7e87a6",
+      "generated_at": "2026-11-26T15:24:59.140489+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35072",
+      "path": "35072-knots15_35.json",
+      "sha256": "3d0806c281fcc2346421441289974c4e6528d4378268c8c7fb91652374802139",
+      "generated_at": "2026-11-26T15:24:42.169659+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35073",
+      "path": "35073-knots15_35.json",
+      "sha256": "2c089aea279d44e39c18609dc469027c1bfa92cfcbf312bcfba38a77028b7f09",
+      "generated_at": "2026-11-26T15:26:05.735250+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35074",
+      "path": "35074-knots15_35.json",
+      "sha256": "59340acd2b54fe1a7239b67f9a1d37a59dd60914a701c98fc30461539306589c",
+      "generated_at": "2026-11-26T15:26:27.726694+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35081",
+      "path": "35081-knots15_35.json",
+      "sha256": "26f6adc3c3f37403c8efab1c5061ca0728fa2d39d27e763fbb5bd7b729a18274",
+      "generated_at": "2026-11-26T15:27:15.183866+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35082",
+      "path": "35082-knots15_35.json",
+      "sha256": "173c866ec43f6c15adcffaaad432ef41d625f5f29c4ef7a8007d6c6ac1ec23c0",
+      "generated_at": "2026-11-26T15:27:40.202177+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35083",
+      "path": "35083-knots15_35.json",
+      "sha256": "9dc43e5f7a72ba47f9f35a9a739933d2438103a451ad241ee54c46b229abdf5d",
+      "generated_at": "2026-11-26T15:28:20.155821+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35091",
+      "path": "35091-knots15_35.json",
+      "sha256": "c635f132e42102254a818f3cc8c52359d29e44b21e61ec13539389b4f368a98e",
+      "generated_at": "2026-11-26T15:28:57.799880+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35092",
+      "path": "35092-knots15_35.json",
+      "sha256": "3d746269c2afd9ca5344b1dc6d5242b235c63419c6536906c1ffa63353647bb0",
+      "generated_at": "2026-11-26T15:29:36.533458+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35093",
+      "path": "35093-knots15_35.json",
+      "sha256": "40cb855391b400c8c03c6ef44d1b4bdbb2e77f82ddcb010c56ce853d4c3ee602",
+      "generated_at": "2026-11-26T15:30:13.907218+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35094",
+      "path": "35094-knots15_35.json",
+      "sha256": "9abaa4cf2e6ab58837bb9e1d638d9463eb6fd27c35d23bd76404331223fee411",
+      "generated_at": "2026-11-26T15:30:50.363859+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35095",
+      "path": "35095-knots15_35.json",
+      "sha256": "1402816229de15481995a75ace9be43964bfb512c45e44bc10dde311aa427784",
+      "generated_at": "2026-11-26T15:31:34.107793+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35101",
+      "path": "35101-knots15_35.json",
+      "sha256": "3bf24ec131a6966b79bc15fbd2f3a2862030ee8fbac2517d7d372c5ffb8c3228",
+      "generated_at": "2026-11-26T15:32:10.394505+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35102",
+      "path": "35102-knots15_35.json",
+      "sha256": "130d2f991d4f9f6f0c14740af2a6afb02d342e93d140e8b19dfc816851d95ada",
+      "generated_at": "2026-11-26T15:32:54.978274+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35103",
+      "path": "35103-knots15_35.json",
+      "sha256": "d868b56566682944f7c0a986d15fd5f3e8111d2f940a960a4a65724a8df077c0",
+      "generated_at": "2026-11-26T15:33:19.438064+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35104",
+      "path": "35104-knots15_35.json",
+      "sha256": "a2a5d78d3f2288b1a1a6f9b9abe8ac5395959b25d0f1050f1434107edf8a84af",
+      "generated_at": "2026-11-26T15:34:21.175394+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35111",
+      "path": "35111-knots15_35.json",
+      "sha256": "19858d63b79bf02bdeaaa8988321ea1e5bf1700bf03fb4ee2bc8d41620214737",
+      "generated_at": "2026-11-26T15:34:46.138755+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35112",
+      "path": "35112-knots15_35.json",
+      "sha256": "967626bac40980e9e4f93c0841601b188554db864d9c99a77a315968d235cc8b",
+      "generated_at": "2026-11-26T15:35:46.791973+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35113",
+      "path": "35113-knots15_35.json",
+      "sha256": "921d80b6817f0c68024cb0021643fabcdeb5a21c1e480d2e50512f8ae918f936",
+      "generated_at": "2026-11-26T15:36:41.932037+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35114",
+      "path": "35114-knots15_35.json",
+      "sha256": "86ac460859286d6f7902ba1df1d80d8cb91997f5ffb3c3e007710eeee45acf5f",
+      "generated_at": "2026-11-26T15:37:22.250614+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35115",
+      "path": "35115-knots15_35.json",
+      "sha256": "601652ef5510a82ca3f67bd01d1f31f0e75f84522446c59fd458f921576b800e",
+      "generated_at": "2026-11-26T15:38:28.831558+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35121",
+      "path": "35121-knots15_35.json",
+      "sha256": "3e8595668189c755e4023503d3f1485c12896240dd3792e1d0dcc8f9b281168e",
+      "generated_at": "2026-11-26T15:38:36.058759+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35131",
+      "path": "35131-knots15_35.json",
+      "sha256": "707713a7f218d85106a1164e1147ca97eee2e923a6bcc2caba5948878efcc577",
+      "generated_at": "2026-11-26T15:39:56.226559+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35132",
+      "path": "35132-knots15_35.json",
+      "sha256": "bb4421d0545256cae32d53f46c2b91d5395f8aac13799e41c578bca2c12f3c46",
+      "generated_at": "2026-11-26T15:39:49.153278+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35133",
+      "path": "35133-knots15_35.json",
+      "sha256": "be4845aa07ecda561512162b6903760654e46d0dc6377b6994ad0afce02481ab",
+      "generated_at": "2026-11-26T15:41:01.158602+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35141",
+      "path": "35141-knots15_35.json",
+      "sha256": "443dc4612d1bb23eda217f87b1a7ee5df92bd870028d62087129df6af22337bf",
+      "generated_at": "2026-11-26T15:41:33.125287+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35142",
+      "path": "35142-knots15_35.json",
+      "sha256": "a24001d6952e56d28c88fad6b915dca4147471af996d9d889d53267aac6b8e99",
+      "generated_at": "2026-11-26T15:42:15.843308+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35143",
+      "path": "35143-knots15_35.json",
+      "sha256": "758ace634854108b06c3a762ec061ff95ed3cd9d61159552e6b20ea63035683e",
+      "generated_at": "2026-11-26T15:43:13.109685+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35151",
+      "path": "35151-knots15_35.json",
+      "sha256": "e721624cbd62ce5796d160513d8102aed6b62bab34cb4eb8573ddecec5ffb88d",
+      "generated_at": "2026-11-26T15:43:32.872533+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35152",
+      "path": "35152-knots15_35.json",
+      "sha256": "1e155194119cd7f257b811c419b852ac3b03ce60c6e13bb9e6fd8502fbc06ac1",
+      "generated_at": "2026-11-26T15:44:36.642876+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35153",
+      "path": "35153-knots15_35.json",
+      "sha256": "e3923b63c4d7cfc0d26d75a0b349fa1689acf075d1efad05b9e12fe7b2a0b1f8",
+      "generated_at": "2026-11-26T15:45:18.236739+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35154",
+      "path": "35154-knots15_35.json",
+      "sha256": "7b8b28f17ee5fd20956c98fbf577a09bd469bdb6e6cd5de5550a61c86840ff51",
+      "generated_at": "2026-11-26T15:45:42.694858+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35155",
+      "path": "35155-knots15_35.json",
+      "sha256": "0245ff0120ea9161c0f1f1efdce9537a6b920b73d0207f3f17eb1efcbb51eb90",
+      "generated_at": "2026-11-26T15:46:49.614605+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35156",
+      "path": "35156-knots15_35.json",
+      "sha256": "33929e82f853ceb649e50d908e6c96d1de8231d316c71446d2171fead4325946",
+      "generated_at": "2026-11-26T15:47:10.185953+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35157",
+      "path": "35157-knots15_35.json",
+      "sha256": "c265534af343f73a035098f11644ce041dae299351297999709d427eac0dc74d",
+      "generated_at": "2026-11-26T15:48:14.394967+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35161",
+      "path": "35161-knots15_35.json",
+      "sha256": "54697ad44837c281d86499e5a78797eb3b7e1bc96d17cc118d0d97e89c9d95c5",
+      "generated_at": "2026-11-26T15:48:43.759009+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35162",
+      "path": "35162-knots15_35.json",
+      "sha256": "b02be346d2816e0029f6a3d1e1a81cc58dcd2145ce30618b2f4d2742ddfd9c21",
+      "generated_at": "2026-11-26T15:49:32.920212+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35163",
+      "path": "35163-knots15_35.json",
+      "sha256": "7487881a9c05c710c3a09e8428305b50046105fc62dbf2cf25af3e55b2a82304",
+      "generated_at": "2026-11-26T15:50:03.149270+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35171",
+      "path": "35171-knots15_35.json",
+      "sha256": "a9d7d2a9a22e26b6a70f5c2a817497b46a8177efa0b8f009d9fc801e133b063e",
+      "generated_at": "2026-11-26T15:51:05.008595+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35172",
+      "path": "35172-knots15_35.json",
+      "sha256": "8c70138db4fa49528f06c455c08cc7cebd2972ed4cbbca1710a8fb7d90accd72",
+      "generated_at": "2026-11-26T15:51:27.626046+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35173",
+      "path": "35173-knots15_35.json",
+      "sha256": "aabeb74770a0db3f44291fe4a6845d2d97cfe990404605441ce3ab1a2c9fa22b",
+      "generated_at": "2026-11-26T15:52:19.581517+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "35174",
+      "path": "35174-knots15_35.json",
+      "sha256": "d501b8e14e725b95dcddc1408a268c17f907bc50bff8eb6b39f7c146c68284c7",
+      "generated_at": "2026-11-26T15:52:41.423130+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41001",
+      "path": "41001-knots15_35.json",
+      "sha256": "83bd40b8450230639d31fd28993569f5b56e86768bf8cbaa402ecf8ad497d032",
+      "generated_at": "2026-11-26T15:53:35.934751+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41002",
+      "path": "41002-knots15_35.json",
+      "sha256": "8ea725aac1c220cee82cabf979f249def245d9f92d017a7f833e9beb3de27f49",
+      "generated_at": "2026-11-26T15:53:51.217451+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41003",
+      "path": "41003-knots15_35.json",
+      "sha256": "3938795ea43a49c33bd1f4f02f41a0233977b5b059ee92b0e97ada37ecc8fae5",
+      "generated_at": "2026-11-26T15:54:50.888586+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41004",
+      "path": "41004-knots15_35.json",
+      "sha256": "d5d28cf6b402f1268d2ba73d2b512d58477fcb0e8f88d7352128abf673b5d125",
+      "generated_at": "2026-11-26T15:55:02.386458+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41005",
+      "path": "41005-knots15_35.json",
+      "sha256": "0bbdeece27227e5d8c1cd80d24fe9ca7fa88b7b8c4c9b89dc49c8ac7edb6330f",
+      "generated_at": "2026-11-26T15:56:25.255383+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41006",
+      "path": "41006-knots15_35.json",
+      "sha256": "bb62d3324687614be34ed93c34e6287845aa541f56ffc4065bae3d874a8a1a96",
+      "generated_at": "2026-11-26T15:56:46.677417+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41007",
+      "path": "41007-knots15_35.json",
+      "sha256": "184f2bf18aefb154c0fe68351dbb06b81238da74f94451ecc7f24e38d97cb639",
+      "generated_at": "2026-11-26T15:57:48.365535+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41008",
+      "path": "41008-knots15_35.json",
+      "sha256": "0cb369cd496b7dcac7934b541ae1ea8a5d8f6eb3903181414f05e71f69420287",
+      "generated_at": "2026-11-26T15:58:08.105177+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41009",
+      "path": "41009-knots15_35.json",
+      "sha256": "3ab9edd6c15d3bfc03ce884bfccccbaaac5be5e4f0fdec5902ea7d0a3cf40262",
+      "generated_at": "2026-11-26T15:59:05.159113+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41010",
+      "path": "41010-knots15_35.json",
+      "sha256": "a7351ac1a13a8864d9597c8e6f3d55899bea83f3f9799375f6fc893a17561a5f",
+      "generated_at": "2026-11-26T15:59:52.822587+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41011",
+      "path": "41011-knots15_35.json",
+      "sha256": "f129599569db3e09c60d7bbb0268479aa793c693eadd3d37a8d00b9bf61ceab5",
+      "generated_at": "2026-11-26T16:00:44.240410+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41012",
+      "path": "41012-knots15_35.json",
+      "sha256": "a25d649d3b20dc008d07c9a636eabb46959b6ca69e7b11c85a944b8020176bf5",
+      "generated_at": "2026-11-26T16:01:49.973281+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41013",
+      "path": "41013-knots15_35.json",
+      "sha256": "513b8f502d0c86cb82b502da7576c03ecf40b6b794500011b2270b200d362a80",
+      "generated_at": "2026-11-26T16:02:18.621131+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41014",
+      "path": "41014-knots15_35.json",
+      "sha256": "1e081a0ed94268c3f870d4687210b58b33f22b766171eecc0f7446bfb92ba922",
+      "generated_at": "2026-11-26T16:03:22.261370+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41015",
+      "path": "41015-knots15_35.json",
+      "sha256": "82e42a52b7506d9c8a8dbd0cd13ab7bec6d68c22cfa43157b7b93bf184320e50",
+      "generated_at": "2026-11-26T16:03:41.687103+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41016",
+      "path": "41016-knots15_35.json",
+      "sha256": "148ba0248f06e178ad3367407444b33f364bebc76aa3a19bb1dd5c6cbeb4502d",
+      "generated_at": "2026-11-26T16:04:57.802962+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41017",
+      "path": "41017-knots15_35.json",
+      "sha256": "afd2ed70449e1ec8f2341cd4f8e461000e011c79aaa5f808c452a18954a643f6",
+      "generated_at": "2026-11-26T16:05:17.633283+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41018",
+      "path": "41018-knots15_35.json",
+      "sha256": "2ff78087fbd2e436455858361fc61271eb86fc6a9a0ef59ff979a9fe07680822",
+      "generated_at": "2026-11-26T16:06:40.114897+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41019",
+      "path": "41019-knots15_35.json",
+      "sha256": "2fcf09cc0ec67adc48e6f8f16d9b68484c0de7b1b8aabaf49dbbce48b2bed897",
+      "generated_at": "2026-11-26T16:06:57.371059+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41020",
+      "path": "41020-knots15_35.json",
+      "sha256": "010bf51241108380050a4fb85e778e06e4c81d52eb4872c32dc3fb50edeb6c9a",
+      "generated_at": "2026-11-26T16:08:19.240628+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41021",
+      "path": "41021-knots15_35.json",
+      "sha256": "a19634e57938a08f9efa926edd5f3061134c94ab972b84ff3de867f805339994",
+      "generated_at": "2026-11-26T16:08:52.126624+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "41022",
+      "path": "41022-knots15_35.json",
+      "sha256": "5e7f4b881192ec6bee02429b57e07025f93f37fc74627fd850c5889db23b2159",
+      "generated_at": "2026-11-26T16:10:00.529933+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42001",
+      "path": "42001-knots15_35.json",
+      "sha256": "76c468bb3a8c8c4fd62ffc0bf3492603f68feceff1dc3e50a5bea77325cb2d8a",
+      "generated_at": "2026-11-26T16:10:26.238861+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42002",
+      "path": "42002-knots15_35.json",
+      "sha256": "67d105678b5023d70d54bda8d04a1a16a9b7d6c96d2d5f013b82355cc76ed681",
+      "generated_at": "2026-11-26T16:11:50.245757+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42003",
+      "path": "42003-knots15_35.json",
+      "sha256": "2a9881afcbe0dbc601a8684c1bc6520f5d4219240281dab8cf90020601f378f1",
+      "generated_at": "2026-11-26T16:12:35.335778+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42004",
+      "path": "42004-knots15_35.json",
+      "sha256": "a3f7a81a1a8fb50dda4f91333f21e26c5b77a01313020b41dbff78d8fe13f2c3",
+      "generated_at": "2026-11-26T16:13:11.721784+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42005",
+      "path": "42005-knots15_35.json",
+      "sha256": "526f548aa8af9125b669ae9cab6090c8f31efccb2599710a3543691e97e1854f",
+      "generated_at": "2026-11-26T16:14:23.531469+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42006",
+      "path": "42006-knots15_35.json",
+      "sha256": "f2457036a8bd14cc759f23a08f94709f523b184de0d170ea42d982869f6c0743",
+      "generated_at": "2026-11-26T16:14:56.204189+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42007",
+      "path": "42007-knots15_35.json",
+      "sha256": "c7a2dec59862ea450310ed506ef2a2105773422d3b5b3949deccad2755940086",
+      "generated_at": "2026-11-26T16:15:39.362653+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42008",
+      "path": "42008-knots15_35.json",
+      "sha256": "0487a8c6d9a55f0730aa1fb5bf1f497db180ef76054ca52744aec332eb19e19a",
+      "generated_at": "2026-11-26T16:16:12.795717+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42009",
+      "path": "42009-knots15_35.json",
+      "sha256": "87f030d0a625bfdbf216b4f9d142077d24eda638be04b84ba632c1a432cafae4",
+      "generated_at": "2026-11-26T16:16:56.477204+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42010",
+      "path": "42010-knots15_35.json",
+      "sha256": "4732272f01d18ee66355cd216bfb4bbe338b33ebc85c0da65adb048b0d551664",
+      "generated_at": "2026-11-26T16:17:15.231392+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42011",
+      "path": "42011-knots15_35.json",
+      "sha256": "856aefd78cc8769f0b1102fbd2c1316741208fe05c15fd1953dde6a703ddd615",
+      "generated_at": "2026-11-26T16:18:11.004046+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42012",
+      "path": "42012-knots15_35.json",
+      "sha256": "ea1f6ee090ff00d96f667e21ffb3e2059febe8fc219842ab8e40aa06103853c5",
+      "generated_at": "2026-11-26T16:18:35.160641+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42013",
+      "path": "42013-knots15_35.json",
+      "sha256": "1e5e71914daed05808c06236e3b439c69e681febff62ac546c184e2dad4ca926",
+      "generated_at": "2026-11-26T16:19:27.118952+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42014",
+      "path": "42014-knots15_35.json",
+      "sha256": "3b5e7bd21ad33c8d09f17aac3160057f44f02f37e47237a98dd3d34e1a63a63e",
+      "generated_at": "2026-11-26T16:19:51.577224+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42015",
+      "path": "42015-knots15_35.json",
+      "sha256": "dfef35261463f8829c0d8837858e7b50d855c509cad1c339e757ecca3d96944d",
+      "generated_at": "2026-11-26T16:20:46.072831+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42016",
+      "path": "42016-knots15_35.json",
+      "sha256": "f8cd7323e802fc672dcbcd43aa68fe96014732faf4cc3b155d8f8852daea27e2",
+      "generated_at": "2026-11-26T16:21:18.880125+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "42017",
+      "path": "42017-knots15_35.json",
+      "sha256": "a7fc6e61ae56215020c94e6ef585e02cacd0bd8b4f90abc8bbfe4fc35f2640b1",
+      "generated_at": "2026-11-26T16:22:14.672721+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43001",
+      "path": "43001-knots15_35.json",
+      "sha256": "ef3f27d241618db9c689c5a399a9b28c6843d8f41c78d288ee453eb1a9d7e78a",
+      "generated_at": "2026-11-26T12:06:56.785735+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43002",
+      "path": "43002-knots15_35.json",
+      "sha256": "59393d5fec6ed899c64a5cfea45350b09bd67dc6339a1ccaf5dfd1101bb60aae",
+      "generated_at": "2026-11-26T16:23:06.460525+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43003",
+      "path": "43003-knots15_35.json",
+      "sha256": "0c349121bca7ae256639989381b9aec1eaeebc842cbb609bdabe4c073c304d48",
+      "generated_at": "2026-11-26T16:23:59.856713+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43004",
+      "path": "43004-knots15_35.json",
+      "sha256": "6ee4610547d40343d067f79488aafa0fcfb6e5620b3a64eac86ba0b2a683a8f3",
+      "generated_at": "2026-11-26T16:24:47.618364+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43005",
+      "path": "43005-knots15_35.json",
+      "sha256": "957f93c7faf30b53eb32a42577540709ed561170f8538101ba38b98b390ce971",
+      "generated_at": "2026-11-26T16:25:48.572474+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43006",
+      "path": "43006-knots15_35.json",
+      "sha256": "ab974e8d9d8651ce914e76d58bf12bf92f733927ca65ce3c37180f187656ad22",
+      "generated_at": "2026-11-26T16:26:23.811387+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43007",
+      "path": "43007-knots15_35.json",
+      "sha256": "89741bf0fb4bd72185496dc74b5e2454b53f69d81cc2ed0ca05cd5383664edb0",
+      "generated_at": "2026-11-26T16:27:15.310010+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43008",
+      "path": "43008-knots15_35.json",
+      "sha256": "6b120562fb72a15d1748d4013cc85f8ea9f37f0376a022a66d1cf74f9078a7e8",
+      "generated_at": "2026-11-26T16:27:59.249423+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43009",
+      "path": "43009-knots15_35.json",
+      "sha256": "afed4a2beba108c9a0ca59a79c1133c887316efb3f0525545954e2b089bd0999",
+      "generated_at": "2026-11-26T16:28:56.672760+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43010",
+      "path": "43010-knots15_35.json",
+      "sha256": "eebbc06007561789b6725291d2da356b0ba6853f268220bce23466674b32534d",
+      "generated_at": "2026-11-26T16:29:19.482929+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43011",
+      "path": "43011-knots15_35.json",
+      "sha256": "a8140a3f5099d0e18a958e4e571761df4617f34de830d1b29693990e3dc1cbee",
+      "generated_at": "2026-11-26T16:30:27.964785+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43012",
+      "path": "43012-knots15_35.json",
+      "sha256": "48f60d80f4ee47ab6c473a5503c40ff0e8c53f63078e6b0240cbc813b9090a9c",
+      "generated_at": "2026-11-26T16:31:06.576477+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43013",
+      "path": "43013-knots15_35.json",
+      "sha256": "9314802282206ec67de363517da93e4c24a2e4c4914753e23ccc37f4036a5bd4",
+      "generated_at": "2026-11-26T16:32:20.751373+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43014",
+      "path": "43014-knots15_35.json",
+      "sha256": "6aca8f42e4090d0d2877516c19b2c543ab95c818be46c905b635966f16f47d27",
+      "generated_at": "2026-11-26T16:32:53.324490+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43015",
+      "path": "43015-knots15_35.json",
+      "sha256": "dfa71c49a8429ca8b1a077c2857fde59835156f6bbdbfdd2f3e4ccb0af03dee3",
+      "generated_at": "2026-11-26T16:33:45.417691+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43016",
+      "path": "43016-knots15_35.json",
+      "sha256": "8712bf7223b0a5d978024d434e2e01913ea289888055e6d1c5be7334214c28c3",
+      "generated_at": "2026-11-26T16:34:24.178180+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43017",
+      "path": "43017-knots15_35.json",
+      "sha256": "6961b5ce364ea9b6284c88c5003b4cffb95ee540b44029c4903053dae1695726",
+      "generated_at": "2026-11-26T16:35:38.641870+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43018",
+      "path": "43018-knots15_35.json",
+      "sha256": "201dd85d2f2c5eab7dacd8dd1a29b43831ff0a38356093b567cef44287cddf58",
+      "generated_at": "2026-11-26T16:36:02.392191+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43019",
+      "path": "43019-knots15_35.json",
+      "sha256": "39ac979fea6e4a1e59dfc6792fd59781a0ced005e08d8c16f78a18bc5e79b22d",
+      "generated_at": "2026-11-26T16:37:22.595963+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43020",
+      "path": "43020-knots15_35.json",
+      "sha256": "4d768640d5817937acd38c188e966f9b869064b1cb728c4b611d422b876d3619",
+      "generated_at": "2026-11-26T16:37:26.172515+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43021",
+      "path": "43021-knots15_35.json",
+      "sha256": "c061361a11c5dc1966ae7d6d2884ecfab8577d914b71d1ec1662bcf976105603",
+      "generated_at": "2026-11-26T16:39:04.223834+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43022",
+      "path": "43022-knots15_35.json",
+      "sha256": "cc75b4031f3236d6bd4c2ab3b75dd7b2c057a8db1b26267e432bcf3a2dfcaa05",
+      "generated_at": "2026-11-26T16:38:58.241918+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43023",
+      "path": "43023-knots15_35.json",
+      "sha256": "05c55ac2a733ced8e39bc6195ee5d85e9f78e145f156660d7fa892e460a5c79d",
+      "generated_at": "2026-11-26T16:40:34.237937+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43024",
+      "path": "43024-knots15_35.json",
+      "sha256": "a60ccf37ee2efe7369029c52074655821ac91cf05ed8da983cad9c5f143d53d8",
+      "generated_at": "2026-11-26T16:41:22.007689+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43025",
+      "path": "43025-knots15_35.json",
+      "sha256": "3947c9a972bea95e99c15b46cf0278a3278d9e7a9870812629298fc01ae2ca36",
+      "generated_at": "2026-11-26T16:42:08.833330+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43026",
+      "path": "43026-knots15_35.json",
+      "sha256": "829d7a050108ef7541ee194989a574c35680ff40060c07bcd9786f315c5818e8",
+      "generated_at": "2026-11-26T16:43:12.309560+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43027",
+      "path": "43027-knots15_35.json",
+      "sha256": "99d6129287dbabf39907553313e31fee9d5d32cd284633015022196b9b721b01",
+      "generated_at": "2026-11-26T16:43:44.963740+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43028",
+      "path": "43028-knots15_35.json",
+      "sha256": "43638ab5d595fff092c3bbfe56db4f24568a1270d1b28a041b7db4f303abd8c1",
+      "generated_at": "2026-11-26T16:44:30.895379+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43029",
+      "path": "43029-knots15_35.json",
+      "sha256": "11f64b87e10358f40bc064de2c3c4629fb0f92d8d35ea1543b79976e90861006",
+      "generated_at": "2026-11-26T16:45:17.652481+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "43030",
+      "path": "43030-knots15_35.json",
+      "sha256": "33551dddd2e7df8ee08c2f8132af5d4b8fde5d4cdead385acc3e352c971876cd",
+      "generated_at": "2026-11-26T16:46:00.952293+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50009",
+      "path": "50009-knots15_35.json",
+      "sha256": "dc5ffc752dd8c92cbee27b54fb525b6b75374e13f0e02ffa38eb599f365b1716",
+      "generated_at": "2026-11-26T16:46:41.871043+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50010",
+      "path": "50010-knots15_35.json",
+      "sha256": "7d92f9670eebf92c2b775b7d719cf9fdbc029a0ae29c475cd67d658c1d337ea0",
+      "generated_at": "2026-11-26T16:47:11.079338+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50011",
+      "path": "50011-knots15_35.json",
+      "sha256": "3b9b92a7d9be96eb8a0623bdd467035c63153c1b95a4d537c6c2efa20a7f2c3c",
+      "generated_at": "2026-11-26T16:48:01.782089+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50012",
+      "path": "50012-knots15_35.json",
+      "sha256": "a08d83673919cd3101e7f34bd08d265081b341c59602898bdde3d9914a4617bd",
+      "generated_at": "2026-11-26T16:48:34.944502+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50013",
+      "path": "50013-knots15_35.json",
+      "sha256": "4f9df3d04ee8209dc9f8c1147c08010abdc35de5f08314b0da546fa9aea15bc2",
+      "generated_at": "2026-11-26T16:49:23.941440+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50014",
+      "path": "50014-knots15_35.json",
+      "sha256": "accec70f8909db12b5aa04e67e93327a15a472f60bdcb7c4aa8d210a49fd839b",
+      "generated_at": "2026-11-26T16:50:04.279143+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50015",
+      "path": "50015-knots15_35.json",
+      "sha256": "d738ad8b142a05f1f6f635ce0f35147f14bc832de72cdd5813afb035397dbbce",
+      "generated_at": "2026-11-26T16:50:36.008150+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50016",
+      "path": "50016-knots15_35.json",
+      "sha256": "7eeadee3f904c5fe65e81e154c0a495e74f1f086934de8cb4875943947c36bd4",
+      "generated_at": "2026-11-26T16:51:24.161364+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "50017",
+      "path": "50017-knots15_35.json",
+      "sha256": "49e6c0fdfb70b0602c6ebfafbb52e09836808029e9d2edf1e5072c76c96462f9",
+      "generated_at": "2026-11-26T16:51:57.539008+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51001",
+      "path": "51001-knots15_35.json",
+      "sha256": "2d7f05551c930217089253a598007475f12d271fe0ba35a8d85ca243b269ddc7",
+      "generated_at": "2026-11-26T16:52:34.071306+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51002",
+      "path": "51002-knots15_35.json",
+      "sha256": "06fada8581152d34667aa75da8107ead4db5417f0450ac70f27c6cfb9de732ef",
+      "generated_at": "2026-11-26T16:53:16.040184+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51003",
+      "path": "51003-knots15_35.json",
+      "sha256": "3f65f670213d91470b5bc59286fea90ae926267a325355164d2e818f551bc09c",
+      "generated_at": "2026-11-26T16:53:32.392106+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51004",
+      "path": "51004-knots15_35.json",
+      "sha256": "09b2bc84424f4e36f8ab2f42f0097af76c006e66f82f3565b311984518341d01",
+      "generated_at": "2026-11-26T16:54:49.689318+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51005",
+      "path": "51005-knots15_35.json",
+      "sha256": "a582edc0597a54002d7a478ee25b395114b814cdb3459134029288877e23a71f",
+      "generated_at": "2026-11-26T16:54:53.925070+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51006",
+      "path": "51006-knots15_35.json",
+      "sha256": "cafc31d54c2179bbcc9499bacbee2ff540c261905c0da8706510f37bfd54767e",
+      "generated_at": "2026-11-26T16:56:34.688867+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51007",
+      "path": "51007-knots15_35.json",
+      "sha256": "9dbbc80c9364e9c65018a52728f59d4950ad29f6a04b81bc8312b73c2bb7942c",
+      "generated_at": "2026-11-26T16:56:39.823415+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51008",
+      "path": "51008-knots15_35.json",
+      "sha256": "d88d3d6150b1df7353d3b8ad92cac3d298ef4e3c9772b4a7113e4f142d3719fa",
+      "generated_at": "2026-11-26T16:57:57.613012+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51009",
+      "path": "51009-knots15_35.json",
+      "sha256": "d6e54bedfa6d640f60c2202618592029cee952c386ef4d8af9bc41fd551a391c",
+      "generated_at": "2026-11-26T16:58:26.712480+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51010",
+      "path": "51010-knots15_35.json",
+      "sha256": "e3be6c56b54843ae78fe1dd3fff6b92a9aa7a70d09ad0ee7b606681301af469c",
+      "generated_at": "2026-11-26T16:59:50.459646+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51011",
+      "path": "51011-knots15_35.json",
+      "sha256": "8afc2fd1c23fd962ad6959347d95d5aa6a2dbef898b428b662a46505a9b44d7e",
+      "generated_at": "2026-11-26T16:59:51.983295+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51012",
+      "path": "51012-knots15_35.json",
+      "sha256": "de61a3463d0fcc4b9af3b093594d7c70f2425294c8d8f83c834192a7bad560de",
+      "generated_at": "2026-11-26T17:01:14.155920+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51013",
+      "path": "51013-knots15_35.json",
+      "sha256": "3535b8df5bd59b3734c7855f850a07c06babb02a62089429f2f8ddd6d7d4189e",
+      "generated_at": "2026-11-26T17:01:28.880258+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51014",
+      "path": "51014-knots15_35.json",
+      "sha256": "e9243bec649cede33eb59a25ecb6915321f2c740131e16c21f1f76913da0e232",
+      "generated_at": "2026-11-26T17:02:39.659346+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51015",
+      "path": "51015-knots15_35.json",
+      "sha256": "9043fbfab5350ad53d206c680f35ede06e5d5cee4d8d21413483a245343c7506",
+      "generated_at": "2026-11-26T17:03:06.490533+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "51016",
+      "path": "51016-knots15_35.json",
+      "sha256": "705d5a595179114606be9d3e7cee4c60b9152c2dad5d37d0b76958ec9fe88571",
+      "generated_at": "2026-11-26T17:04:00.781003+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52001",
+      "path": "52001-knots15_35.json",
+      "sha256": "b5087459a569b6fd0fed6d6585539e92ede2aacfc7c5b78cc230c09fab549f92",
+      "generated_at": "2026-11-26T17:04:26.398274+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52002",
+      "path": "52002-knots15_35.json",
+      "sha256": "ae624147cec5a489b14774db37de8129ebe632b07cacfa7ac4ca0790f25a6f80",
+      "generated_at": "2026-11-26T17:05:30.110529+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52003",
+      "path": "52003-knots15_35.json",
+      "sha256": "42a4a36729e39623cae18eb16e54063ae04e4dcfb9726c63464a6e0880373d4a",
+      "generated_at": "2026-11-26T17:06:20.439386+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52004",
+      "path": "52004-knots15_35.json",
+      "sha256": "170043049accb1b7a65c557d175962dbb22ab617b48675bdb09db082d73f598d",
+      "generated_at": "2026-11-26T17:06:56.105894+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52005",
+      "path": "52005-knots15_35.json",
+      "sha256": "c7453b70b2f102dd1c0b35714ffd8dc3dcdaf7009a04eb1022ad141cbf987503",
+      "generated_at": "2026-11-26T17:07:44.416841+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52006",
+      "path": "52006-knots15_35.json",
+      "sha256": "3a409a64b50e82b8d7b3e4bff3018e5e8c311ad5436115bb34c4c3206df95a36",
+      "generated_at": "2026-11-26T17:08:07.834029+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52007",
+      "path": "52007-knots15_35.json",
+      "sha256": "c0767c5fbb83f9f208193dc2507ef4975b90f85b345336281daf4e0a3bf0184a",
+      "generated_at": "2026-11-26T17:09:29.255614+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52008",
+      "path": "52008-knots15_35.json",
+      "sha256": "4f2bf047baee8ac1feec7b38b0fb11c123566c4db9734e5d5f4fcd519b535fcc",
+      "generated_at": "2026-11-26T17:09:41.321860+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52009",
+      "path": "52009-knots15_35.json",
+      "sha256": "575a9cc17439ea9995457349f497d02cbab5431bc13f93f8911ff9b9c5e5f796",
+      "generated_at": "2026-11-26T17:10:59.968038+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52010",
+      "path": "52010-knots15_35.json",
+      "sha256": "d683046d1bf1c93bc144d369f2f71bfedb89e79a3b0e8ed111b5fdb866b27795",
+      "generated_at": "2026-11-26T17:12:15.852287+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52011",
+      "path": "52011-knots15_35.json",
+      "sha256": "346fa0ae8678402e505e630f6863cf957a23c4b268cc168e200c54e69e99fff7",
+      "generated_at": "2026-11-26T17:12:24.559629+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52012",
+      "path": "52012-knots15_35.json",
+      "sha256": "64e7d2ba859abc2530ef4f0dd10d3ab7fb2c84dfe37259e518a72eebae590b40",
+      "generated_at": "2026-11-26T17:13:48.008739+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52013",
+      "path": "52013-knots15_35.json",
+      "sha256": "2a3724c48d861df9550fd1199c6b48b9f84e4d5556d48ca000d4bd0ef88f2142",
+      "generated_at": "2026-11-26T17:13:42.697297+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52014",
+      "path": "52014-knots15_35.json",
+      "sha256": "df94dd383a84bac4a73a217c00aae9f0d01d061b6429bc160641d919cabdfeb1",
+      "generated_at": "2026-11-26T17:15:07.662601+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52015",
+      "path": "52015-knots15_35.json",
+      "sha256": "f0e0fe480a752628e63fe622fd6696ea833fc6201fee17490e1096d65a34cd10",
+      "generated_at": "2026-11-26T17:15:03.701975+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52016",
+      "path": "52016-knots15_35.json",
+      "sha256": "c5a3db4f7022586b7d25ce8f87ec3ecb8947bdcc3c0e48d4158346046c2e22df",
+      "generated_at": "2026-11-26T17:16:30.765837+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52017",
+      "path": "52017-knots15_35.json",
+      "sha256": "da4e2c34981d4ba38d7a8643938c80af32861b8e58df4bdfacc210e1346943f1",
+      "generated_at": "2026-11-26T17:16:31.079786+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "52018",
+      "path": "52018-knots15_35.json",
+      "sha256": "f0b730e5957cfa8899605d6c4f7498c44cce45ff8e2c699f673394d2d7f46643",
+      "generated_at": "2026-11-26T17:17:59.372262+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    },
+    {
+      "region": "53001",
+      "path": "53001-knots15_35.json",
+      "sha256": "65fe29d61d5e4dd87d3902214a705c83336c4f69eaff7e5147f92b761f61938e",
+      "generated_at": "2026-11-26T17:17:54.312966+00:00",
+      "git_commit": "ebe2ee6c82b3fcf9bb758f61c622aa793cdf7aec",
+      "git_dirty": false
+    }
+  ],
+  "method": "DerSimonian-Laird random effects on log RR; SE from the 95% Wald interval as (log upper - log lower) / (2 × 1.96); effects rejected by the study rules ('rejected') and strata that failed outright ('stratum_errors') are counted and left out; regions the study refused have no report and are not counted",
+  "model_spec_version": 7,
+  "exposure": "pm25",
+  "meteorology": "ERA5",
+  "exposure_source": "CAMS",
+  "panel_sha256": [
+    "74e8373d28d11cb69a10b72da675ef30ccbc7b5c401f337e1e582a8e10b1fddf"
+  ],
+  "basis": {
+    "max_lag": 7,
+    "requested_knots": [
+      15.0,
+      35.0
+    ],
+    "min_share_above_knot": 0.01,
+    "max_log_rr_bound": 20.0,
+    "max_log_rr_se": 3.0,
+    "max_covariance_condition": 4503599627370496.0,
+    "lag_degree": 2,
+    "reference": 15.0
+  },
+  "confounders": {
+    "inference": "natural time spline, 7 df/year, no harmonics; cubic B-splines (3 df) of mean temperature (lags 1-7, 8-21) and humidity (lags 1-7), full windows only",
+    "trend_sensitivity_df_per_year": [
+      4,
+      10
+    ],
+    "autocorrelation_sensitivity": "Newey-West (HAC, 7 lags) interval; log of previous-day admissions as a covariate"
+  },
+  "regions": [
+    "11001",
+    "11002",
+    "11003",
+    "11004",
+    "11005",
+    "11006",
+    "11007",
+    "12001",
+    "12002",
+    "12003",
+    "13001",
+    "13002",
+    "13003",
+    "13004",
+    "13005",
+    "13006",
+    "13007",
+    "13008",
+    "13009",
+    "14001",
+    "14002",
+    "15001",
+    "15002",
+    "15003",
+    "15004",
+    "15006",
+    "15007",
+    "15008",
+    "15009",
+    "15010",
+    "15011",
+    "15012",
+    "15013",
+    "15014",
+    "16001",
+    "16002",
+    "16003",
+    "17001",
+    "17002",
+    "17003",
+    "17004",
+    "17005",
+    "17006",
+    "17007",
+    "17008",
+    "21001",
+    "21002",
+    "21003",
+    "21004",
+    "21005",
+    "21006",
+    "21007",
+    "21008",
+    "21009",
+    "21010",
+    "21011",
+    "21012",
+    "21013",
+    "21014",
+    "21015",
+    "21016",
+    "21017",
+    "21018",
+    "21019",
+    "22001",
+    "22002",
+    "22003",
+    "22004",
+    "22005",
+    "22006",
+    "22007",
+    "22008",
+    "22009",
+    "22010",
+    "22011",
+    "22012",
+    "23001",
+    "23011",
+    "23023",
+    "23024",
+    "23025",
+    "24001",
+    "24002",
+    "24003",
+    "24004",
+    "24005",
+    "24006",
+    "24007",
+    "24008",
+    "25001",
+    "25002",
+    "25003",
+    "25004",
+    "25006",
+    "25007",
+    "25008",
+    "25009",
+    "25010",
+    "25011",
+    "25012",
+    "25013",
+    "25014",
+    "25015",
+    "25016",
+    "26001",
+    "26003",
+    "26004",
+    "26005",
+    "26006",
+    "26007",
+    "26008",
+    "26010",
+    "26011",
+    "26012",
+    "27001",
+    "27003",
+    "27004",
+    "27005",
+    "27006",
+    "27007",
+    "27008",
+    "27009",
+    "28003",
+    "28005",
+    "29002",
+    "29003",
+    "29005",
+    "29007",
+    "29008",
+    "29013",
+    "29014",
+    "29020",
+    "29021",
+    "29023",
+    "29024",
+    "29028",
+    "31001",
+    "31002",
+    "31003",
+    "31004",
+    "31006",
+    "31007",
+    "31008",
+    "31009",
+    "31010",
+    "31011",
+    "31012",
+    "31013",
+    "31015",
+    "31016",
+    "31017",
+    "31018",
+    "31019",
+    "31020",
+    "31021",
+    "31022",
+    "31023",
+    "31024",
+    "31025",
+    "31026",
+    "31027",
+    "31028",
+    "31030",
+    "31031",
+    "31032",
+    "31034",
+    "31035",
+    "31036",
+    "31037",
+    "31038",
+    "31040",
+    "31041",
+    "31042",
+    "31044",
+    "31045",
+    "31046",
+    "31047",
+    "31048",
+    "31050",
+    "31051",
+    "31052",
+    "31053",
+    "31055",
+    "31057",
+    "31058",
+    "31059",
+    "31060",
+    "31061",
+    "31062",
+    "31064",
+    "31065",
+    "31066",
+    "31067",
+    "31068",
+    "31070",
+    "31071",
+    "31072",
+    "31073",
+    "31074",
+    "31075",
+    "31076",
+    "31077",
+    "31078",
+    "31079",
+    "31082",
+    "31083",
+    "31084",
+    "31085",
+    "31086",
+    "31087",
+    "31088",
+    "31089",
+    "31090",
+    "31091",
+    "31092",
+    "31093",
+    "31094",
+    "31095",
+    "31096",
+    "31097",
+    "31098",
+    "31099",
+    "31100",
+    "31101",
+    "31102",
+    "32001",
+    "32002",
+    "32003",
+    "32004",
+    "33001",
+    "33002",
+    "33003",
+    "33004",
+    "33005",
+    "33006",
+    "33007",
+    "33008",
+    "33009",
+    "35011",
+    "35012",
+    "35013",
+    "35014",
+    "35015",
+    "35016",
+    "35021",
+    "35022",
+    "35023",
+    "35031",
+    "35032",
+    "35033",
+    "35041",
+    "35051",
+    "35052",
+    "35061",
+    "35062",
+    "35063",
+    "35064",
+    "35065",
+    "35071",
+    "35072",
+    "35073",
+    "35074",
+    "35081",
+    "35082",
+    "35083",
+    "35091",
+    "35092",
+    "35093",
+    "35094",
+    "35095",
+    "35101",
+    "35102",
+    "35103",
+    "35104",
+    "35111",
+    "35112",
+    "35113",
+    "35114",
+    "35115",
+    "35121",
+    "35131",
+    "35132",
+    "35133",
+    "35141",
+    "35142",
+    "35143",
+    "35151",
+    "35152",
+    "35153",
+    "35154",
+    "35155",
+    "35156",
+    "35157",
+    "35161",
+    "35162",
+    "35163",
+    "35171",
+    "35172",
+    "35173",
+    "35174",
+    "41001",
+    "41002",
+    "41003",
+    "41004",
+    "41005",
+    "41006",
+    "41007",
+    "41008",
+    "41009",
+    "41010",
+    "41011",
+    "41012",
+    "41013",
+    "41014",
+    "41015",
+    "41016",
+    "41017",
+    "41018",
+    "41019",
+    "41020",
+    "41021",
+    "41022",
+    "42001",
+    "42002",
+    "42003",
+    "42004",
+    "42005",
+    "42006",
+    "42007",
+    "42008",
+    "42009",
+    "42010",
+    "42011",
+    "42012",
+    "42013",
+    "42014",
+    "42015",
+    "42016",
+    "42017",
+    "43001",
+    "43002",
+    "43003",
+    "43004",
+    "43005",
+    "43006",
+    "43007",
+    "43008",
+    "43009",
+    "43010",
+    "43011",
+    "43012",
+    "43013",
+    "43014",
+    "43015",
+    "43016",
+    "43017",
+    "43018",
+    "43019",
+    "43020",
+    "43021",
+    "43022",
+    "43023",
+    "43024",
+    "43025",
+    "43026",
+    "43027",
+    "43028",
+    "43029",
+    "43030",
+    "50009",
+    "50010",
+    "50011",
+    "50012",
+    "50013",
+    "50014",
+    "50015",
+    "50016",
+    "50017",
+    "51001",
+    "51002",
+    "51003",
+    "51004",
+    "51005",
+    "51006",
+    "51007",
+    "51008",
+    "51009",
+    "51010",
+    "51011",
+    "51012",
+    "51013",
+    "51014",
+    "51015",
+    "51016",
+    "52001",
+    "52002",
+    "52003",
+    "52004",
+    "52005",
+    "52006",
+    "52007",
+    "52008",
+    "52009",
+    "52010",
+    "52011",
+    "52012",
+    "52013",
+    "52014",
+    "52015",
+    "52016",
+    "52017",
+    "52018",
+    "53001"
+  ],
+  "any_region_dirty": false,
+  "dirty_check_includes_untracked": true,
+  "results": [
+    {
+      "outcome": "asthma",
+      "age_group": "0-4",
+      "effect": {
+        "log_rr": 0.015825207485396096,
+        "se": 0.01829879233120235,
+        "rr": 1.015951089239704,
+        "lower": 0.9801590491021247,
+        "upper": 1.0530501316830658,
+        "tau2": 0.012215326706640472,
+        "q": 266.59974157745995,
+        "i2": 0.27606831552788924,
+        "regions": 194,
+        "rejected": 14,
+        "stratum_errors": 205,
+        "max_covariance_condition": 448944944465724.6
+      },
+      "effect_hac": {
+        "log_rr": 0.004844730001516341,
+        "se": 0.019358582659033327,
+        "rr": 1.0048564846809933,
+        "lower": 0.9674436564414829,
+        "upper": 1.043716135903485,
+        "tau2": 0.018847418860369374,
+        "q": 308.45473066827026,
+        "i2": 0.36457450474056907,
+        "regions": 197,
+        "rejected": 11,
+        "stratum_errors": 205,
+        "max_covariance_condition": 1232874164718656.8
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.016566541898808074,
+        "se": 0.017797025307390593,
+        "rr": 1.0167045279850297,
+        "lower": 0.9818510840437265,
+        "upper": 1.0527951886227458,
+        "tau2": 0.010472491774239843,
+        "q": 255.48369370573462,
+        "i2": 0.2484843270618083,
+        "regions": 193,
+        "rejected": 15,
+        "stratum_errors": 205,
+        "max_covariance_condition": 521660772465929.1
+      }
+    },
+    {
+      "outcome": "asthma",
+      "age_group": "60+",
+      "effect": {
+        "log_rr": 0.0023706178303747128,
+        "se": 0.02938948446176106,
+        "rr": 1.0023734299665512,
+        "lower": 0.9462648586222357,
+        "upper": 1.0618089469853407,
+        "tau2": 0.0,
+        "q": 86.6497751779272,
+        "i2": 0.0,
+        "regions": 93,
+        "rejected": 24,
+        "stratum_errors": 296,
+        "max_covariance_condition": 436605250953964.75
+      },
+      "effect_hac": {
+        "log_rr": 0.013343382590702321,
+        "se": 0.03169244158852302,
+        "rr": 1.0134328028002322,
+        "lower": 0.9523965346480716,
+        "upper": 1.0783807042841111,
+        "tau2": 0.014625617155055387,
+        "q": 113.47117764551857,
+        "i2": 0.1715958012381443,
+        "regions": 95,
+        "rejected": 22,
+        "stratum_errors": 296,
+        "max_covariance_condition": 1261528178845269.2
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.002489865072210339,
+        "se": 0.02937568918254978,
+        "rr": 1.0024929673604746,
+        "lower": 0.9464032940383542,
+        "upper": 1.0619068593039798,
+        "tau2": 0.0,
+        "q": 88.18193770103282,
+        "i2": 0.0,
+        "regions": 93,
+        "rejected": 24,
+        "stratum_errors": 296,
+        "max_covariance_condition": 443794041889232.0
+      }
+    },
+    {
+      "outcome": "asthma",
+      "age_group": "all",
+      "effect": {
+        "log_rr": 0.04324669229097489,
+        "se": 0.009157717905343194,
+        "rr": 1.0441954580496504,
+        "lower": 1.0256202640175345,
+        "upper": 1.0631070707792472,
+        "tau2": 0.0020972131138791775,
+        "q": 377.39862309233706,
+        "i2": 0.08849693943945713,
+        "regions": 345,
+        "rejected": 9,
+        "stratum_errors": 59,
+        "max_covariance_condition": 477533582221203.5
+      },
+      "effect_hac": {
+        "log_rr": 0.040048995047534244,
+        "se": 0.009930372660455574,
+        "rr": 1.0408617700150051,
+        "lower": 1.0207988067106633,
+        "upper": 1.0613190544077977,
+        "tau2": 0.00462010332356878,
+        "q": 416.48621695512054,
+        "i2": 0.16683917528682154,
+        "regions": 348,
+        "rejected": 6,
+        "stratum_errors": 59,
+        "max_covariance_condition": 401933161911088.25
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.04044150402460763,
+        "se": 0.008388428894637276,
+        "rr": 1.041270397793418,
+        "lower": 1.0242905057363858,
+        "upper": 1.0585317693063796,
+        "tau2": 0.0007373660546488491,
+        "q": 355.9472868183634,
+        "i2": 0.03356476439293664,
+        "regions": 345,
+        "rejected": 9,
+        "stratum_errors": 59,
+        "max_covariance_condition": 507707392625590.0
+      }
+    },
+    {
+      "outcome": "circulatory",
+      "age_group": "0-4",
+      "effect": {
+        "log_rr": -0.011361512640225783,
+        "se": 0.028704920228220153,
+        "rr": 0.9887027856056895,
+        "lower": 0.9346126101085351,
+        "upper": 1.0459233993760586,
+        "tau2": 0.0021244461143124656,
+        "q": 125.71705202575255,
+        "i2": 0.021612438264905987,
+        "regions": 124,
+        "rejected": 21,
+        "stratum_errors": 268,
+        "max_covariance_condition": 658600009280525.0
+      },
+      "effect_hac": {
+        "log_rr": -0.010019486989921162,
+        "se": 0.0310116220997418,
+        "rr": 0.9900305408460173,
+        "lower": 0.9316460917395223,
+        "upper": 1.0520738298571635,
+        "tau2": 0.014177536898535709,
+        "q": 147.45708448651942,
+        "i2": 0.14551409694039513,
+        "regions": 127,
+        "rejected": 18,
+        "stratum_errors": 268,
+        "max_covariance_condition": 513756915573683.2
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": -0.013444447984114975,
+        "se": 0.0304070182202141,
+        "rr": 0.9866455249432282,
+        "lower": 0.9295615982630762,
+        "upper": 1.047234947860869,
+        "tau2": 0.0058021468321782154,
+        "q": 130.41773389621756,
+        "i2": 0.05687672737911825,
+        "regions": 124,
+        "rejected": 21,
+        "stratum_errors": 268,
+        "max_covariance_condition": 691037578006028.9
+      }
+    },
+    {
+      "outcome": "circulatory",
+      "age_group": "60+",
+      "effect": {
+        "log_rr": 0.0012820544122662898,
+        "se": 0.0025163665645904602,
+        "rr": 1.0012828765953479,
+        "lower": 0.9963566291861767,
+        "upper": 1.0062334806583773,
+        "tau2": 0.0,
+        "q": 410.5829998274473,
+        "i2": 0.0,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 591925246499357.0
+      },
+      "effect_hac": {
+        "log_rr": 0.002020909090369193,
+        "se": 0.0028288760930135137,
+        "rr": 1.0020229525034305,
+        "lower": 0.9964825128513186,
+        "upper": 1.0075941969826645,
+        "tau2": 0.0003878766166205492,
+        "q": 483.12903509956004,
+        "i2": 0.14722575115963013,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 471935160072712.94
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.0012336886281861452,
+        "se": 0.0025130953128900653,
+        "rr": 1.0012344499350414,
+        "lower": 0.9963148287867406,
+        "upper": 1.006178363276476,
+        "tau2": 0.0,
+        "q": 405.9137478427561,
+        "i2": 0.0,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 734821072121008.1
+      }
+    },
+    {
+      "outcome": "circulatory",
+      "age_group": "all",
+      "effect": {
+        "log_rr": 0.00709698700142237,
+        "se": 0.0026707802940680145,
+        "rr": 1.007122230295447,
+        "lower": 1.0018639927036674,
+        "upper": 1.0124080655080345,
+        "tau2": 0.0004602725778272483,
+        "q": 515.8926866944063,
+        "i2": 0.20138429827354395,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 564290823574576.9
+      },
+      "effect_hac": {
+        "log_rr": 0.006956107486722053,
+        "se": 0.002596680647949013,
+        "rr": 1.0069803573981262,
+        "lower": 1.0018683566240285,
+        "upper": 1.0121184419902642,
+        "tau2": 0.000524346572174313,
+        "q": 545.6003600588103,
+        "i2": 0.24670137689114016,
+        "regions": 412,
+        "rejected": 1,
+        "stratum_errors": 0,
+        "max_covariance_condition": 4487949285443644.5
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.006491327170581352,
+        "se": 0.002536946428951644,
+        "rr": 1.0065124414967408,
+        "lower": 1.0015200663011934,
+        "upper": 1.0115297026740393,
+        "tau2": 0.00031772779112498455,
+        "q": 484.16077424843587,
+        "i2": 0.14904299994242873,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 792784144447568.4
+      }
+    },
+    {
+      "outcome": "negative_control",
+      "age_group": "0-4",
+      "effect": {
+        "log_rr": -0.013973363972945225,
+        "se": 0.011818968133093487,
+        "rr": 0.9861238103335399,
+        "lower": 0.9635426354462939,
+        "upper": 1.009234188019427,
+        "tau2": 0.004710944110313473,
+        "q": 415.61022407818496,
+        "i2": 0.11696108820710907,
+        "regions": 368,
+        "rejected": 7,
+        "stratum_errors": 38,
+        "max_covariance_condition": 540134047536923.3
+      },
+      "effect_hac": {
+        "log_rr": -0.019470448067720577,
+        "se": 0.01248485041433798,
+        "rr": 0.9807178768687143,
+        "lower": 0.9570106540047408,
+        "upper": 1.0050123788957461,
+        "tau2": 0.010210916275439536,
+        "q": 488.48968975255116,
+        "i2": 0.24870471639655864,
+        "regions": 368,
+        "rejected": 7,
+        "stratum_errors": 38,
+        "max_covariance_condition": 586642907731330.2
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": -0.014411183941525133,
+        "se": 0.011913936493155421,
+        "rr": 0.9856921601373165,
+        "lower": 0.9629416128805035,
+        "upper": 1.008980213919511,
+        "tau2": 0.005043804629475919,
+        "q": 419.03813707033646,
+        "i2": 0.1241847279919578,
+        "regions": 368,
+        "rejected": 7,
+        "stratum_errors": 38,
+        "max_covariance_condition": 602002068394770.9
+      }
+    },
+    {
+      "outcome": "negative_control",
+      "age_group": "60+",
+      "effect": {
+        "log_rr": 0.00099246637206609,
+        "se": 0.0038341411595335206,
+        "rr": 1.0009929590297846,
+        "lower": 0.9934987747069188,
+        "upper": 1.008543673667629,
+        "tau2": 0.0,
+        "q": 397.13788833427475,
+        "i2": 0.0,
+        "regions": 411,
+        "rejected": 0,
+        "stratum_errors": 2,
+        "max_covariance_condition": 562650091607568.3
+      },
+      "effect_hac": {
+        "log_rr": 0.0002917766788393999,
+        "se": 0.00452849994642792,
+        "rr": 1.000291819249795,
+        "lower": 0.9914526548302018,
+        "upper": 1.009209788065398,
+        "tau2": 0.0012238485144309835,
+        "q": 507.01877230015447,
+        "i2": 0.19135144022383352,
+        "regions": 411,
+        "rejected": 0,
+        "stratum_errors": 2,
+        "max_covariance_condition": 561064216222832.25
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.0010336015081640812,
+        "se": 0.0038342134774919244,
+        "rr": 1.0010341358582888,
+        "lower": 0.9935395024273136,
+        "upper": 1.0085853040622925,
+        "tau2": 0.0,
+        "q": 408.7532303853809,
+        "i2": 0.0,
+        "regions": 411,
+        "rejected": 0,
+        "stratum_errors": 2,
+        "max_covariance_condition": 630529101540412.4
+      }
+    },
+    {
+      "outcome": "negative_control",
+      "age_group": "all",
+      "effect": {
+        "log_rr": 0.00012830634266932736,
+        "se": 0.0019381537694385656,
+        "rr": 1.00012831457428,
+        "lower": 0.9963362529139798,
+        "upper": 1.0039348088436455,
+        "tau2": 0.0,
+        "q": 379.3427181751375,
+        "i2": 0.0,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 569673429122761.1
+      },
+      "effect_hac": {
+        "log_rr": 0.0007276504460234321,
+        "se": 0.002067205931208301,
+        "rr": 1.000727915247833,
+        "lower": 0.9966814454356521,
+        "upper": 1.0047908134966181,
+        "tau2": 0.00017316664174747527,
+        "q": 465.2670379353332,
+        "i2": 0.11663632604653949,
+        "regions": 412,
+        "rejected": 1,
+        "stratum_errors": 0,
+        "max_covariance_condition": 325537744802393.5
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.00020215619687401334,
+        "se": 0.0019369203556220047,
+        "rr": 1.000202176631815,
+        "lower": 0.996412243732773,
+        "upper": 1.004006524840855,
+        "tau2": 0.0,
+        "q": 381.53754599173647,
+        "i2": 0.0,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 863442059079558.9
+      }
+    },
+    {
+      "outcome": "pneumonia",
+      "age_group": "0-4",
+      "effect": {
+        "log_rr": 0.02726688263594851,
+        "se": 0.0071137723350451635,
+        "rr": 1.0276420259818595,
+        "lower": 1.0134130474058933,
+        "upper": 1.0420707886753025,
+        "tau2": 0.0035138113327445116,
+        "q": 512.2077790223418,
+        "i2": 0.2522565730433898,
+        "regions": 384,
+        "rejected": 2,
+        "stratum_errors": 27,
+        "max_covariance_condition": 619578699564009.6
+      },
+      "effect_hac": {
+        "log_rr": 0.028967410238683163,
+        "se": 0.00742860957227262,
+        "rr": 1.0293910463199694,
+        "lower": 1.0145116213601615,
+        "upper": 1.0444887016898317,
+        "tau2": 0.005475067448576326,
+        "q": 595.0395066796822,
+        "i2": 0.3546646975715641,
+        "regions": 385,
+        "rejected": 1,
+        "stratum_errors": 27,
+        "max_covariance_condition": 472491705691121.3
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.026747209862440134,
+        "se": 0.0070900564270353645,
+        "rr": 1.0271081271384055,
+        "lower": 1.01293362433558,
+        "upper": 1.0414809810719274,
+        "tau2": 0.003447012078003951,
+        "q": 510.56991051543145,
+        "i2": 0.24985787036812812,
+        "regions": 384,
+        "rejected": 2,
+        "stratum_errors": 27,
+        "max_covariance_condition": 706482419674626.0
+      }
+    },
+    {
+      "outcome": "pneumonia",
+      "age_group": "60+",
+      "effect": {
+        "log_rr": 0.007461254090087457,
+        "se": 0.004516584412610601,
+        "rr": 1.0074891586041028,
+        "lower": 0.9986097159828851,
+        "upper": 1.0164475554954437,
+        "tau2": 0.0006317455746894039,
+        "q": 447.862313191969,
+        "i2": 0.08677290329474831,
+        "regions": 410,
+        "rejected": 0,
+        "stratum_errors": 3,
+        "max_covariance_condition": 538389271810152.7
+      },
+      "effect_hac": {
+        "log_rr": 0.00868029878962115,
+        "se": 0.004625602071553361,
+        "rr": 1.0087180818267183,
+        "lower": 0.9996141931719784,
+        "upper": 1.0179048832584114,
+        "tau2": 0.001357633174596193,
+        "q": 507.1839027886861,
+        "i2": 0.1935863939072877,
+        "regions": 410,
+        "rejected": 0,
+        "stratum_errors": 3,
+        "max_covariance_condition": 1854976339590649.5
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.007637225184670416,
+        "se": 0.004554487530284831,
+        "rr": 1.0076664631739047,
+        "lower": 0.9987112607638788,
+        "upper": 1.0167019647187812,
+        "tau2": 0.0006938523263007135,
+        "q": 451.68864354539267,
+        "i2": 0.09450900339295923,
+        "regions": 410,
+        "rejected": 0,
+        "stratum_errors": 3,
+        "max_covariance_condition": 602186413032676.0
+      }
+    },
+    {
+      "outcome": "pneumonia",
+      "age_group": "all",
+      "effect": {
+        "log_rr": 0.01695826679310402,
+        "se": 0.0035630473004172165,
+        "rr": 1.0171028744748094,
+        "lower": 1.010024607163183,
+        "upper": 1.0242307463879272,
+        "tau2": 0.0009522157526266074,
+        "q": 536.2340114450581,
+        "i2": 0.23167872382855548,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 535220992844388.8
+      },
+      "effect_hac": {
+        "log_rr": 0.0172949098265601,
+        "se": 0.0037016302321911604,
+        "rr": 1.0174453327116653,
+        "lower": 1.0100902815902724,
+        "upper": 1.0248539402111208,
+        "tau2": 0.0014249314539545547,
+        "q": 607.112382366256,
+        "i2": 0.3213777021081239,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 1696383787621249.5
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.016394372788051184,
+        "se": 0.0034896046134591497,
+        "rr": 1.0165294979383603,
+        "lower": 1.0096005400764363,
+        "upper": 1.0235060097140813,
+        "tau2": 0.0008318942388624989,
+        "q": 521.0265939587664,
+        "i2": 0.20925341474488088,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 714574879536703.5
+      }
+    },
+    {
+      "outcome": "respiratory",
+      "age_group": "0-4",
+      "effect": {
+        "log_rr": 0.026010473695591424,
+        "se": 0.005143730312392419,
+        "rr": 1.0263516981124035,
+        "lower": 1.0160563012969455,
+        "upper": 1.0367514151269024,
+        "tau2": 0.0018330474458843257,
+        "q": 532.8564239543476,
+        "i2": 0.23619199900108617,
+        "regions": 408,
+        "rejected": 1,
+        "stratum_errors": 4,
+        "max_covariance_condition": 570773213947630.1
+      },
+      "effect_hac": {
+        "log_rr": 0.02693682756036719,
+        "se": 0.005439412329158711,
+        "rr": 1.027302903482933,
+        "lower": 1.0164087481226654,
+        "upper": 1.0383138254700455,
+        "tau2": 0.002975705821464534,
+        "q": 617.293877709083,
+        "i2": 0.34067060326198445,
+        "regions": 408,
+        "rejected": 1,
+        "stratum_errors": 4,
+        "max_covariance_condition": 539889359450494.5
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.024939275871368217,
+        "se": 0.005068367735017442,
+        "rr": 1.0252528610475073,
+        "lower": 1.015118419463666,
+        "upper": 1.0354884798972193,
+        "tau2": 0.0016797588233090893,
+        "q": 523.8014658943342,
+        "i2": 0.22298804699774635,
+        "regions": 408,
+        "rejected": 1,
+        "stratum_errors": 4,
+        "max_covariance_condition": 726950914057471.6
+      }
+    },
+    {
+      "outcome": "respiratory",
+      "age_group": "60+",
+      "effect": {
+        "log_rr": 0.006728481413851438,
+        "se": 0.004016620468235458,
+        "rr": 1.006751168499588,
+        "lower": 0.9988565595229327,
+        "upper": 1.0147081736734749,
+        "tau2": 0.001121090559443246,
+        "q": 522.1770800927918,
+        "i2": 0.21099562637489402,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 544971295410614.25
+      },
+      "effect_hac": {
+        "log_rr": 0.0067328279522283,
+        "se": 0.004067625301466974,
+        "rr": 1.0067555443916878,
+        "lower": 0.9987610504938096,
+        "upper": 1.0148140295041328,
+        "tau2": 0.0016689688299168762,
+        "q": 606.1988908360275,
+        "i2": 0.3203550745007169,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 1481841742412533.0
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.0068861346361690084,
+        "se": 0.0040267055803436804,
+        "rr": 1.0069098985771991,
+        "lower": 0.9989942977565208,
+        "upper": 1.0148882192116875,
+        "tau2": 0.0011402595335965639,
+        "q": 524.1246013402492,
+        "i2": 0.21392737729450825,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 657707720157344.0
+      }
+    },
+    {
+      "outcome": "respiratory",
+      "age_group": "all",
+      "effect": {
+        "log_rr": 0.018040974941422566,
+        "se": 0.0028654308792348355,
+        "rr": 1.018204696412842,
+        "lower": 1.0125022380522832,
+        "upper": 1.0239392712765862,
+        "tau2": 0.0007404868463320416,
+        "q": 574.4428736828831,
+        "i2": 0.2827833386484981,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 529791802858591.2
+      },
+      "effect_hac": {
+        "log_rr": 0.018206243589107034,
+        "se": 0.0029549654331320393,
+        "rr": 1.018372987632332,
+        "lower": 1.0124918912658514,
+        "upper": 1.0242882445632284,
+        "tau2": 0.0009941619850774603,
+        "q": 641.3120968551746,
+        "i2": 0.3575670846997283,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 1229622913327843.0
+      },
+      "effect_with_lagged_outcome": {
+        "log_rr": 0.017061856481256285,
+        "se": 0.0027288360733038327,
+        "rr": 1.0172082413017594,
+        "lower": 1.0117822075541658,
+        "upper": 1.022663374041221,
+        "tau2": 0.000555915087602091,
+        "q": 534.9785747531569,
+        "i2": 0.22987570074166072,
+        "regions": 413,
+        "rejected": 0,
+        "stratum_errors": 0,
+        "max_covariance_condition": 753023785696462.9
+      }
+    }
+  ]
+}
