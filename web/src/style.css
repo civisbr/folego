@@ -1430,7 +1430,7 @@ path.study-merra2 {
 }
 #backtest-body .study-table caption {
   text-align: left;
-  padding: 12px 0;
+  padding: 16px;
   color: var(--green);
   font-weight: 600;
 }
@@ -1446,6 +1446,9 @@ path.study-merra2 {
   margin-block: 2rem;
   padding-block-end: 1.5rem;
   border-bottom: 1px solid #dce5e3;
+}
+.admissions-controls {
+  margin-block-start: 1.5rem;
 }
 .admissions-controls select {
   display: block;
@@ -1536,4 +1539,7 @@ path.study-merra2 {
 .admissions-reading dd {
   margin: 0;
   font-weight: 650;
+}
+.admissions-reading + h3 {
+  margin-block-start: 1.5rem;
 }
