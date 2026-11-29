@@ -6,3 +6,4 @@
 - Use mensagens de commit com prefixos como `feat:`, `fix:`, `test:` e `docs:`, em inglês.
 - Antes de alterar modelagem, escreva um teste sintético com efeito conhecido. Não publique previsões reais sem os critérios de `docs/validation.md`.
 - Microdados e credenciais ficam fora do Git. Preserve a identificação dos dados sintéticos e os arquivos originais de marca e referência.
+- Para retomar estudos com dados de CAMS e ERA5, consulte `docs/dados-r2.md` antes de baixar arquivos do Copernicus.

@@ -65,6 +65,8 @@ npm test
 
 ### Dados e pipeline
 
+Antes de baixar dados do Copernicus, consulte o [inventário e o guia de restauração do R2](docs/dados-r2.md).
+
 ```sh
 # Baixar/atualizar a correspondência oficial (cache em data/raw/territory)
 uv run folego territory --refresh

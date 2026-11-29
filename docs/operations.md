@@ -221,6 +221,8 @@ A exportação do relatório mantém só totais amplos e proveniência dos arqui
 
 ## Arquivo de CAMS e ERA5 no R2
 
+Consulte o [inventário e o guia de restauração do R2](dados-r2.md) para localizar e baixar os arquivos preservados.
+
 O bucket privado Standard `folego-environmental-archive` guarda as cópias de `data/raw/cams/` e `data/raw/era5/`, com as solicitações e os manifestos disponíveis. Inclui também as séries `pm25-daily`, `pm25-forecast-daily` e `meteorology-daily` de `data/marts/exposure/`, com seus manifestos.
 
 Para restaurar dados para um estudo, consulte `manifest-v1.json` no bucket. Cada entrada lista o caminho original no checkout, o tamanho, o SHA-256 e os objetos do R2 na ordem correta. Arquivos com um único objeto já estão no formato original. Para arquivos divididos, baixe os objetos indicados, concatene-os na ordem do manifesto e confira o SHA-256 do arquivo completo antes de colocá-lo no caminho de destino. As séries processadas podem ser baixadas diretamente pelos seus caminhos, sem restaurar os arquivos brutos.
