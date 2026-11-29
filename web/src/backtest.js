@@ -28,7 +28,7 @@ const matches = (actual, expected) =>
   JSON.stringify(actual) === JSON.stringify(expected);
 
 export const backtestPage = () =>
-  `<div class="eyebrow">AVALIAÇÃO HISTÓRICA · PESQUISA, NÃO VALIDADA</div><h1>Até onde conseguimos prever internações?</h1><p>Testamos previsões de totais de internações do SUS em períodos passados. Aqui você vê quanto os modelos erraram e o que ainda falta para uma previsão pública atual.</p><section id="admissions-history" aria-label="Série histórica de internações"><p role="status">Carregando série nacional de 2025…</p></section><p id="backtest-scope" role="status">Carregando avaliação…</p><div id="backtest-body"></div>`;
+  `<div class="eyebrow">Avaliação histórica · sem validação operacional</div><h1>Até onde conseguimos prever internações?</h1><p>Testamos previsões de totais de internações do SUS em períodos passados. Aqui você vê quanto os modelos erraram e o que ainda falta para uma previsão pública atual.</p><section id="admissions-history" aria-label="Série histórica de internações"><p role="status">Carregando série nacional de 2025…</p></section><p id="backtest-scope" role="status">Carregando avaliação…</p><div id="backtest-body"></div>`;
 
 function validate(report) {
   if (
@@ -38,7 +38,7 @@ function validate(report) {
     report.validated !== false
   )
     throw new Error(
-      "A avaliação precisa estar identificada como pesquisa histórica não validada.",
+      "Os dados precisam estar identificados como avaliação histórica sem validação operacional.",
     );
   const evaluation = report.evaluation;
   if (

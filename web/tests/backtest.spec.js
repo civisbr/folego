@@ -20,6 +20,11 @@ test("historical evaluation shows real errors, coverage and limitations", async 
   ).toBeVisible();
   await expect(page).toHaveTitle("Avaliação de internações · Fôlego");
   await expect(
+    page.getByText("Avaliação histórica · sem validação operacional", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
     page.getByRole("navigation").getByRole("link", { name: "Avaliação" }),
   ).toHaveAttribute("aria-current", "page");
   await expect(page.locator("#backtest-scope")).toContainText("413 regiões");
