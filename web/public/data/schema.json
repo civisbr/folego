@@ -1,84 +1,553 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Fôlego demonstration forecast",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "mode",
-    "forecast_start",
-    "rows",
-    "disclaimer"
+  "title": "Fôlego — previsão ambiental, estudo de associação e avaliação histórica",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/pm25Forecast"
+    },
+    {
+      "$ref": "#/$defs/study"
+    },
+    {
+      "$ref": "#/$defs/admissionsBacktest"
+    }
   ],
-  "properties": {
-    "schema_version": {
-      "const": "1.0"
-    },
-    "mode": {
-      "const": "demonstration"
-    },
-    "forecast_start": {
-      "type": "string",
-      "format": "date"
-    },
-    "disclaimer": {
-      "type": "string"
-    },
-    "rows": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "health_region_code",
-          "age_group",
-          "day",
-          "excess",
-          "lower",
-          "upper",
-          "payment",
-          "pm25",
-          "baseline"
-        ],
-        "properties": {
-          "health_region_code": {
+  "$defs": {
+    "pm25Forecast": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "mode",
+        "validated",
+        "issued_on",
+        "dates",
+        "regions",
+        "source",
+        "attribution",
+        "unit",
+        "weighting"
+      ],
+      "properties": {
+        "mode": {
+          "const": "research"
+        },
+        "validated": {
+          "const": false
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "issued_on": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dates": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "items": {
             "type": "string",
-            "pattern": "^[0-9]{5}$"
-          },
-          "age_group": {
-            "enum": [
-              "0-4",
-              "5-14",
-              "15-59",
-              "60+"
-            ]
-          },
-          "day": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 4
-          },
-          "excess": {
+            "format": "date",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          }
+        },
+        "unit": {
+          "const": "µg/m³"
+        },
+        "weighting": {
+          "type": "string"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "dataset",
+            "sha256"
+          ],
+          "properties": {
+            "dataset": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "attribution": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "regions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "pm25"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "pattern": "^[0-9]{5}$"
+              },
+              "pm25": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "study": {
+      "type": "object",
+      "required": [
+        "mode",
+        "validated",
+        "generated_at",
+        "regions",
+        "exposure_source",
+        "contrast_ug_m3",
+        "max_lag",
+        "method",
+        "sources",
+        "strata",
+        "knots_ug_m3"
+      ],
+      "properties": {
+        "mode": {
+          "const": "research"
+        },
+        "validated": {
+          "const": false
+        },
+        "regions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exposure_source": {
+          "type": "string"
+        },
+        "contrast_ug_m3": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "max_lag": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "method": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256",
+              "git_commit",
+              "region_commits"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "git_commit": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{7,40}$"
+              },
+              "region_commits": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{7,40}$"
+                }
+              }
+            }
+          }
+        },
+        "strata": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "outcome",
+              "age_group"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "respiratory",
+                  "asthma",
+                  "pneumonia",
+                  "circulatory",
+                  "negative_control"
+                ]
+              },
+              "age_group": {
+                "enum": [
+                  "all",
+                  "0-4",
+                  "60+"
+                ]
+              },
+              "main": {
+                "$ref": "#/$defs/effect"
+              },
+              "hac": {
+                "$ref": "#/$defs/effect"
+              },
+              "lagged": {
+                "$ref": "#/$defs/effect"
+              },
+              "merra2": {
+                "$ref": "#/$defs/effect"
+              },
+              "spec6": {
+                "$ref": "#/$defs/effect"
+              }
+            }
+          }
+        },
+        "knots_ug_m3": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
             "type": "number",
             "minimum": 0
-          },
-          "lower": {
-            "type": "number",
-            "minimum": 0
-          },
-          "upper": {
-            "type": "number",
-            "minimum": 0
-          },
-          "payment": {
-            "type": "number",
-            "minimum": 0
-          },
-          "pm25": {
-            "type": "number",
-            "minimum": 0
-          },
-          "baseline": {
-            "type": "number",
-            "minimum": 0
+          }
+        },
+        "dirty_check_includes_untracked": {
+          "type": "boolean"
+        }
+      }
+    },
+    "effect": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "rr",
+        "lower",
+        "upper",
+        "regions",
+        "i2"
+      ],
+      "properties": {
+        "rr": {
+          "type": "number",
+          "minimum": 0
+        },
+        "lower": {
+          "type": "number",
+          "minimum": 0
+        },
+        "upper": {
+          "type": "number",
+          "minimum": 0
+        },
+        "i2": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "regions": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "admissionsBacktest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "mode",
+        "validated",
+        "generated_at",
+        "regions",
+        "evaluation",
+        "source",
+        "results"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "kind": {
+          "const": "admissions_backtest"
+        },
+        "mode": {
+          "const": "research"
+        },
+        "validated": {
+          "const": false
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "regions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evaluation": {
+          "const": {
+            "years": [
+              2019,
+              2020,
+              2021,
+              2022,
+              2023,
+              2024,
+              2025
+            ],
+            "months": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "lead_days": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "total_days": 5,
+            "training_delay_days": 62,
+            "age_group": "all",
+            "unit": "admission_counts",
+            "aggregation": "median_across_region_year_folds"
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "git_commit",
+            "region_commits",
+            "method",
+            "design",
+            "backtest_inputs"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "git_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{7,40}$"
+            },
+            "region_commits": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{7,40}$"
+              }
+            },
+            "method": {
+              "const": "Per region and outcome (all ages), one fold per year; each issue day predicts lead days 0-4 with the archived forecast as future PM2.5 (forecast), with the observed PM2.5 (observed, an oracle) and without PM2.5 (baseline). MAE/MAPE of each issue's 5-day total; peaks are 5-day totals above the training P90. Consecutive issues overlap by four days, so one high stretch can count as several observed peaks and hits."
+            },
+            "design": {
+              "const": "issue days 1 Jul-31 Oct 2019-2025, model trained up to 1 July - 62 days; lead days 0-4 of the 00 UTC CAMS forecast, earlier lags observed; scored on daily counts per lead day and on each issue's 5-day total; oracle = same model with observed PM2.5, baseline = refit without PM2.5; time spline 6 df + 3 harmonics; peaks are 5-day totals above the training P90"
+            },
+            "backtest_inputs": {
+              "const": "archived CAMS PM2.5 forecasts; weather, holidays and SRAG observed"
+            }
+          }
+        },
+        "results": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "outcome",
+              "regions",
+              "folds",
+              "issue_days",
+              "fold_errors",
+              "stratum_errors",
+              "observed_peaks",
+              "median_mape_forecast",
+              "median_mape_baseline",
+              "median_mae_ratio_forecast_baseline",
+              "share_folds_forecast_better_than_baseline",
+              "peaks_forecast",
+              "peaks_baseline"
+            ],
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "respiratory",
+                  "pneumonia",
+                  "asthma",
+                  "circulatory",
+                  "negative_control"
+                ]
+              },
+              "regions": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "folds": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "issue_days": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fold_errors": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "stratum_errors": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "observed_peaks": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "median_mape_forecast": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "median_mape_baseline": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "median_mae_ratio_forecast_baseline": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "share_folds_forecast_better_than_baseline": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "peaks_forecast": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "precision",
+                  "recall",
+                  "hits"
+                ],
+                "properties": {
+                  "precision": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "recall": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "hits": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "peaks_baseline": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "precision",
+                  "recall",
+                  "hits"
+                ],
+                "properties": {
+                  "precision": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "recall": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "hits": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
           }
         }
       }

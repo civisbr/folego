@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "kind": "admissions_backtest",
+  "mode": "research",
+  "validated": false,
+  "generated_at": "2026-11-28T15:00:23.118406+00:00",
+  "regions": 413,
+  "evaluation": {
+    "years": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "months": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "lead_days": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "total_days": 5,
+    "training_delay_days": 62,
+    "age_group": "all",
+    "unit": "admission_counts",
+    "aggregation": "median_across_region_year_folds"
+  },
+  "source": {
+    "path": "docs/evidence/forecast-backtest-national-cams-era5-knots15_35.json",
+    "sha256": "e88a5d8219b10bbc6a0b943cff5dbd44b4e6b26f4dd91bb474d56f503ae3cb4c",
+    "git_commit": "c6abe128be6627c4bae444854af2f95d7dfa29aa",
+    "region_commits": [
+      "c6abe128be6627c4bae444854af2f95d7dfa29aa"
+    ],
+    "method": "Per region and outcome (all ages), one fold per year; each issue day predicts lead days 0-4 with the archived forecast as future PM2.5 (forecast), with the observed PM2.5 (observed, an oracle) and without PM2.5 (baseline). MAE/MAPE of each issue's 5-day total; peaks are 5-day totals above the training P90. Consecutive issues overlap by four days, so one high stretch can count as several observed peaks and hits.",
+    "design": "issue days 1 Jul-31 Oct 2019-2025, model trained up to 1 July - 62 days; lead days 0-4 of the 00 UTC CAMS forecast, earlier lags observed; scored on daily counts per lead day and on each issue's 5-day total; oracle = same model with observed PM2.5, baseline = refit without PM2.5; time spline 6 df + 3 harmonics; peaks are 5-day totals above the training P90",
+    "backtest_inputs": "archived CAMS PM2.5 forecasts; weather, holidays and SRAG observed"
+  },
+  "results": [
+    {
+      "outcome": "asthma",
+      "regions": 411,
+      "folds": 2842,
+      "issue_days": 349566,
+      "fold_errors": 49,
+      "stratum_errors": 0,
+      "observed_peaks": 17724,
+      "median_mape_forecast": 64.2433711882,
+      "median_mape_baseline": 63.1754222044,
+      "median_mae_ratio_forecast_baseline": 1.0010188472980066,
+      "share_folds_forecast_better_than_baseline": 0.47994370161857847,
+      "peaks_forecast": {
+        "precision": 0.1682056401297729,
+        "recall": 0.30422026630557436,
+        "hits": 5392
+      },
+      "peaks_baseline": {
+        "precision": 0.1709194133417442,
+        "recall": 0.3057436244640036,
+        "hits": 5419
+      }
+    },
+    {
+      "outcome": "circulatory",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "observed_peaks": 67155,
+      "median_mape_forecast": 25.374650231300002,
+      "median_mape_baseline": 24.93514609465,
+      "median_mae_ratio_forecast_baseline": 1.0045540134208866,
+      "share_folds_forecast_better_than_baseline": 0.4394572025052192,
+      "peaks_forecast": {
+        "precision": 0.4565227187382651,
+        "recall": 0.45257985257985256,
+        "hits": 30393
+      },
+      "peaks_baseline": {
+        "precision": 0.4625385867003239,
+        "recall": 0.4529372347554166,
+        "hits": 30417
+      }
+    },
+    {
+      "outcome": "negative_control",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "observed_peaks": 112993,
+      "median_mape_forecast": 22.277126685749998,
+      "median_mape_baseline": 21.70099426815,
+      "median_mae_ratio_forecast_baseline": 1.0066958093197163,
+      "share_folds_forecast_better_than_baseline": 0.4144050104384134,
+      "peaks_forecast": {
+        "precision": 0.5382974299635693,
+        "recall": 0.526997247617109,
+        "hits": 59547
+      },
+      "peaks_baseline": {
+        "precision": 0.5427345322220486,
+        "recall": 0.5227049463241086,
+        "hits": 59062
+      }
+    },
+    {
+      "outcome": "pneumonia",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "observed_peaks": 33674,
+      "median_mape_forecast": 45.6009076859,
+      "median_mape_baseline": 45.2228111415,
+      "median_mae_ratio_forecast_baseline": 1.0029829127594376,
+      "share_folds_forecast_better_than_baseline": 0.4488517745302714,
+      "peaks_forecast": {
+        "precision": 0.22085048010973937,
+        "recall": 0.37770980578487856,
+        "hits": 12719
+      },
+      "peaks_baseline": {
+        "precision": 0.22038917826594429,
+        "recall": 0.3756904436657362,
+        "hits": 12651
+      }
+    },
+    {
+      "outcome": "respiratory",
+      "regions": 413,
+      "folds": 2874,
+      "issue_days": 353502,
+      "fold_errors": 17,
+      "stratum_errors": 0,
+      "observed_peaks": 38579,
+      "median_mape_forecast": 34.57899564755,
+      "median_mape_baseline": 34.579262341749995,
+      "median_mae_ratio_forecast_baseline": 1.003033897245764,
+      "share_folds_forecast_better_than_baseline": 0.45128740431454417,
+      "peaks_forecast": {
+        "precision": 0.2501583782071587,
+        "recall": 0.40941963244252055,
+        "hits": 15795
+      },
+      "peaks_baseline": {
+        "precision": 0.24862201304546963,
+        "recall": 0.4080458280411623,
+        "hits": 15742
+      }
+    }
+  ]
+}

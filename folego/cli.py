@@ -37,7 +37,7 @@ def main():
     territory.add_argument("--refresh", action="store_true")
     commands.add_parser("audit-territory", help="Auditar snapshot e disponibilidade das fontes")
     commands.add_parser("configure-ads", help="Salvar a chave ADS localmente com entrada oculta")
-    commands.add_parser("demo", help="Regerar somente dados sintéticos do painel")
+    commands.add_parser("demo", help="Gerar exemplos sintéticos locais para pesquisa")
     commands.add_parser("geography", help="Gerar malha pública por região de saúde")
     sih = commands.add_parser("sih", help="Baixar uma competência SIH/SUS")
     sih.add_argument("--state", required=True)
@@ -214,7 +214,7 @@ def main():
     calendar.add_argument("--output", type=Path, default=Path("data/marts/calendar.parquet"))
     export = commands.add_parser("export", help="Exportar agregados com supressão de células")
     export.add_argument("source", type=Path)
-    export.add_argument("--output", type=Path, default=Path("data/public"))
+    export.add_argument("--output", type=Path, default=Path("data/marts/aggregates"))
     study_page = commands.add_parser(
         "export-study", help="Publicar no site os RR combinados da meta-análise"
     )
@@ -227,6 +227,15 @@ def main():
     )
     study_page.add_argument("--spec6", type=Path, help="Comparação com a versão 6 do modelo")
     study_page.add_argument("--output", type=Path, default=Path("web/public/data/study.json"))
+    backtest_page = commands.add_parser(
+        "export-backtest", help="Publicar somente métricas históricas de previsão de internações"
+    )
+    backtest_page.add_argument(
+        "--source",
+        type=Path,
+        default=evidence / "forecast-backtest-national-cams-era5-knots15_35.json",
+    )
+    backtest_page.add_argument("--output", type=Path, default=Path("web/public/data/backtest.json"))
     forecast = commands.add_parser(
         "forecast", help="Previsão de pesquisa a partir de painéis privados preparados"
     )
@@ -766,6 +775,14 @@ def main():
         except (OSError, ValueError, KeyError, TypeError) as error:
             parser.exit(2, f"Não foi possível exportar o estudo: {error}\n")
         print(json.dumps({"regions": payload["regions"], "strata": len(payload["strata"])}))
+    elif args.command == "export-backtest":
+        from .publish.backtest import export_backtest
+
+        try:
+            payload = export_backtest(args.source, args.output)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            parser.exit(2, f"Não foi possível exportar a avaliação: {error}\n")
+        print(json.dumps({"regions": payload["regions"], "outcomes": len(payload["results"])}))
     elif args.command == "export":
         import polars as pl
 

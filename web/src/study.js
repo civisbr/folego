@@ -15,7 +15,7 @@ const percent = (e) =>
   `${e.rr >= 1 ? "+" : "−"}${(Math.abs(e.rr - 1) * 100).toFixed(1).replace(".", ",")}%`;
 
 export const studyPage = () =>
-  `<div class="eyebrow">ESTUDO DE ASSOCIAÇÃO · PESQUISA, NÃO VALIDADO</div><h1>PM2,5 e internações.</h1><p>Quanto sobem as internações hospitalares nos dias em que o PM2,5 está mais alto. Cada região de saúde tem seu próprio modelo; os resultados são combinados por meta-análise de efeitos aleatórios. Diferente do painel, estes números vêm de dados reais do SIH/SUS.</p><p id="study-scope" class="study-muted">Carregando resultados…</p><div id="study-body"></div>`;
+  `<div class="eyebrow">ESTUDO DE ASSOCIAÇÃO · PESQUISA, NÃO VALIDADO</div><h1>PM2,5 e internações.</h1><p>Quanto sobem as internações hospitalares nos dias em que o PM2,5 está mais alto. Cada região de saúde tem seu próprio modelo; os resultados são combinados por meta-análise de efeitos aleatórios. Estes números vêm de dados reais do SIH/SUS; descrevem associação e não uma previsão de internações.</p><p id="study-scope" class="study-muted">Carregando resultados…</p><div id="study-body"></div>`;
 
 function sorted(strata) {
   return Object.keys(OUTCOMES).flatMap((o) =>
@@ -201,7 +201,7 @@ export function renderStudy(study) {
     <ul>
       <li>Resultado de pesquisa: as estimativas não passaram por validação externa e não servem para decisão clínica ou regulatória.</li>
       <li>Entram as ${study.regions} regiões em que o estudo pôde estimar o efeito; regiões onde o PM2,5 quase nunca passa de ${fmt(study.contrast_ug_m3[0])} µg/m³ foram recusadas, e o resultado não vale automaticamente para elas.</li>
-      <li>Prever internações com o PM2,5 não funcionou: em testes com dados de 2019 a 2025, o modelo com PM2,5, observado ou previsto, errou o mesmo que sem ele. O efeito é pequeno diante da variação diária das internações.</li>
+      <li>Prever internações com o PM2,5 não funcionou: em testes com dados de 2019 a 2025, o modelo com PM2,5, observado ou previsto, errou o mesmo que sem ele. O efeito é pequeno diante da variação diária das internações. <a href="#avaliacao">Veja os erros dos modelos e os limites da avaliação histórica.</a></li>
       <li>O PM2,5 vem de reanálise ponderada pela população, não de estação de medição. Erro de exposição tende a puxar o RR para 1.</li>
       <li>Há autocorrelação residual em cerca de metade dos estratos regionais, mas pequena; com erro robusto ou desfecho defasado, o RR combinado muda no máximo ${f3(maxShift)}.</li>
       <li>Asma em 60+ e circulatórias em 0–4 anos têm poucas internações; muitos estratos regionais foram recusados pelas regras de estabilidade.</li>

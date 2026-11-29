@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "mode": "demonstration",
+  "mode": "research",
   "snapshot_date": "2026-11-04",
   "license": "CC-BY-4.0",
   "territory": {
@@ -37,5 +37,29 @@
     "firms": "https://firms.modaps.eosdis.nasa.gov/",
     "ibge": "https://servicodados.ibge.gov.br/api/docs/localidades"
   },
-  "health_data": "Synthetic fixtures, not derived from patients or a calibrated model."
+  "validated": false,
+  "datasets": {
+    "pm25-forecast.json": {
+      "schema": "schema.json#/$defs/pm25Forecast",
+      "source": "Copernicus/CAMS, cams-global-atmospheric-composition-forecasts",
+      "weighting": "WorldPop 2020 population",
+      "provenance": "Data da rodada, hash da fonte e atribuição no próprio arquivo, atualizado diariamente por pm25.yml.",
+      "mode": "research",
+      "validated": false
+    },
+    "study.json": {
+      "schema": "schema.json#/$defs/study",
+      "source": "SIH/SUS, CAMS, ERA5; meta-análise nacional de 413 regiões",
+      "provenance": "sources no próprio arquivo: evidências, hashes e commits das análises.",
+      "mode": "research",
+      "validated": false
+    },
+    "backtest.json": {
+      "schema": "schema.json#/$defs/admissionsBacktest",
+      "source": "SIH/SUS, CAMS e ERA5; backtest nacional de 2019–2025, todas as idades, julho–outubro",
+      "provenance": "Métricas históricas dos totais de cinco dias; hash e commits da evidência em source no próprio arquivo. Não contém previsões atuais nem contagens de pacientes.",
+      "mode": "research",
+      "validated": false
+    }
+  }
 }

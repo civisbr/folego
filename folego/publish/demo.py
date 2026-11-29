@@ -7,7 +7,7 @@ from pathlib import Path
 AGE_FACTORS = {"0-4": 0.27, "5-14": 0.12, "15-59": 0.23, "60+": 0.38}
 
 
-def build_demo(geography=Path("web/public/data/regions.geojson"), output=Path("web/public/data")):
+def build_demo(geography=Path("web/public/data/regions.geojson"), output=Path("data/marts/demo")):
     features = json.loads(geography.read_text())["features"]
     rows = []
     for feature in features:

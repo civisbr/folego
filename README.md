@@ -12,22 +12,20 @@
   <a href="https://github.com/civisbr/folego/actions/workflows/ci.yml"><img src="https://github.com/civisbr/folego/actions/workflows/ci.yml/badge.svg" alt="Verificações automatizadas" /></a>
 </p>
 
-O Fôlego está sendo construído para estimar o excesso de internações respiratórias e os valores adicionais pagos pelo SUS após a exposição à fumaça, por região de saúde e faixa etária, com horizonte de 1–5 dias.
+O Fôlego publica a previsão diária de PM2,5 do Copernicus/CAMS por região de saúde, ponderada pela população, e um estudo nacional de associação com internações do SUS. A página **Avaliação** mostra os erros históricos dos modelos de internações, com comparação com/sem PM2,5, cobertura e limitações.
 
-**Esta primeira versão é uma demonstração funcional.** O painel contém dados sintéticos explicitamente identificados. A geografia e a correspondência territorial são reais. A implementação estatística é testada com efeitos artificiais conhecidos; não existe ainda um modelo nacional calibrado nem um backtest com dados reais aprovado. Não utilize a demonstração para decisões operacionais.
-
-![Painel do Fôlego](docs/dashboard.png)
+**O site usa apenas dados reais de pesquisa, sem validação operacional.** O estudo de 413 regiões encontrou associação respiratória pequena (RR 1,018; IC 1,013–1,024 por +10 µg/m³). Nos backtests nacionais, acrescentar PM2,5 observado ou previsto não melhorou a previsão de internações. Por isso o site não publica previsões de internações nem pagamentos. Não é ferramenta clínica.
 
 ### O que está implementado
 
-- Painel responsivo seguindo o [design fornecido](docs/design-reference.png), com a identidade visual original, mapa MapLibre, busca nacional, filtros por estado/idade/horizonte, gráfico, detalhes e lista acessível de regiões.
+- Painel responsivo seguindo o [design fornecido](docs/design-reference.png), com a identidade visual original, mapa MapLibre, busca nacional, filtros por estado e dia, gráfico, detalhes e lista acessível de regiões.
 - **5.571 municípios correspondidos (100%) e 439 regiões de saúde**, a partir do IBGE e da API do Ministério da Saúde. Boa Esperança do Norte tem complemento documentado por resolução da SES/MT. [Proveniência e cobertura](web/public/data/manifest.json).
 - Python 3.12 + uv, dependências travadas, Ruff, pytest, Makefile, CI e publicação no GitHub Pages.
 - Adaptadores para SIH/SUS, CAMS/ADS, ERA5/CDS, NASA FIRMS e snapshot InfoGripe, com cache local. Adaptadores externos autenticados ainda dependem de credenciais e validação de integração.
 - Normalização de códigos DATASUS/IBGE, filtros CID e idade SIH, contagem por residência/data, ponderação populacional de exposição e correção por IPCA a partir de índices fornecidos.
 - Base cruzada de PM2,5 × lags 0–7, GLM quasi-Poisson, confundidores, excesso contrafactual e faixa da média condicional por simulação conjunta dos coeficientes.
 - Executor de previsão de pesquisa sobre painéis preparados, preservando histórico de exposição e atraso de 62 dias para o SIH, além de divisões temporais, métricas semanais e teste de controle negativo.
-- Exportação de agregados JSON/Parquet com supressão de contagens menores que 5 e pagamentos associados; arquivos públicos estáticos e CSV do recorte selecionado.
+- Exportação de agregados JSON/Parquet com supressão de contagens menores que 5 e pagamentos associados; arquivos públicos de previsão ambiental e estudo combinado.
 
 ### Primeiro piloto com dados reais
 
@@ -52,7 +50,7 @@ make check
 make serve
 ```
 
-Abra a URL impressa pelo Vite. Os arquivos públicos já estão versionados; explorar a demonstração não exige credenciais, ingestão nem download de microdados.
+Abra a URL impressa pelo Vite. Os arquivos públicos já estão versionados; explorar o painel não exige credenciais, ingestão nem download de microdados.
 
 ```sh
 # Testes científicos e de transformação
@@ -70,8 +68,10 @@ npm test
 # Baixar/atualizar a correspondência oficial (cache em data/raw/territory)
 uv run folego territory --refresh
 
-# Regerar malha agregada e dados exclusivamente sintéticos do painel
+# Regerar malha agregada
 uv run folego geography
+
+# Exemplos sintéticos apenas para pesquisa local, em data/marts/demo
 make demo
 
 # Uma competência SIH; requer a dependência opcional de DBC
@@ -107,7 +107,7 @@ data/            raw → staging → marts; fora do Git
 
 ### Transparência e próximos critérios de aceite
 
-A [matriz de requisitos e validação](docs/validation.md) registra o que foi verificado e o que está pendente. As etapas científicas restantes incluem ingestão SIH nacional desde 2012, comparação TabNet (< 1%), integração geoespacial dos rasters de PM2,5/população, ajuste e diagnóstico por região, validação com origens móveis 2019–2024 e sensibilidade a MERRA-2. O cron diário audita a territorialização; só executa a previsão de pesquisa se URLs de painéis preparados forem configuradas. Não publica previsões sintéticas como atualizações reais.
+A [matriz de requisitos e validação](docs/validation.md) registra a ingestão nacional, as conferências TabNet, os estudos e os backtests realizados. A conclusão atual não sustenta previsão pública de internações com este modelo. O cron territorial audita a correspondência; `pm25.yml` atualiza apenas a previsão ambiental. O código de modelagem e os exemplos sintéticos locais ficam disponíveis para pesquisa, fora dos arquivos servidos pelo site.
 
 O PM2,5 total do CAMS não isola, por si só, a contribuição das queimadas. A atribuição específica à fumaça exige uma definição adicional de exposição e análise de sensibilidade. Associação ecológica não é diagnóstico individual nem substitui a vigilância oficial. **AIH é valor pago pelo SUS, não custo real hospitalar.**
 

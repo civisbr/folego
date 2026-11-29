@@ -1,5 +1,7 @@
 # Fôlego — previsão de internações por fumaça de queimadas no SUS
 
+> **Nota de atualização — novembro de 2026:** este documento preserva a especificação original. A previsão de internações foi testada com dados nacionais e descartada para publicação: acrescentar PM2,5 observado ou previsto não melhorou os backtests. O site oferece a previsão ambiental CAMS e o estudo de associação, sem previsão de internações ou pagamentos. Veja [validação](docs/validation.md) e [metodologia](docs/methodology.md).
+
 > Quanto a fumaça das queimadas vai custar ao SUS na semana que vem, em leitos e em reais, em cada região de saúde do Brasil?
 
 ## 1. Contexto e propósito

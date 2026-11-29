@@ -64,4 +64,4 @@ e [TabNet por residência — Rondônia](https://tabnet.datasus.gov.br/cgi/defto
 Ampliar a janela de competências e estudar o atraso de processamento; integrar CAMS
 e população; completar meteorologia, confundidores e IPCA; ajustar e avaliar o modelo
 com o passado. O ambiente desta execução ainda não tinha acesso ADS/CAMS configurado.
-O painel público permanece em demonstração até cumprir os critérios científicos.
+O site publica apenas previsão ambiental e estudo de associação de pesquisa; previsões de internações e pagamentos dependem dos critérios científicos e não são sustentadas pelos backtests atuais.

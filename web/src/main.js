@@ -1,6 +1,7 @@
 import "./style.css";
 import { renderStudy, studyPage } from "./study.js";
-import { pm25Page, renderPm25 } from "./pm25.js";
+import { renderBacktest, backtestPage } from "./backtest.js";
+import { forecastView, dayLabel, f1, GUIDELINE, qualityText } from "./pm25.js";
 import * as maplibregl from "maplibre-gl";
 import { Protocol } from "pmtiles";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -8,11 +9,6 @@ maplibregl.setWorkerUrl(workerUrl);
 
 const $ = (id) => document.getElementById(id);
 const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
-const compact = new Intl.NumberFormat("pt-BR", {
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
-const money = (value) => `R$ ${compact.format(value)}`;
 const normalize = (text) =>
   text
     .normalize("NFD")
@@ -26,18 +22,6 @@ const escape = (value) =>
         c
       ],
   );
-const colors = {
-  normal: "#a8c78b",
-  attention: "#fac34d",
-  alert: "#f28a35",
-  emergency: "#cf4a1b",
-};
-const levels = {
-  normal: "Normal",
-  attention: "Atenção",
-  alert: "Alerta",
-  emergency: "Emergência",
-};
 const stateNames = {
   AC: "Acre",
   AL: "Alagoas",
@@ -72,19 +56,9 @@ const svg = (body) =>
 $("search-icon").innerHTML = svg(
   '<circle cx="20" cy="20" r="13"/><path d="m30 30 11 11"/>',
 );
-$("lungs-icon").innerHTML = svg(
-  '<path d="M21 5v19l-7 6m13-25v19l7 6M17 15c-4-6-10 0-13 14-3 12 4 16 13 8 3-3 3-6 3-11V17m11-2c4-6 10 0 13 14 3 12-4 16-13 8-3-3-3-6-3-11V17"/>',
-);
-$("coins-icon").innerHTML = svg(
-  '<ellipse cx="17" cy="28" rx="11" ry="5"/><path d="M6 28v13c0 7 22 7 22 0V28M6 35c0 7 22 7 22 0"/><ellipse cx="31" cy="9" rx="11" ry="5"/><path d="M20 9v12m22-12v24c0 5-8 7-14 5M20 17c0 7 22 7 22 0m-14 12c6 0 14-1 14-5"/>',
-);
-$("alert-icon").innerHTML = svg(
-  '<path d="m21 7-17 30c-2 4 0 6 4 6h32c4 0 6-2 4-6L27 7c-2-4-4-4-6 0Z"/><path d="M24 17v12m0 6v1"/>',
-);
-
 let geography, forecast, municipalities, map;
 let selectedCode = "11004";
-let mode = "health";
+let view;
 let filtered = [];
 let aggregates = new Map();
 let mapReady = false;
@@ -92,18 +66,8 @@ let loadFailed = false;
 const regionMap = new Map();
 const filters = () => ({
   state: $("state").value,
-  age: $("age").value,
-  horizon: Number($("horizon").value),
+  day: Number($("day").value),
 });
-const level = (relative) =>
-  relative < 0.05
-    ? "normal"
-    : relative < 0.1
-      ? "attention"
-      : relative < 0.2
-        ? "alert"
-        : "emergency";
-const total = (rows, key) => rows.reduce((sum, row) => sum + row[key], 0);
 const dataURL = (path) => `${import.meta.env.BASE_URL}data/${path}`;
 
 async function getJSON(path) {
@@ -114,128 +78,86 @@ async function getJSON(path) {
 }
 
 function update() {
-  if (!forecast) return;
+  if (!forecast || loadFailed) return;
+  view = forecastView(forecast, geography, $("state").value);
+  const previousDay = $("day").value;
+  const nextOptions = view.shown.map((k) => String(k));
+  if (
+    [...$("day").options].map((option) => option.value).join() !==
+    nextOptions.join()
+  ) {
+    $("day").innerHTML = view.shown
+      .map(
+        (k) =>
+          `<option value="${k}">${escape(dayLabel(forecast.dates[k]))} · dia ${k}</option>`,
+      )
+      .join("");
+  }
+  $("day").value = nextOptions.includes(previousDay)
+    ? previousDay
+    : (nextOptions[0] ?? "");
   const f = filters();
-  filtered = geography.features.filter(
-    (feature) => !f.state || feature.properties.state === f.state,
+  const available = view.shown.length > 0;
+  filtered = geography.features.filter((feature) =>
+    view.regions.some((r) => r.code === feature.properties.code),
   );
-  const allowed = new Set(filtered.map((feature) => feature.properties.code));
-  const rows = forecast.rows.filter(
-    (row) =>
-      allowed.has(row.health_region_code) &&
-      (!f.age || row.age_group === f.age) &&
-      row.day < f.horizon,
-  );
-  aggregates = new Map(
-    filtered.map((feature) => [
-      feature.properties.code,
-      {
-        excess: 0,
-        lower: 0,
-        upper: 0,
-        payment: 0,
-        baseline: 0,
-        pm25: 0,
-        count: 0,
-      },
-    ]),
-  );
-  for (const row of rows) {
-    const a = aggregates.get(row.health_region_code);
-    for (const key of [
-      "excess",
-      "lower",
-      "upper",
-      "payment",
-      "baseline",
-      "pm25",
-    ])
-      a[key] += row[key];
-    a.count++;
-  }
-  for (const a of aggregates.values()) {
-    a.pm25 /= a.count || 1;
-    a.level = level(a.excess / (a.baseline || 1));
-  }
-  $("total-excess").textContent = `+${number.format(total(rows, "excess"))}`;
-  $("total-payment").textContent = money(total(rows, "payment"));
-  $("total-interval").textContent =
-    `Faixa ilustrativa: ${number.format(total(rows, "lower"))}–${number.format(total(rows, "upper"))}`;
-  $("total-alerts").textContent = number.format(
-    [...aggregates.values()].filter((a) =>
-      ["alert", "emergency"].includes(a.level),
-    ).length,
-  );
-  $("total-regions").textContent =
-    `de ${number.format(filtered.length)} regiões na demonstração`;
-  const start = new Date(`${forecast.forecast_start}T12:00:00`);
-  const end = new Date(start);
-  end.setDate(end.getDate() + f.horizon - 1);
-  const dateFormat = new Intl.DateTimeFormat("pt-BR", {
-    day: "2-digit",
-    month: "short",
-  });
-  $("snapshot-label").textContent =
-    `${f.state ? stateNames[f.state] : "Brasil"} · ${dateFormat.format(start)} a ${dateFormat.format(end)} de ${start.getFullYear()} · cenário sintético fixo`;
-  $("map-date").textContent =
-    `${f.horizon} ${f.horizon === 1 ? "dia" : "dias"} de antecedência`;
-  $("reset").hidden =
-    !f.state && !f.age && f.horizon === 5 && !$("search").value;
-  if (!allowed.has(selectedCode)) selectedCode = filtered[0]?.properties.code;
+  aggregates = new Map(view.regions.map((r) => [r.code, r]));
+  $("total-above").textContent = available
+    ? number.format(view.regions.filter((r) => r.max > GUIDELINE).length)
+    : "—";
+  $("total-max").textContent =
+    available && view.regions.length ? `${f1(view.regions[0].max)} µg/m³` : "—";
+  $("max-region").textContent =
+    available && view.regions.length
+      ? view.regions[0].props.name
+      : "Sem previsão disponível";
+  $("issued-on").textContent = dayLabel(forecast.issued_on);
+  $("pm25-scope").textContent = view.scope;
+  $("snapshot-label").textContent = available
+    ? `${f.state ? stateNames[f.state] : "Brasil"} · médias diárias em µg/m³ · pesquisa, não validada`
+    : "Todos os dias desta rodada já passaram. Aguarde a próxima atualização.";
+  $("map-date").textContent = available
+    ? dayLabel(forecast.dates[f.day])
+    : "Rodada expirada";
+  $("day").disabled = !available;
+  $("reset").hidden = !f.state && f.day === view.shown[0] && !$("search").value;
+  if (!aggregates.has(selectedCode))
+    selectedCode = filtered[0]?.properties.code;
   updateDetail();
   updateMap();
   updateTable();
 }
 
 function updateDetail() {
-  const feature = regionMap.get(selectedCode);
-  const a = aggregates.get(selectedCode);
-  if (!feature || !a) return;
-  const p = feature.properties;
-  const capital = municipalities.find(
-    (city) => city.health_region_code === selectedCode && city.is_capital,
+  const r = aggregates.get(selectedCode);
+  if (!r) return;
+  const p = r.props;
+  $("region-title").textContent = `${p.name} · ${p.state}`;
+  $("region-subtitle").textContent = `Região de saúde ${p.code}`;
+  $("region-pm25").textContent = view.shown.length
+    ? `${f1(r.pm25[filters().day])} µg/m³`
+    : "Sem previsão vigente";
+  $("chart-horizon").textContent = "(dias disponíveis da rodada)";
+  drawChart(
+    view.shown.map((k) => ({ date: forecast.dates[k], value: r.pm25[k] })),
   );
-  $("region-title").textContent = capital
-    ? `${capital.municipality} · ${p.state}`
-    : `${p.name} · ${p.state}`;
-  $("region-subtitle").textContent = `Região de saúde ${p.name}`;
-  $("region-level").textContent = levels[a.level];
-  $("region-level").className = `alert-badge ${a.level}`;
-  $("region-excess").textContent = `+${number.format(a.excess)}`;
-  $("region-payment").textContent = money(a.payment);
-  $("region-interval").textContent =
-    `Faixa: ${number.format(a.lower)}–${number.format(a.upper)}`;
-  $("region-pm25").textContent =
-    `PM2,5 médio: ${a.pm25.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} µg/m³`;
-  const f = filters();
-  $("chart-horizon").textContent =
-    `(próximo${f.horizon > 1 ? "s" : ""} ${f.horizon} dia${f.horizon > 1 ? "s" : ""})`;
-  const days = Array.from({ length: f.horizon }, (_, day) => {
-    const rows = forecast.rows.filter(
-      (r) =>
-        r.health_region_code === selectedCode &&
-        r.day === day &&
-        (!f.age || r.age_group === f.age),
-    );
-    return {
-      day,
-      value: total(rows, "excess"),
-      lower: total(rows, "lower"),
-      upper: total(rows, "upper"),
-    };
-  });
-  drawChart(days);
 }
 
 function drawChart(days) {
+  if (!days.length) {
+    $("chart").innerHTML = "<p>Todos os dias desta rodada já passaram.</p>";
+    return;
+  }
   const w = 420,
     h = 175,
     left = 35,
     right = 12,
     top = 12,
     bottom = 30;
-  const max =
-    Math.ceil((Math.max(...days.map((d) => d.upper)) * 1.12) / 10) * 10 || 10;
+  const max = Math.max(
+    20,
+    Math.ceil((Math.max(...days.map((d) => d.value)) * 1.12) / 10) * 10,
+  );
   const x = (i) =>
     days.length === 1
       ? (w + left - right) / 2
@@ -244,56 +166,38 @@ function drawChart(days) {
   const line = days
     .map((d, i) => `${i ? "L" : "M"}${x(i)},${y(d.value)}`)
     .join(" ");
-  const band =
-    days.map((d, i) => `${i ? "L" : "M"}${x(i)},${y(d.upper)}`).join(" ") +
-    " " +
-    days
-      .map((d, i) => `L${x(i)},${y(d.lower)}`)
-      .reverse()
-      .join(" ") +
-    " Z";
   const rows = Array.from({ length: 5 }, (_, i) => {
-    const value = (max * i) / 4;
-    return `<line x1="${left}" x2="${w - right}" y1="${y(value)}" y2="${y(value)}" stroke="#d7d9cb" stroke-dasharray="2 4"/><text x="${left - 8}" y="${y(value) + 4}" text-anchor="end" font-size="10" fill="#5c6255">${number.format(value)}</text>`;
+    const v = (max * i) / 4;
+    return `<line x1="${left}" x2="${w - right}" y1="${y(v)}" y2="${y(v)}" stroke="#d7d9cb"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#5c6255">${number.format(v)}</text>`;
   }).join("");
   $("chart").innerHTML =
-    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Estimativas ilustrativas diárias de internações adicionais: ${days.map((d) => `${d.day + 1}º dia: ${number.format(d.value)}`).join("; ")}"><title>Internações adicionais por dia — demonstração</title>${rows}<path d="${band}" fill="#dbe4ca" opacity=".8"/><path d="${line}" stroke="#173f28" stroke-width="2" fill="none"/>${days.map((d, i) => `<line x1="${x(i)}" x2="${x(i)}" y1="${h - bottom}" y2="${h - bottom + 5}" stroke="#7e8775"/><circle cx="${x(i)}" cy="${y(d.value)}" r="4" fill="#faf8f4" stroke="#173f28" stroke-width="1.7"/><text x="${x(i)}" y="${h - 9}" text-anchor="middle" font-size="11" fill="#414c3a">+${d.day + 1} dia${d.day ? "s" : ""}</text>`).join("")}</svg>`;
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="PM2,5 previsto em µg/m³: ${days.map((d) => `${dayLabel(d.date)}: ${f1(d.value)}`).join("; ")}"><title>Previsão diária de PM2,5</title>${rows}<line x1="${left}" x2="${w - right}" y1="${y(GUIDELINE)}" y2="${y(GUIDELINE)}" stroke="#8b4a00" stroke-dasharray="4 4"/><path d="${line}" stroke="#173f28" stroke-width="2" fill="none"/>${days.map((d, i) => `<circle cx="${x(i)}" cy="${y(d.value)}" r="4" fill="#173f28"/><text x="${x(i)}" y="${h - 9}" text-anchor="middle" font-size="11" fill="#414c3a">${escape(dayLabel(d.date).split(", ").pop())}</text>`).join("")}</svg>`;
 }
 
 function updateMap() {
   if (!mapReady) return;
-  const f = filters();
-  const expression = ["match", ["get", "code"]];
-  for (const [code, a] of aggregates)
+  const f = filters(),
+    expression = ["match", ["get", "code"]];
+  for (const [code, r] of aggregates) {
+    const value = view.shown.length ? r.pm25[f.day] : null;
     expression.push(
       code,
-      mode === "health"
-        ? colors[a.level]
-        : a.pm25 < 15
-          ? "#c3d6ad"
-          : a.pm25 < 35
-            ? "#f6ce64"
-            : a.pm25 < 60
-              ? "#ef9244"
-              : "#c95827",
+      value === null
+        ? "#e8e8df"
+        : value <= 15
+          ? "#a8c78b"
+          : value < 35
+            ? "#fac34d"
+            : value < 60
+              ? "#f28a35"
+              : "#cf4a1b",
     );
+  }
   expression.push("#e8e8df");
   map.setPaintProperty("regions-fill", "fill-color", expression);
-  map.setFilter(
-    "regions-fill",
-    f.state ? ["==", ["get", "state"], f.state] : null,
-  );
-  map.setFilter(
-    "regions-line",
-    f.state ? ["==", ["get", "state"], f.state] : null,
-  );
+  for (const layer of ["regions-fill", "regions-line"])
+    map.setFilter(layer, f.state ? ["==", ["get", "state"], f.state] : null);
   map.setFilter("selected-line", ["==", ["get", "code"], selectedCode || ""]);
-  $("map-legend").innerHTML =
-    mode === "health"
-      ? Object.entries(levels)
-          .map(([key, label]) => `<span><i class="${key}"></i>${label}</span>`)
-          .join("")
-      : '<span><i class="normal"></i>&lt; 15</span><span><i class="attention"></i>15–35</span><span><i class="alert"></i>35–60</span><span><i class="emergency"></i>≥ 60 µg/m³</span>';
 }
 
 function createMap() {
@@ -416,17 +320,21 @@ function selectRegion(code, fly = false) {
 }
 
 function updateTable() {
-  if ($("region-list").hidden) return;
-  $("regions-body").innerHTML = filtered
-    .map((feature) => {
-      const p = feature.properties,
-        a = aggregates.get(p.code);
-      return `<tr><td><button data-region="${p.code}">${escape(p.name)} · ${p.state}</button></td><td>${levels[a.level]}</td><td>+${number.format(a.excess)}</td><td>${number.format(a.payment)}</td></tr>`;
-    })
-    .join("");
+  if (!view || loadFailed || $("region-list").hidden) return;
+  $("regions-head").innerHTML =
+    `<tr><th scope="col">Região de saúde</th><th scope="col">UF</th>${view.shown.map((k) => `<th scope="col">${escape(dayLabel(forecast.dates[k]))}</th>`).join("")}</tr>`;
+  $("regions-body").innerHTML = view.shown.length
+    ? view.regions
+        .map(
+          (r) =>
+            `<tr><th scope="row"><button data-region="${r.code}">${escape(r.props.name)} <span class="study-muted">${r.code}</span></button></th><td>${escape(r.props.state)}</td>${view.shown.map((k) => `<td class="${r.pm25[k] > GUIDELINE ? "pm25-above" : ""}">${f1(r.pm25[k])}</td>`).join("")}</tr>`,
+        )
+        .join("")
+    : "";
 }
 
 function search() {
+  if (!view || loadFailed) return;
   const query = normalize($("search").value.trim());
   $("search-results").hidden = query.length < 2;
 
@@ -469,24 +377,62 @@ function openDetails() {
   );
   $("dialog-title").textContent = `${p.name} · ${p.state}`;
   $("dialog-content").innerHTML =
-    `<p>Região de saúde <b>${escape(p.code)}</b> · ${cities.length} municípios na correspondência territorial.</p><p><b>Período selecionado:</b> ${filters().horizon} dias. <b>Internações adicionais:</b> +${number.format(a.excess)}. <b>Pagamento adicional:</b> ${money(a.payment)}.</p><p>Valores sintéticos; a faixa exibida é ilustrativa, sem interpretação probabilística. Os níveis de alerta usam limiares provisórios de excesso relativo: 5%, 10% e 20%.</p><h3 style="margin-top:22px">Municípios desta região</h3><p style="margin-top:12px">${cities.map((city) => escape(city.municipality)).join(" · ")}</p><p style="margin-top:22px"><a href="#dados" id="dialog-data">Acessar arquivos abertos →</a></p>`;
+    `<p>Região de saúde <b>${escape(p.code)}</b> · ${cities.length} municípios na correspondência territorial.</p><p>Previsão de PM2,5 do Copernicus/CAMS, ponderada pela população. Pesquisa, não validada; não é previsão de internações.</p><h3>Municípios desta região</h3><p>${cities.map((city) => escape(city.municipality)).join(" · ")}</p><p><a href="#dados" id="dialog-data">Acessar arquivos abertos</a></p>`;
   $("region-dialog").showModal();
   $("dialog-data").addEventListener("click", () => $("region-dialog").close());
 }
 
+const repo = "https://github.com/civisbr/folego/blob/main/docs/";
 const pages = {
   estudo: studyPage,
-  pm25: pm25Page,
+  avaliacao: backtestPage,
   "como-funciona": () =>
-    `<div class="eyebrow">METODOLOGIA E LIMITAÇÕES</div><h1>Da fumaça ao planejamento.</h1><p>O Fôlego foi desenhado para estimar quantas internações respiratórias adicionais podem ocorrer após a exposição à fumaça de queimadas — e quanto isso pode representar em valores pagos pelo SUS.</p><div class="content-callout"><b>Estado atual: demonstração.</b><p>O painel de internações usa números sintéticos. O estudo nacional com dados reais está na página Estudo; nos backtests de 2019 a 2025, o PM2,5, observado ou previsto, não melhorou a previsão de internações, por isso ela não é publicada. A página Previsão PM2,5 mostra só a previsão de poluição do CAMS.</p></div><h2>Como a estimativa será produzida</h2><ol><li><b>Histórico de saúde.</b> Internações do SIH/SUS com diagnóstico J00–J99, por residência, data de internação, região de saúde e faixa etária. Asma, pneumonia e causas circulatórias têm análises separadas.</li><li><b>Exposição.</b> PM2,5 do Copernicus/CAMS em µg/m³, ponderado pela população dos pixels de cada região. Os focos do NASA FIRMS descrevem o fogo; não substituem a medição de exposição à fumaça.</li><li><b>Modelo.</b> Regressão quasi-Poisson com base cruzada de exposição e defasagens de 0–7 dias. Temperatura, umidade, sazonalidade, tendência, dia da semana e feriados entram como confundidores. SRAG entra quando há granularidade compatível.</li><li><b>Contrafactual.</b> Comparamos a previsão com um cenário de referência de 15 µg/m³. O histórico observado é preservado; alteramos a exposição dos dias futuros. A diferença é o excesso atribuível estimado.</li><li><b>Pagamento.</b> O excesso é multiplicado pelo valor médio de AIH da mesma região, idade e diagnóstico, corrigido pelo IPCA. <b>Esse valor é a remuneração pelo SUS, não o custo real do hospital.</b></li></ol><h2>Incerteza e alertas</h2><p>Na implementação do modelo, a faixa de 95% usa sorteios conjuntos dos coeficientes e preserva a covariância entre dias e cenários. É um intervalo da média condicional; não inclui toda a incerteza de contagem futura, de exposição ou de especificação. No painel de demonstração, as faixas são apenas ilustrações.</p><p>Os limiares provisórios de excesso relativo são: normal &lt; 5%; atenção 5–10%; alerta 10–20%; emergência ≥ 20%. Não são limiares oficiais de vigilância ou recomendações clínicas. A camada PM2,5 tem escala própria, em µg/m³.</p><h2>O que precisa ser validado</h2><p>Backtest com origem móvel entre 2019 e 2024, MAE e MAPE semanais por região, precisão e recall de picos, controle negativo com S00–T98 e sensibilidade CAMS versus MERRA-2. O SIH tem atraso de publicação; cada rodada histórica precisa respeitar quais dados estavam disponíveis na data da previsão.</p><h2>Limitações</h2><ul><li>Dados ecológicos sustentam associações populacionais; a inferência causal é limitada pelo desenho do estudo.</li><li>O SIH cobre internações financiadas pelo SUS, com possíveis erros de CID e sub-registro; não inclui toda a saúde suplementar.</li><li>PM2,5 total não identifica sozinho a fração proveniente de queimadas. Atribuir todo o efeito à fumaça exige separar outras fontes e fazer análises de sensibilidade.</li><li>Satélites e reanálises têm erro de exposição; umidade, temperatura e vírus sazonais podem deixar confundimento residual.</li><li>O SIH não informa o número de leitos disponíveis. Internações adicionais não equivalem diretamente a ocupação de leitos.</li></ul><h2>Referências e reprodutibilidade</h2><p>O desenho segue a especificação do projeto e o método de <a href="https://www.jstatsoft.org/article/view/v043i08">Gasparrini (2011)</a>. A base cruzada em Python usa funções lineares por partes para exposição e polinômios de Legendre para defasagens; a equivalência com o pacote R dlnm ainda precisa ser avaliada.</p><p>Consulte <a href="https://github.com/civisbr/folego/blob/main/PROJECT.md">os requisitos completos</a>, o <a href="https://github.com/civisbr/folego/blob/main/docs/validation.md">relatório de validação</a> e o código-fonte para reproduzir os testes.</p>`,
+    `<div class="eyebrow">METODOLOGIA E LIMITAÇÕES</div><h1>Exposição e associação com a saúde.</h1><h2>Previsão de PM2,5</h2><p>O painel mostra o PM2,5 total previsto pelo Copernicus/CAMS, ponderado pela população WorldPop 2020 em cada região de saúde. Cada média diária segue o dia local UTC−3; Fernando de Noronha é encaixado na célula mais próxima da grade. Dias passados são ocultados e rodadas antigas recebem aviso.</p><h2>Estudo de associação</h2><p>Modelos quasi-Poisson por região relacionam o PM2,5 às internações do SIH/SUS, com defasagens de 0 a 7 dias e ajuste por meteorologia, sazonalidade e outros confundidores. Uma meta-análise de efeitos aleatórios combina as estimativas de 413 regiões.</p><h2>Por que não prevemos internações</h2><p>Nos backtests nacionais de 2019 a 2025, acrescentar o PM2,5 observado ou previsto não melhorou a previsão de internações. A razão de MAE com/sem PM2,5 ficou entre 1,001 e 1,007, com detecção semelhante dos picos. Associação não garante capacidade de prever. Por isso o site publica exposição e associação, sem previsão de internações ou pagamentos. <a href="#avaliacao">Confira os erros históricos e os limites da previsão de internações.</a></p><h2>Limitações</h2><ul><li>PM2,5 total não é só fumaça de queimadas.</li><li>Dados ecológicos descrevem associações populacionais e não certificam causalidade individual.</li><li>A previsão subestima a época de queimadas; os valores indicam tendências, não medições locais.</li><li>O SIH cobre internações financiadas pelo SUS, sem toda a saúde suplementar, e está sujeito a erros de registro.</li></ul><p>Consulte a <a href="${repo}methodology.md">metodologia</a> e os <a href="${repo}validation.md">resultados e critérios de validação</a>.</p>`,
   dados: () =>
-    `<div class="eyebrow">DADOS ABERTOS · CC BY 4.0</div><h1>Transparência para respirar melhor.</h1><p>Arquivos estáticos, documentados e acessíveis sem cadastro. A malha e a correspondência territorial vêm de fontes públicas oficiais. Os valores de saúde deste protótipo são sintéticos.</p><div class="data-cards"><article class="data-card"><h2>Cenário de demonstração</h2><p>Estimativas ilustrativas por região de saúde, idade e dia. Inclui a marcação <code>mode: demonstration</code>.</p><a href="${dataURL("forecast.json")}" download>Baixar JSON →</a></article><article class="data-card"><h2>Previsão de PM2,5</h2><p>Previsão diária do Copernicus/CAMS para os próximos 5 dias, ponderada pela população de cada região de saúde, em µg/m³. Marcada <code>mode: research</code>.</p><a href="${dataURL("pm25-forecast.json")}" download>Baixar JSON →</a></article><article class="data-card"><h2>Regiões de saúde</h2><p>Polígonos municipais do IBGE agregados pela correspondência do Ministério da Saúde. Cobertura e versões no manifesto.</p><a href="${dataURL("regions.geojson")}" download>Baixar GeoJSON →</a></article><article class="data-card"><h2>Correspondência territorial</h2><p>Códigos IBGE de 7 dígitos, DATASUS de 6 e município → região de saúde. Busca nacional incluída.</p><a href="${dataURL("municipalities.json")}" download>Baixar JSON →</a> · <a href="${dataURL("municipalities.csv")}" download>CSV →</a></article><article class="data-card"><h2>Dados do recorte atual</h2><p>Baixe as linhas sintéticas que correspondem ao estado, faixa etária e horizonte selecionados no painel.</p><button id="download-filtered" class="text-button">Exportar recorte em CSV →</button></article></div><h2>API pública estática</h2><p>Os mesmos arquivos alimentam o painel. Não há autenticação nem backend. A URL é relativa à raiz do site, inclusive no GitHub Pages:</p><p><code>GET ./data/forecast.json</code><br><code>GET ./data/pm25-forecast.json</code><br><code>GET ./data/regions.geojson</code><br><code>GET ./data/municipalities.json</code><br><code>GET ./data/manifest.json</code></p><p>Para filtrar, leia o JSON e selecione <code>health_region_code</code>, <code>age_group</code> e <code>day</code> (0–4). O código regional é uma string. O esquema completo está em <a href="${dataURL("schema.json")}">schema.json</a>.</p><h2>Privacidade antes de publicar</h2><p>Microdados e identificadores de AIH nunca são exportados. Contagens observadas menores que 5 e seus valores financeiros são suprimidos. Publicamos apenas um nível de agregação, sem marginais que permitam recuperar células por subtração. Dados sintéticos do painel não correspondem a pacientes.</p><h2>Fontes e licenças</h2><p>Atribuição: DATASUS/Ministério da Saúde, Copernicus/CAMS, NASA FIRMS e IBGE. Código sob MIT. Dados derivados sob CC BY 4.0, preservadas as condições das fontes. <a href="${dataURL("manifest.json")}">Consulte o manifesto de proveniência →</a></p>`,
+    `<div class="eyebrow">DADOS ABERTOS · CC BY 4.0</div><h1>Transparência para respirar melhor.</h1><p>Arquivos reais, estáticos e acessíveis sem cadastro. Previsão ambiental e estudo são resultados de pesquisa, sem validação operacional.</p><div class="data-cards">${[
+      [
+        "Previsão de PM2,5",
+        "Médias diárias do Copernicus/CAMS ponderadas pela população, em µg/m³.",
+        "pm25-forecast.json",
+      ],
+      [
+        "Estudo de associação",
+        "Riscos relativos combinados, sem contagens de pacientes nem efeitos por região.",
+        "study.json",
+      ],
+      [
+        "Regiões de saúde",
+        "Polígonos do IBGE agregados pela correspondência do Ministério da Saúde.",
+        "regions.geojson",
+      ],
+      [
+        "Correspondência territorial",
+        "Municípios e respectivas regiões de saúde. Disponível também em CSV.",
+        "municipalities.json",
+      ],
+      [
+        "Avaliação de internações",
+        "Erros históricos dos totais de cinco dias, cobertura e detecção de picos; não contém previsões atuais.",
+        "backtest.json",
+      ],
+    ]
+      .map(
+        ([title, description, file]) =>
+          `<article class="data-card"><h2>${title}</h2><p>${description}</p><a href="${dataURL(file)}" download>Baixar ${file.endsWith("geojson") ? "GeoJSON" : "JSON"}</a>${file === "municipalities.json" ? ` · <a href="${dataURL("municipalities.csv")}" download>CSV</a>` : ""}</article>`,
+      )
+      .join(
+        "",
+      )}</div><h2>API pública estática</h2><p>Os mesmos arquivos alimentam o painel, sem autenticação nem backend:</p><p>${["pm25-forecast.json", "study.json", "backtest.json", "regions.geojson", "municipalities.json", "manifest.json", "schema.json"].map((file) => `<code>GET ./data/${file}</code>`).join("<br>")}</p><p>Na previsão, selecione a região por <code>code</code>; cada posição de <code>pm25</code> corresponde à mesma posição de <code>dates</code>. O <a href="${dataURL("schema.json")}">esquema</a> documenta previsão, estudo e avaliação histórica.</p><h2>Privacidade</h2><p>Microdados e identificadores de AIH ficam fora do site. O estudo publica apenas estimativas combinadas. Novas agregações de saúde exigem revisão de risco e supressão de contagens menores que 5.</p><h2>Fontes e licenças</h2><p>DATASUS/Ministério da Saúde, Copernicus/CAMS, WorldPop e IBGE. Código MIT; dados derivados CC BY 4.0, preservadas as condições das fontes. <a href="${dataURL("manifest.json")}">Manifesto de proveniência</a>.</p>`,
   sobre: () =>
-    `<div class="eyebrow">UMA INICIATIVA CIVISBR</div><h1>Mais antecedência.<br>Mais fôlego para o SUS.</h1><p>Quando a fumaça chega a uma cidade, ela já viajou muito. Seu impacto na saúde pode continuar aparecendo nos dias seguintes. O Fôlego nasce para ajudar a transformar esse intervalo em tempo para o planejamento.</p><h2>Uma pergunta de interesse público</h2><p>Quanto a fumaça das queimadas pode representar em internações e valores pagos pelo SUS nos próximos dias, em cada região de saúde do Brasil?</p><p>Queremos responder a essa pergunta em escala nacional, de forma contínua e aberta. Secretarias de saúde, equipes de vigilância, pesquisadores e a sociedade poderão consultar os resultados, entender as limitações e reproduzir os cálculos.</p><div class="content-callout"><b>Não é diagnóstico individual.</b><p>O Fôlego não é uma ferramenta clínica e não substitui a vigilância epidemiológica oficial. Não use os dados de demonstração para decisões operacionais.</p></div><h2>Construção pública</h2><p>A primeira versão entrega a interface, a correspondência territorial e a base de ingestão, transformação, modelagem e avaliação. A integração histórica nacional e a validação científica são etapas abertas e documentadas.</p><p><a class="button primary" href="https://github.com/civisbr/folego">Conheça o projeto no GitHub ↗</a></p><h2>Contribua</h2><p>Encontrou um problema nos dados, quer revisar a metodologia ou melhorar a acessibilidade? <a href="https://github.com/civisbr/folego/issues">Abra uma issue</a>. Contribuições científicas e técnicas são bem-vindas; consulte o guia de contribuição no repositório.</p>`,
+    `<div class="eyebrow">UMA INICIATIVA CIVISBR</div><h1>Mais antecedência.<br>Mais fôlego para o SUS.</h1><p>O Fôlego é um observatório aberto de exposição à poluição e sua associação com a saúde.</p><h2>Uma pergunta testada</h2><p>Quanto a fumaça custará ao SUS nos próximos dias, em internações e valores pagos? Testamos essa pergunta com dados nacionais. Com este modelo e estes dados, o PM2,5 não acrescentou capacidade de prever internações. Não publicamos essas previsões.</p><p>O site oferece a previsão de exposição do Copernicus/CAMS por região de saúde e o estudo de associação com internações do SUS. Métodos, resultados e limitações são abertos.</p><div class="content-callout"><b>Não é ferramenta clínica.</b><p>O Fôlego não faz diagnóstico individual e não substitui a vigilância epidemiológica oficial. Os resultados são de pesquisa, sem validação operacional.</p></div><h2>Construção pública</h2><p><a href="https://github.com/civisbr/folego">Conheça o projeto no GitHub</a>. Para revisar a metodologia, corrigir dados ou melhorar a acessibilidade, <a href="https://github.com/civisbr/folego/issues">abra uma issue</a>.</p>`,
 };
 
 function route() {
-  const key = location.hash.slice(1) || "painel";
+  let key = location.hash.slice(1) || "painel";
+  if (key === "pm25") {
+    history.replaceState(null, "", "#painel");
+    key = "painel";
+  }
   const isPanel = !pages[key];
   $("dashboard").hidden = !isPanel;
   $("content-page").hidden = isPanel;
@@ -499,15 +445,14 @@ function route() {
     dados: "Dados abertos",
     sobre: "Sobre",
     estudo: "Estudo PM2,5",
-    pm25: "Previsão PM2,5",
+    avaliacao: "Avaliação de internações",
     "como-funciona": "Como funciona",
   };
   document.title = `${isPanel ? "Painel" : titles[key]} · Fôlego`;
   if (!isPanel) {
     $("content-page").innerHTML = pages[key]();
-    $("download-filtered")?.addEventListener("click", downloadFiltered);
     if (key === "estudo") loadStudy();
-    if (key === "pm25") loadPm25();
+    if (key === "avaliacao") loadBacktest();
   } else if (map) requestAnimationFrame(() => map.resize());
   if (loadFailed) $("error").hidden = false;
 }
@@ -528,53 +473,19 @@ async function loadStudy() {
   }
 }
 
-let pm25Forecast, pm25Geography;
-async function loadPm25() {
+let backtest;
+async function loadBacktest() {
+  const scope = $("backtest-scope");
   try {
-    [pm25Forecast, pm25Geography] = await Promise.all([
-      pm25Forecast ?? getJSON("pm25-forecast.json"),
-      pm25Geography ?? geography ?? getJSON("regions.geojson"),
-    ]);
-    if (location.hash === "#pm25") renderPm25(pm25Forecast, pm25Geography);
+    const candidate = backtest ?? (await getJSON("backtest.json"));
+    if (scope === $("backtest-scope")) {
+      renderBacktest(candidate);
+      backtest = candidate;
+    }
   } catch (error) {
-    const scope = $("pm25-scope");
-    if (scope)
-      scope.textContent = `Não foi possível carregar a previsão de PM2,5. ${error.message}`;
+    if (scope === $("backtest-scope"))
+      scope.textContent = `Não foi possível carregar a avaliação histórica. ${error.message}`;
   }
-}
-
-function downloadFiltered() {
-  if (!forecast) return;
-  const f = filters(),
-    allowed = new Set(filtered.map((feature) => feature.properties.code));
-  const rows = forecast.rows.filter(
-    (r) =>
-      allowed.has(r.health_region_code) &&
-      (!f.age || r.age_group === f.age) &&
-      r.day < f.horizon,
-  );
-  const keys = [
-    "health_region_code",
-    "age_group",
-    "day",
-    "excess",
-    "lower",
-    "upper",
-    "payment",
-    "pm25",
-  ];
-  const csv = [
-    "mode," + keys.join(","),
-    ...rows.map((r) => "demonstration," + keys.map((k) => r[k]).join(",")),
-  ].join("\r\n");
-  const url = URL.createObjectURL(
-    new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }),
-  );
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "folego-demonstracao.csv";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 $("state").addEventListener("change", () => {
@@ -595,7 +506,7 @@ $("state").addEventListener("change", () => {
       );
   }
 });
-for (const id of ["age", "horizon"]) $(id).addEventListener("change", update);
+$("day").addEventListener("change", update);
 $("search").addEventListener("input", search);
 $("search").addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
@@ -628,8 +539,7 @@ document.addEventListener("click", (event) => {
 });
 $("reset").addEventListener("click", () => {
   $("state").value = "";
-  $("age").value = "";
-  $("horizon").value = "5";
+  $("day").value = String(view.shown[0] ?? "");
   $("search").value = "";
   selectedCode = "11004";
   update();
@@ -642,24 +552,10 @@ $("reset").addEventListener("click", () => {
       { padding: 20, duration: 0 },
     );
 });
-for (const [id, newMode] of [
-  ["health-layer", "health"],
-  ["pm-layer", "pm"],
-])
-  $(id).addEventListener("click", () => {
-    mode = newMode;
-    for (const [buttonId, active] of [
-      ["health-layer", mode === "health"],
-      ["pm-layer", mode === "pm"],
-    ]) {
-      $(buttonId).classList.toggle("active", active);
-      $(buttonId).setAttribute("aria-pressed", String(active));
-    }
-    updateMap();
-  });
 $("show-table").addEventListener("click", () => {
   $("region-list").hidden = false;
   updateTable();
+  $("list-title").focus({ preventScroll: true });
   $("region-list").scrollIntoView({ block: "start" });
 });
 $("hide-table").addEventListener("click", () => {
@@ -670,6 +566,7 @@ $("regions-body").addEventListener("click", (event) => {
   const button = event.target.closest("[data-region]");
   if (button) {
     selectRegion(button.dataset.region, true);
+    $("region-title").focus({ preventScroll: true });
     $("region-title").scrollIntoView({ block: "center" });
   }
 });
@@ -696,13 +593,12 @@ route();
 try {
   [geography, forecast, municipalities] = await Promise.all([
     getJSON("regions.geojson"),
-    getJSON("forecast.json"),
+    getJSON("pm25-forecast.json"),
     getJSON("municipalities.json"),
   ]);
-  if (forecast.mode !== "demonstration")
-    throw new Error(
-      "Esta versão da interface exige um conjunto de demonstração explicitamente identificado.",
-    );
+  view = forecastView(forecast, geography);
+  $("quality-text").textContent = qualityText;
+  $("forecast-attribution").textContent = forecast.attribution.join(" ");
   for (const feature of geography.features)
     regionMap.set(feature.properties.code, feature);
   for (const [code, name] of Object.entries(stateNames).sort((a, b) =>
@@ -714,6 +610,24 @@ try {
     $("state").append(option);
   }
   update();
+  for (const id of ["search", "state", "day", "show-table", "region-details"])
+    $(id).disabled = id === "day" && !view.shown.length;
+  let lastLocalDay = new Date(Date.now() - 3 * 3600000)
+    .toISOString()
+    .slice(0, 10);
+  const refreshDay = () => {
+    const localDay = new Date(Date.now() - 3 * 3600000)
+      .toISOString()
+      .slice(0, 10);
+    if (localDay !== lastLocalDay) {
+      lastLocalDay = localDay;
+      update();
+    }
+  };
+  setInterval(refreshDay, 60000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshDay();
+  });
   try {
     createMap();
   } catch (error) {
