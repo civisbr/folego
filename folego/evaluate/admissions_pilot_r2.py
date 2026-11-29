@@ -19,8 +19,9 @@ from .admissions_pilot_refresh import run_refresh
 from .admissions_pilot_scoring import run_scoring
 
 BUCKET = "folego-admissions-pilot"
+ENVIRONMENTAL_BUCKET = "folego-environmental-archive"
 INDEX = "pilot-v1/index.json"
-BUDGET = 2_000_000_000
+BUDGET = 3_000_000_000
 MAX_OBJECT = 300_000_000
 STAGING = Path("data/staging/sih/national")
 SUPPORT = (
@@ -85,11 +86,14 @@ class R2:
         if managed["enabled"] or custom["domains"]:
             raise ValueError("The R2 pilot bucket must have public access disabled")
 
-    def existing(self) -> dict[str, int]:
+    def existing(self, *, bucket: str = BUCKET) -> dict[str, int]:
         params = {"per_page": 1000}
         objects = {}
         while True:
-            response = self._checked(self.client.get(f"{self.bucket}/objects", params=params))
+            request = self.client.get(f"{self.base}/buckets/{bucket}/objects", params=params)
+            if request.status_code == 404 and bucket == ENVIRONMENTAL_BUCKET and not objects:
+                return {}
+            response = self._checked(request)
             objects.update({row["key"]: int(row["size"]) for row in response["result"]})
             page = response.get("result_info", {})
             if not page.get("is_truncated"):
@@ -103,7 +107,8 @@ class R2:
             for storage_class in metrics.values()
             for state in storage_class.values()
         )
-        return max(reported, sum(objects.values()))
+        environmental = self.existing(bucket=ENVIRONMENTAL_BUCKET)
+        return max(reported, sum(objects.values()) + sum(environmental.values()))
 
     def download(self, key: str, destination: Path, sha: str | None = None) -> None:
         with self.client.stream("GET", f"{self.bucket}/objects/{key}") as response:
@@ -270,7 +275,7 @@ def _store(r2: R2, index: dict, scratch: Path, *, weekly: bool) -> dict:
     pointer.write_text(_json(index))
     growth = pointer.stat().st_size + sum(path.stat().st_size for path in pending.values())
     if r2.usage(objects) + growth > BUDGET:
-        raise ValueError("R2 upload stopped before the 2 GB budget")
+        raise ValueError(f"R2 upload stopped before the {BUDGET / 1_000_000_000:g} GB budget")
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(lambda item: r2.upload(*item), pending.items()))
     # Commit the index last. An interrupted upload leaves the previous index usable.

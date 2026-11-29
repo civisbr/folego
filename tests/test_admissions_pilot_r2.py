@@ -20,3 +20,22 @@ def test_staging_encryption_roundtrip(tmp_path, monkeypatch):
     assert b"synthetic private fixture" not in ciphertext.read_bytes()
     _crypt(ciphertext, restored, decrypt=True)
     assert original.read_bytes() == restored.read_bytes()
+
+
+def test_usage_includes_archive_even_when_account_metrics_lag():
+    import httpx
+
+    from folego.evaluate.admissions_pilot_r2 import ENVIRONMENTAL_BUCKET, R2
+
+    def handle(request):
+        if request.url.path.endswith("/metrics"):
+            result = {"standard": {"published": {"payloadSize": 0, "metadataSize": 0}}}
+        else:
+            assert request.url.path.endswith(f"/buckets/{ENVIRONMENTAL_BUCKET}/objects")
+            result = [{"key": "data/raw/cams/file.nc", "size": 950}]
+        return httpx.Response(200, json={"success": True, "result": result})
+
+    with httpx.Client(
+        base_url="https://test.invalid", transport=httpx.MockTransport(handle)
+    ) as client:
+        assert R2(client, "a" * 32).usage({"pilot-v1/index.json": 90}) == 1040
