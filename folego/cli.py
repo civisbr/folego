@@ -110,6 +110,23 @@ def main():
     skill.add_argument(
         "--forecast", action="store_true", help="Relatórios de study --forecasts (fase 4)"
     )
+    admissions_ml = commands.add_parser(
+        "admissions-ml-backtest",
+        help="Avaliar retrospectivamente o modelo experimental de internações respiratórias",
+    )
+    admissions_ml.add_argument(
+        "--outcomes", type=Path, default=Path("data/marts/outcomes/daily-admissions.parquet")
+    )
+    admissions_ml.add_argument("--calendar", type=Path, default=Path("data/marts/calendar.parquet"))
+    admissions_ml.add_argument(
+        "--region", action="append", help="Código de região de saúde, pode ser repetido"
+    )
+    admissions_ml.add_argument("--output-dir", type=Path, default=Path("data/marts/admissions-ml"))
+    admissions_ml.add_argument(
+        "--public-history",
+        type=Path,
+        help="Exportar somente os totais nacionais históricos de 2025",
+    )
     forecast_exposure = commands.add_parser(
         "forecast-exposure",
         help="Previsões arquivadas do CAMS → PM2,5 diário por região e dia de antecedência",
@@ -740,6 +757,26 @@ def main():
         print(
             f"{frame.height} linhas, {frame['health_region_code'].n_unique()} regiões: "
             f"{args.output}"
+        )
+    elif args.command == "admissions-ml-backtest":
+        from polars.exceptions import PolarsError
+
+        from .evaluate.admissions_ml import run_admissions_ml_backtest
+
+        try:
+            report = run_admissions_ml_backtest(
+                args.outcomes,
+                args.calendar,
+                args.output_dir,
+                regions=args.region,
+                public_history=args.public_history,
+            )
+        except (OSError, ValueError, KeyError, TypeError, PolarsError) as error:
+            parser.exit(2, f"Falha no backtest experimental: {error}\n")
+        results = report["results"]
+        print(
+            f"{results['issue_days']} pares de região e data de emissão "
+            f"em {results['regions']} regiões. Relatórios em {args.output_dir}."
         )
     elif args.command == "backtest-report":
         from .evaluate.backtest_report import backtest_report

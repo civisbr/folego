@@ -12,7 +12,7 @@
   <a href="https://github.com/civisbr/folego/actions/workflows/ci.yml"><img src="https://github.com/civisbr/folego/actions/workflows/ci.yml/badge.svg" alt="Verificações automatizadas" /></a>
 </p>
 
-O Fôlego publica a previsão diária de PM2,5 do Copernicus/CAMS por região de saúde, ponderada pela população, e um estudo nacional de associação com internações do SUS. A página **Avaliação** mostra os erros históricos dos modelos de internações, com comparação com/sem PM2,5, cobertura e limitações.
+O Fôlego publica a previsão diária de PM2,5 do Copernicus/CAMS por região de saúde, ponderada pela população, e um estudo nacional de associação com internações do SUS. A página **Avaliação** mostra os erros históricos dos modelos de internações e oferece um gráfico interativo de 2025 com os totais nacionais observados e estimados no teste retrospectivo.
 
 **O site usa apenas dados reais de pesquisa, sem validação operacional.** O estudo de 413 regiões encontrou associação respiratória pequena (RR 1,018; IC 1,013–1,024 por +10 µg/m³). Nos backtests nacionais, acrescentar PM2,5 observado ou previsto não melhorou a previsão de internações. Por isso o site não publica previsões de internações nem pagamentos. Não é ferramenta clínica.
 
@@ -25,6 +25,7 @@ O Fôlego publica a previsão diária de PM2,5 do Copernicus/CAMS por região de
 - Normalização de códigos DATASUS/IBGE, filtros CID e idade SIH, contagem por residência/data, ponderação populacional de exposição e correção por IPCA a partir de índices fornecidos.
 - Base cruzada de PM2,5 × lags 0–7, GLM quasi-Poisson, confundidores, excesso contrafactual e faixa da média condicional por simulação conjunta dos coeficientes.
 - Executor de previsão de pesquisa sobre painéis preparados, preservando histórico de exposição e atraso de 62 dias para o SIH, além de divisões temporais, métricas semanais e teste de controle negativo.
+- Modelo experimental de aprendizado de máquina para o total de internações respiratórias nos próximos cinco dias por região de saúde, com comparação sazonal e intervalo preditivo. [Protocolo e avaliação](docs/modelo-internacoes-ml.md).
 - Exportação de agregados JSON/Parquet com supressão de contagens menores que 5 e pagamentos associados; arquivos públicos de previsão ambiental e estudo combinado.
 
 ### Primeiro piloto com dados reais

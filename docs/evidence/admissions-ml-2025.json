@@ -1,0 +1,220 @@
+{
+  "generated_at": "2026-11-29T12:27:28.382863+00:00",
+  "mode": "research",
+  "validated": false,
+  "synthetic": false,
+  "scope": "national",
+  "outcome": "respiratory",
+  "age_group": "all",
+  "horizon_days": 5,
+  "inputs": {
+    "outcomes": {
+      "path": "data/marts/outcomes/daily-admissions.parquet",
+      "sha256": "d32d810a41d7c6a5787a8315b89cb2497c7aa55f99ca16ba565ffed04e443051",
+      "manifest_sha256": "b1f1f52cdc3aa4d5b59c6a916fbb5cd06e981f9c1cf10b2c0a1f64bd59dcdc54",
+      "admission_window": [
+        "2012-01-01",
+        "2026-01-31"
+      ],
+      "competences": [
+        "2012-01",
+        "2026-07"
+      ],
+      "maturity_months": 6
+    },
+    "calendar": {
+      "path": "data/marts/calendar.parquet",
+      "sha256": "d5c8c6c70a96b22ec712dcc280c717d664fc283dc0ca5fc084fbf2fd0f54efd7",
+      "manifest_sha256": "de64bb702707057ed2358f42a98f10b4a9c92d759a594963d3e51f372706ce3c",
+      "dates": [
+        "2012-01-01",
+        "2025-12-31"
+      ],
+      "holidays_package": "0.108",
+      "territories_sha256": [
+        "d00170834e93367ef936a1d6704f440382011d5a487f6f0404764c87f9a00cbc"
+      ]
+    }
+  },
+  "software": {
+    "pyreaddbc": "2.0.4",
+    "dbfread": "2.0.7",
+    "polars": "2.1.0",
+    "git_commit": "68a4269785f82c60e74562e09893a0f17c5e3082",
+    "git_dirty": true,
+    "git_dirty_includes_untracked": true,
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "holidays": "0.108",
+    "source_sha256": {
+      "folego/evaluate/admissions_ml.py": "4e41f9d353f4e338bb0749c57eb5b8c4e9bbc0b83437ac0a666ae80b179a5a82",
+      "folego/models/admissions_ml.py": "ea0c4593f8fec7e2b855c5b5f8562127c9346ccd0f9162b25bb092e1f646b8f8",
+      "folego/evaluate/metrics.py": "8dea2b16fadaf3e57b8d7b20295a9882d41928fa61c5caf4cf5be3624e27a997"
+    }
+  },
+  "design": {
+    "outcome": "respiratory",
+    "horizon_days": 5,
+    "maturity_months": 6,
+    "regions": 439,
+    "partitions": {
+      "training": {
+        "issue_start": "2019-01-01",
+        "issue_end": "2023-06-26",
+        "last_target_date": "2023-06-30",
+        "region_issue_rows": 719082
+      },
+      "calibration": {
+        "issue_start": "2024-01-01",
+        "issue_end": "2024-06-26",
+        "last_target_date": "2024-06-30",
+        "region_issue_rows": 78142
+      },
+      "test": {
+        "issue_start": "2025-01-01",
+        "issue_end": "2025-12-31",
+        "last_target_date": "2026-01-04",
+        "region_issue_rows": 160235
+      }
+    },
+    "baseline": {
+      "method": "mean_of_seasonal_totals",
+      "lags_days": [
+        364,
+        728,
+        1092
+      ]
+    },
+    "history_windows_days": [
+      28,
+      84
+    ],
+    "ml": {
+      "estimator": "HistGradientBoostingRegressor",
+      "scikit_learn_version": "1.9.1",
+      "parameters": {
+        "loss": "poisson",
+        "early_stopping": false,
+        "max_iter": 100,
+        "learning_rate": 0.08,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 40,
+        "l2_regularization": 1.0,
+        "max_bins": 127,
+        "random_state": 42
+      },
+      "features": [
+        "total_lag_364",
+        "total_lag_728",
+        "total_lag_1092",
+        "baseline_prediction",
+        "daily_mean_28",
+        "daily_mean_84",
+        "weekday",
+        "year_sin",
+        "year_cos",
+        "holiday",
+        "optional_holiday"
+      ]
+    }
+  },
+  "intervals": {
+    "nominal_coverage": 0.8,
+    "calibration": "Por método, quantil empírico agrupado do erro absoluto dividido por sqrt(1 + previsão), com ordem ceil(0,8 * (n + 1)) limitada a n.",
+    "bounds": "Arredondamento para fora em contagens, com limite inferior em zero."
+  },
+  "results": {
+    "issue_days": 160235,
+    "baseline": {
+      "mae": 9.220548985344442,
+      "mape": 28.4502973977,
+      "mape_excluded_zero": 95,
+      "mape_positive_totals": 160140,
+      "wape": 20.777323076778842,
+      "mean_error": -3.879972124275803,
+      "coverage_80": 0.90004056541954,
+      "mean_interval_width_80": 35.439123786937934,
+      "peaks": {
+        "precision": 0.6714971945262987,
+        "recall": 0.3481509386576254,
+        "observed": 47781,
+        "predicted": 24773,
+        "hits": 16635,
+        "false_alarms": 8138,
+        "misses": 31146
+      }
+    },
+    "ml": {
+      "mae": 11.975062318924714,
+      "mape": 32.0950208602,
+      "mape_excluded_zero": 95,
+      "mape_positive_totals": 160140,
+      "wape": 26.984265151709366,
+      "mean_error": -5.855005153611561,
+      "coverage_80": 0.7842294130495834,
+      "mean_interval_width_80": 28.66972883577246,
+      "peaks": {
+        "precision": 0.5781349256765341,
+        "recall": 0.19047320064460768,
+        "observed": 47781,
+        "predicted": 15742,
+        "hits": 9101,
+        "false_alarms": 6641,
+        "misses": 38680
+      }
+    },
+    "mae_ratio_ml_baseline": 1.2987363700315915,
+    "regions": 439,
+    "regions_by_mae": {
+      "ml_better": 107,
+      "baseline_better": 332,
+      "ties": 0
+    },
+    "calibration": {
+      "issue_days": 78142,
+      "regions": 439,
+      "baseline_scaled_error_quantile": 3.007159914718233,
+      "ml_scaled_error_quantile": 2.4442204521860114
+    },
+    "regions_below_nominal_coverage": {
+      "baseline": 50,
+      "ml": 208
+    }
+  },
+  "legacy_comparison": {
+    "issue_start": "2025-07-01",
+    "issue_end": "2025-10-31",
+    "regions": 413,
+    "region_issue_pairs": 50799,
+    "checked_daily_targets": 52451,
+    "mismatched_daily_targets": 0,
+    "glm_panel_sha256": "74e8373d28d11cb69a10b72da675ef30ccbc7b5c401f337e1e582a8e10b1fddf",
+    "glm_regional_report_set_sha256": "8776e18f1ac517b3e7a5b29ae00b139badf825b9ff1b703c9d3e227045a94a7f",
+    "metrics": {
+      "seasonal": {
+        "pooled_mae": 8.637670032874663,
+        "median_regional_mae": 6.712737127371273,
+        "median_regional_mape": 24.0367665912
+      },
+      "ml": {
+        "pooled_mae": 11.620479677373359,
+        "median_regional_mae": 8.121956569354147,
+        "median_regional_mape": 26.1337348584
+      },
+      "glm_without_pm25": {
+        "pooled_mae": 9.908210595417897,
+        "median_regional_mae": 6.817124939714986,
+        "median_regional_mape": 24.3936881674
+      },
+      "glm_cams": {
+        "pooled_mae": 10.00969032156999,
+        "median_regional_mae": 6.9324259440759635,
+        "median_regional_mape": 24.4540215828
+      }
+    },
+    "mape_excluded_zero": 23,
+    "mape_positive_totals": 50776
+  }
+}

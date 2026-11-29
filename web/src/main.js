@@ -1,5 +1,6 @@
 import "./style.css";
 import { renderStudy, studyPage } from "./study.js";
+import { renderAdmissionsHistory } from "./admissions-history.js";
 import { renderBacktest, backtestPage } from "./backtest.js";
 import { forecastView, dayLabel, f1, GUIDELINE, qualityText } from "./pm25.js";
 import * as maplibregl from "maplibre-gl";
@@ -415,6 +416,11 @@ const pages = {
         "Erros históricos dos totais de cinco dias, cobertura e detecção de picos; não contém previsões atuais.",
         "backtest.json",
       ],
+      [
+        "Série nacional de internações de 2025",
+        "Totais observados e estimados de cinco dias para cada data de emissão retrospectiva.",
+        "admissions-history.json",
+      ],
     ]
       .map(
         ([title, description, file]) =>
@@ -422,7 +428,7 @@ const pages = {
       )
       .join(
         "",
-      )}</div><h2>API pública estática</h2><p>Os mesmos arquivos alimentam o painel, sem autenticação nem backend:</p><p>${["pm25-forecast.json", "study.json", "backtest.json", "regions.geojson", "municipalities.json", "manifest.json", "schema.json"].map((file) => `<code>GET ./data/${file}</code>`).join("<br>")}</p><p>Na previsão, selecione a região por <code>code</code>; cada posição de <code>pm25</code> corresponde à mesma posição de <code>dates</code>. O <a href="${dataURL("schema.json")}">esquema</a> documenta previsão, estudo e avaliação histórica.</p><h2>Privacidade</h2><p>Microdados e identificadores de AIH ficam fora do site. O estudo publica apenas estimativas combinadas. Novas agregações de saúde exigem revisão de risco e supressão de contagens menores que 5.</p><h2>Fontes e licenças</h2><p>DATASUS/Ministério da Saúde, Copernicus/CAMS, WorldPop e IBGE. Código MIT; dados derivados CC BY 4.0, preservadas as condições das fontes. <a href="${dataURL("manifest.json")}">Manifesto de proveniência</a>.</p>`,
+      )}</div><h2>API pública estática</h2><p>Os mesmos arquivos alimentam o painel, sem autenticação nem backend:</p><p>${["pm25-forecast.json", "study.json", "backtest.json", "admissions-history.json", "regions.geojson", "municipalities.json", "manifest.json", "schema.json"].map((file) => `<code>GET ./data/${file}</code>`).join("<br>")}</p><p>Na previsão, selecione a região por <code>code</code>; cada posição de <code>pm25</code> corresponde à mesma posição de <code>dates</code>. O <a href="${dataURL("schema.json")}">esquema</a> documenta previsão, estudo e avaliação histórica.</p><h2>Privacidade</h2><p>Microdados e identificadores de AIH ficam fora do site. O estudo publica apenas estimativas combinadas. Novas agregações de saúde exigem revisão de risco e supressão de contagens menores que 5.</p><h2>Fontes e licenças</h2><p>DATASUS/Ministério da Saúde, Copernicus/CAMS, WorldPop e IBGE. Código MIT; dados derivados CC BY 4.0, preservadas as condições das fontes. <a href="${dataURL("manifest.json")}">Manifesto de proveniência</a>.</p>`,
   sobre: () =>
     `<div class="eyebrow">UMA INICIATIVA CIVISBR</div><h1>Mais antecedência.<br>Mais fôlego para o SUS.</h1><p>O Fôlego é um observatório aberto de exposição à poluição e sua associação com a saúde.</p><h2>Uma pergunta testada</h2><p>Quanto a fumaça custará ao SUS nos próximos dias, em internações e valores pagos? Testamos essa pergunta com dados nacionais. Com este modelo e estes dados, o PM2,5 não acrescentou capacidade de prever internações. Não publicamos essas previsões.</p><p>O site oferece a previsão de exposição do Copernicus/CAMS por região de saúde e o estudo de associação com internações do SUS. Métodos, resultados e limitações são abertos.</p><div class="content-callout"><b>Não é ferramenta clínica.</b><p>O Fôlego não faz diagnóstico individual e não substitui a vigilância epidemiológica oficial. Os resultados são de pesquisa, sem validação operacional.</p></div><h2>Construção pública</h2><p><a href="https://github.com/civisbr/folego">Conheça o projeto no GitHub</a>. Para revisar a metodologia, corrigir dados ou melhorar a acessibilidade, <a href="https://github.com/civisbr/folego/issues">abra uma issue</a>.</p>`,
 };
@@ -473,8 +479,26 @@ async function loadStudy() {
   }
 }
 
+let admissionsHistory;
+async function loadAdmissionsHistory() {
+  const section = $("admissions-history");
+  try {
+    const candidate =
+      admissionsHistory ?? (await getJSON("admissions-history.json"));
+    if (section === $("admissions-history")) {
+      renderAdmissionsHistory(section, candidate);
+      admissionsHistory = candidate;
+    }
+  } catch {
+    if (section === $("admissions-history"))
+      section.textContent =
+        "Não foi possível carregar a série histórica nacional de 2025.";
+  }
+}
+
 let backtest;
 async function loadBacktest() {
+  void loadAdmissionsHistory();
   const scope = $("backtest-scope");
   try {
     const candidate = backtest ?? (await getJSON("backtest.json"));

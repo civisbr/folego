@@ -1,0 +1,2230 @@
+{
+  "schema_version": "1.0",
+  "kind": "admissions_history",
+  "mode": "research",
+  "validated": false,
+  "regions": 439,
+  "horizon_days": 5,
+  "source": {
+    "inputs": {
+      "outcomes": "d32d810a41d7c6a5787a8315b89cb2497c7aa55f99ca16ba565ffed04e443051",
+      "calendar": "d5c8c6c70a96b22ec712dcc280c717d664fc283dc0ca5fc084fbf2fd0f54efd7"
+    },
+    "software": {
+      "folego/evaluate/admissions_ml.py": "a63c4c90bec81e3dd28e1b7f691a1ad3ad855260d3275cb11a76b6ec9f589144",
+      "folego/models/admissions_ml.py": "ea0c4593f8fec7e2b855c5b5f8562127c9346ccd0f9162b25bb092e1f646b8f8",
+      "folego/evaluate/metrics.py": "8dea2b16fadaf3e57b8d7b20295a9882d41928fa61c5caf4cf5be3624e27a997",
+      "folego/publish/admissions_history.py": "d2e21d43b6e716fd54cfe00f30ed815d0a66bb565e45164747e4702969e3784d"
+    }
+  },
+  "metrics_scope": "region_issue",
+  "region_issue_pairs": 160235,
+  "mape_positive_totals": 160140,
+  "mape_excluded_zero": 95,
+  "metrics": {
+    "seasonal": {
+      "mae": 9.220548985344442,
+      "mape": 28.4502973977,
+      "coverage_80": 0.90004056541954,
+      "mean_interval_width_80": 35.439123786937934
+    },
+    "model": {
+      "mae": 11.975062318924714,
+      "mape": 32.0950208602,
+      "coverage_80": 0.7842294130495834,
+      "mean_interval_width_80": 28.66972883577246
+    }
+  },
+  "series": [
+    {
+      "date": "2025-01-01",
+      "observed": 13637,
+      "seasonal": 15630.67,
+      "model": 18298.28
+    },
+    {
+      "date": "2025-01-02",
+      "observed": 13867,
+      "seasonal": 15436.0,
+      "model": 18447.22
+    },
+    {
+      "date": "2025-01-03",
+      "observed": 14091,
+      "seasonal": 15429.67,
+      "model": 18562.83
+    },
+    {
+      "date": "2025-01-04",
+      "observed": 14192,
+      "seasonal": 15414.33,
+      "model": 18478.57
+    },
+    {
+      "date": "2025-01-05",
+      "observed": 14764,
+      "seasonal": 15936.33,
+      "model": 17912.52
+    },
+    {
+      "date": "2025-01-06",
+      "observed": 15331,
+      "seasonal": 16441.0,
+      "model": 19723.5
+    },
+    {
+      "date": "2025-01-07",
+      "observed": 14713,
+      "seasonal": 15425.0,
+      "model": 18270.88
+    },
+    {
+      "date": "2025-01-08",
+      "observed": 13657,
+      "seasonal": 14257.67,
+      "model": 16831.29
+    },
+    {
+      "date": "2025-01-09",
+      "observed": 13675,
+      "seasonal": 14039.0,
+      "model": 16624.6
+    },
+    {
+      "date": "2025-01-10",
+      "observed": 13732,
+      "seasonal": 13906.0,
+      "model": 16559.32
+    },
+    {
+      "date": "2025-01-11",
+      "observed": 13620,
+      "seasonal": 13799.0,
+      "model": 15809.99
+    },
+    {
+      "date": "2025-01-12",
+      "observed": 14161,
+      "seasonal": 14197.33,
+      "model": 16175.69
+    },
+    {
+      "date": "2025-01-13",
+      "observed": 14843,
+      "seasonal": 14670.33,
+      "model": 17543.59
+    },
+    {
+      "date": "2025-01-14",
+      "observed": 13997,
+      "seasonal": 13757.33,
+      "model": 16149.29
+    },
+    {
+      "date": "2025-01-15",
+      "observed": 13009,
+      "seasonal": 12623.33,
+      "model": 14706.11
+    },
+    {
+      "date": "2025-01-16",
+      "observed": 13218,
+      "seasonal": 12496.33,
+      "model": 14582.31
+    },
+    {
+      "date": "2025-01-17",
+      "observed": 13259,
+      "seasonal": 12352.0,
+      "model": 14461.45
+    },
+    {
+      "date": "2025-01-18",
+      "observed": 13399,
+      "seasonal": 12347.33,
+      "model": 14344.94
+    },
+    {
+      "date": "2025-01-19",
+      "observed": 14108,
+      "seasonal": 12707.67,
+      "model": 14955.07
+    },
+    {
+      "date": "2025-01-20",
+      "observed": 14747,
+      "seasonal": 13244.0,
+      "model": 15834.23
+    },
+    {
+      "date": "2025-01-21",
+      "observed": 13864,
+      "seasonal": 12302.33,
+      "model": 14713.24
+    },
+    {
+      "date": "2025-01-22",
+      "observed": 12841,
+      "seasonal": 11324.0,
+      "model": 13401.42
+    },
+    {
+      "date": "2025-01-23",
+      "observed": 12783,
+      "seasonal": 11114.67,
+      "model": 13205.0
+    },
+    {
+      "date": "2025-01-24",
+      "observed": 12567,
+      "seasonal": 11272.67,
+      "model": 13431.73
+    },
+    {
+      "date": "2025-01-25",
+      "observed": 12626,
+      "seasonal": 11492.33,
+      "model": 13619.57
+    },
+    {
+      "date": "2025-01-26",
+      "observed": 13125,
+      "seasonal": 12417.67,
+      "model": 14769.08
+    },
+    {
+      "date": "2025-01-27",
+      "observed": 13928,
+      "seasonal": 13120.67,
+      "model": 15426.94
+    },
+    {
+      "date": "2025-01-28",
+      "observed": 13816,
+      "seasonal": 12622.0,
+      "model": 14855.46
+    },
+    {
+      "date": "2025-01-29",
+      "observed": 13127,
+      "seasonal": 11798.0,
+      "model": 13819.78
+    },
+    {
+      "date": "2025-01-30",
+      "observed": 13276,
+      "seasonal": 11662.0,
+      "model": 13771.44
+    },
+    {
+      "date": "2025-01-31",
+      "observed": 13383,
+      "seasonal": 11547.67,
+      "model": 13593.23
+    },
+    {
+      "date": "2025-02-01",
+      "observed": 13549,
+      "seasonal": 11750.0,
+      "model": 13538.05
+    },
+    {
+      "date": "2025-02-02",
+      "observed": 13732,
+      "seasonal": 12459.0,
+      "model": 14267.18
+    },
+    {
+      "date": "2025-02-03",
+      "observed": 14499,
+      "seasonal": 13195.0,
+      "model": 15239.23
+    },
+    {
+      "date": "2025-02-04",
+      "observed": 13911,
+      "seasonal": 12805.33,
+      "model": 14424.89
+    },
+    {
+      "date": "2025-02-05",
+      "observed": 13223,
+      "seasonal": 12189.0,
+      "model": 13581.4
+    },
+    {
+      "date": "2025-02-06",
+      "observed": 13324,
+      "seasonal": 12402.0,
+      "model": 13763.84
+    },
+    {
+      "date": "2025-02-07",
+      "observed": 13442,
+      "seasonal": 12504.33,
+      "model": 13767.15
+    },
+    {
+      "date": "2025-02-08",
+      "observed": 13755,
+      "seasonal": 12751.33,
+      "model": 13957.64
+    },
+    {
+      "date": "2025-02-09",
+      "observed": 14667,
+      "seasonal": 13526.67,
+      "model": 14690.59
+    },
+    {
+      "date": "2025-02-10",
+      "observed": 15805,
+      "seasonal": 14350.0,
+      "model": 16093.01
+    },
+    {
+      "date": "2025-02-11",
+      "observed": 15353,
+      "seasonal": 13859.67,
+      "model": 15513.38
+    },
+    {
+      "date": "2025-02-12",
+      "observed": 14560,
+      "seasonal": 13300.67,
+      "model": 14908.62
+    },
+    {
+      "date": "2025-02-13",
+      "observed": 14892,
+      "seasonal": 13449.33,
+      "model": 15028.56
+    },
+    {
+      "date": "2025-02-14",
+      "observed": 15228,
+      "seasonal": 13453.67,
+      "model": 15167.05
+    },
+    {
+      "date": "2025-02-15",
+      "observed": 15446,
+      "seasonal": 13669.0,
+      "model": 15401.44
+    },
+    {
+      "date": "2025-02-16",
+      "observed": 16317,
+      "seasonal": 14368.67,
+      "model": 15840.74
+    },
+    {
+      "date": "2025-02-17",
+      "observed": 17341,
+      "seasonal": 15128.33,
+      "model": 17079.29
+    },
+    {
+      "date": "2025-02-18",
+      "observed": 16660,
+      "seasonal": 14600.67,
+      "model": 16431.65
+    },
+    {
+      "date": "2025-02-19",
+      "observed": 15673,
+      "seasonal": 13988.0,
+      "model": 15665.3
+    },
+    {
+      "date": "2025-02-20",
+      "observed": 15748,
+      "seasonal": 13983.33,
+      "model": 15841.23
+    },
+    {
+      "date": "2025-02-21",
+      "observed": 15832,
+      "seasonal": 14231.33,
+      "model": 16041.22
+    },
+    {
+      "date": "2025-02-22",
+      "observed": 15959,
+      "seasonal": 14647.33,
+      "model": 16280.48
+    },
+    {
+      "date": "2025-02-23",
+      "observed": 16366,
+      "seasonal": 15559.33,
+      "model": 16533.46
+    },
+    {
+      "date": "2025-02-24",
+      "observed": 17091,
+      "seasonal": 16743.0,
+      "model": 18454.23
+    },
+    {
+      "date": "2025-02-25",
+      "observed": 16817,
+      "seasonal": 16423.33,
+      "model": 17795.33
+    },
+    {
+      "date": "2025-02-26",
+      "observed": 15914,
+      "seasonal": 15715.33,
+      "model": 17016.19
+    },
+    {
+      "date": "2025-02-27",
+      "observed": 15595,
+      "seasonal": 15829.33,
+      "model": 17205.9
+    },
+    {
+      "date": "2025-02-28",
+      "observed": 15339,
+      "seasonal": 16113.67,
+      "model": 17359.52
+    },
+    {
+      "date": "2025-03-01",
+      "observed": 15543,
+      "seasonal": 16075.67,
+      "model": 16989.6
+    },
+    {
+      "date": "2025-03-02",
+      "observed": 15967,
+      "seasonal": 16923.33,
+      "model": 17313.92
+    },
+    {
+      "date": "2025-03-03",
+      "observed": 16782,
+      "seasonal": 17810.33,
+      "model": 19182.25
+    },
+    {
+      "date": "2025-03-04",
+      "observed": 16583,
+      "seasonal": 17222.33,
+      "model": 18150.59
+    },
+    {
+      "date": "2025-03-05",
+      "observed": 16300,
+      "seasonal": 16344.0,
+      "model": 17212.66
+    },
+    {
+      "date": "2025-03-06",
+      "observed": 16311,
+      "seasonal": 16752.67,
+      "model": 17564.86
+    },
+    {
+      "date": "2025-03-07",
+      "observed": 16440,
+      "seasonal": 16957.0,
+      "model": 17700.64
+    },
+    {
+      "date": "2025-03-08",
+      "observed": 16677,
+      "seasonal": 17303.33,
+      "model": 17885.56
+    },
+    {
+      "date": "2025-03-09",
+      "observed": 17480,
+      "seasonal": 18145.33,
+      "model": 18930.19
+    },
+    {
+      "date": "2025-03-10",
+      "observed": 18445,
+      "seasonal": 19000.0,
+      "model": 20317.79
+    },
+    {
+      "date": "2025-03-11",
+      "observed": 17768,
+      "seasonal": 18160.0,
+      "model": 19511.2
+    },
+    {
+      "date": "2025-03-12",
+      "observed": 16738,
+      "seasonal": 17208.0,
+      "model": 18232.66
+    },
+    {
+      "date": "2025-03-13",
+      "observed": 16861,
+      "seasonal": 17391.0,
+      "model": 18406.48
+    },
+    {
+      "date": "2025-03-14",
+      "observed": 17022,
+      "seasonal": 17619.67,
+      "model": 18333.16
+    },
+    {
+      "date": "2025-03-15",
+      "observed": 17170,
+      "seasonal": 17987.67,
+      "model": 18682.03
+    },
+    {
+      "date": "2025-03-16",
+      "observed": 18179,
+      "seasonal": 18918.67,
+      "model": 19137.32
+    },
+    {
+      "date": "2025-03-17",
+      "observed": 19047,
+      "seasonal": 19834.0,
+      "model": 20658.27
+    },
+    {
+      "date": "2025-03-18",
+      "observed": 18312,
+      "seasonal": 18924.33,
+      "model": 20037.21
+    },
+    {
+      "date": "2025-03-19",
+      "observed": 17414,
+      "seasonal": 17836.0,
+      "model": 18300.03
+    },
+    {
+      "date": "2025-03-20",
+      "observed": 17670,
+      "seasonal": 17889.67,
+      "model": 18104.47
+    },
+    {
+      "date": "2025-03-21",
+      "observed": 17968,
+      "seasonal": 17970.67,
+      "model": 18846.63
+    },
+    {
+      "date": "2025-03-22",
+      "observed": 18361,
+      "seasonal": 18067.33,
+      "model": 18218.91
+    },
+    {
+      "date": "2025-03-23",
+      "observed": 19243,
+      "seasonal": 18693.67,
+      "model": 15570.79
+    },
+    {
+      "date": "2025-03-24",
+      "observed": 20206,
+      "seasonal": 19417.33,
+      "model": 17417.28
+    },
+    {
+      "date": "2025-03-25",
+      "observed": 19141,
+      "seasonal": 18692.33,
+      "model": 19704.72
+    },
+    {
+      "date": "2025-03-26",
+      "observed": 17804,
+      "seasonal": 17768.33,
+      "model": 17710.51
+    },
+    {
+      "date": "2025-03-27",
+      "observed": 17825,
+      "seasonal": 18448.67,
+      "model": 17965.87
+    },
+    {
+      "date": "2025-03-28",
+      "observed": 18936,
+      "seasonal": 19152.0,
+      "model": 18932.26
+    },
+    {
+      "date": "2025-03-29",
+      "observed": 19281,
+      "seasonal": 19923.67,
+      "model": 19178.03
+    },
+    {
+      "date": "2025-03-30",
+      "observed": 20583,
+      "seasonal": 20770.67,
+      "model": 15988.95
+    },
+    {
+      "date": "2025-03-31",
+      "observed": 21840,
+      "seasonal": 21547.0,
+      "model": 16651.66
+    },
+    {
+      "date": "2025-04-01",
+      "observed": 21121,
+      "seasonal": 20485.0,
+      "model": 19455.36
+    },
+    {
+      "date": "2025-04-02",
+      "observed": 19076,
+      "seasonal": 19363.67,
+      "model": 17716.48
+    },
+    {
+      "date": "2025-04-03",
+      "observed": 19131,
+      "seasonal": 19532.67,
+      "model": 18070.02
+    },
+    {
+      "date": "2025-04-04",
+      "observed": 19377,
+      "seasonal": 20065.33,
+      "model": 19652.09
+    },
+    {
+      "date": "2025-04-05",
+      "observed": 19924,
+      "seasonal": 20845.67,
+      "model": 20041.33
+    },
+    {
+      "date": "2025-04-06",
+      "observed": 21159,
+      "seasonal": 21753.0,
+      "model": 16636.3
+    },
+    {
+      "date": "2025-04-07",
+      "observed": 22460,
+      "seasonal": 22587.0,
+      "model": 15431.1
+    },
+    {
+      "date": "2025-04-08",
+      "observed": 21842,
+      "seasonal": 21568.33,
+      "model": 20574.27
+    },
+    {
+      "date": "2025-04-09",
+      "observed": 20802,
+      "seasonal": 20230.67,
+      "model": 19526.83
+    },
+    {
+      "date": "2025-04-10",
+      "observed": 20895,
+      "seasonal": 20254.0,
+      "model": 19595.33
+    },
+    {
+      "date": "2025-04-11",
+      "observed": 21101,
+      "seasonal": 20632.0,
+      "model": 20132.75
+    },
+    {
+      "date": "2025-04-12",
+      "observed": 21302,
+      "seasonal": 21222.0,
+      "model": 18689.6
+    },
+    {
+      "date": "2025-04-13",
+      "observed": 21926,
+      "seasonal": 22053.0,
+      "model": 15855.34
+    },
+    {
+      "date": "2025-04-14",
+      "observed": 22234,
+      "seasonal": 22739.33,
+      "model": 16811.78
+    },
+    {
+      "date": "2025-04-15",
+      "observed": 21103,
+      "seasonal": 21645.33,
+      "model": 20990.0
+    },
+    {
+      "date": "2025-04-16",
+      "observed": 19844,
+      "seasonal": 20414.67,
+      "model": 19327.88
+    },
+    {
+      "date": "2025-04-17",
+      "observed": 19517,
+      "seasonal": 20598.33,
+      "model": 19399.18
+    },
+    {
+      "date": "2025-04-18",
+      "observed": 20054,
+      "seasonal": 21143.33,
+      "model": 20702.64
+    },
+    {
+      "date": "2025-04-19",
+      "observed": 21277,
+      "seasonal": 21883.33,
+      "model": 20527.42
+    },
+    {
+      "date": "2025-04-20",
+      "observed": 22736,
+      "seasonal": 22938.0,
+      "model": 16027.54
+    },
+    {
+      "date": "2025-04-21",
+      "observed": 24131,
+      "seasonal": 23751.0,
+      "model": 14380.96
+    },
+    {
+      "date": "2025-04-22",
+      "observed": 23827,
+      "seasonal": 22382.33,
+      "model": 21718.21
+    },
+    {
+      "date": "2025-04-23",
+      "observed": 22700,
+      "seasonal": 21038.67,
+      "model": 20061.59
+    },
+    {
+      "date": "2025-04-24",
+      "observed": 22686,
+      "seasonal": 20909.33,
+      "model": 19893.55
+    },
+    {
+      "date": "2025-04-25",
+      "observed": 22633,
+      "seasonal": 21200.0,
+      "model": 19852.85
+    },
+    {
+      "date": "2025-04-26",
+      "observed": 22676,
+      "seasonal": 21832.0,
+      "model": 20277.38
+    },
+    {
+      "date": "2025-04-27",
+      "observed": 23905,
+      "seasonal": 23086.33,
+      "model": 16800.17
+    },
+    {
+      "date": "2025-04-28",
+      "observed": 24978,
+      "seasonal": 24175.33,
+      "model": 21183.04
+    },
+    {
+      "date": "2025-04-29",
+      "observed": 24313,
+      "seasonal": 23323.33,
+      "model": 20766.05
+    },
+    {
+      "date": "2025-04-30",
+      "observed": 23477,
+      "seasonal": 21960.33,
+      "model": 19970.79
+    },
+    {
+      "date": "2025-05-01",
+      "observed": 24105,
+      "seasonal": 21996.0,
+      "model": 20180.76
+    },
+    {
+      "date": "2025-05-02",
+      "observed": 24509,
+      "seasonal": 22348.33,
+      "model": 20117.46
+    },
+    {
+      "date": "2025-05-03",
+      "observed": 25279,
+      "seasonal": 22651.33,
+      "model": 19869.21
+    },
+    {
+      "date": "2025-05-04",
+      "observed": 26430,
+      "seasonal": 23701.67,
+      "model": 16206.71
+    },
+    {
+      "date": "2025-05-05",
+      "observed": 27734,
+      "seasonal": 24693.67,
+      "model": 19121.69
+    },
+    {
+      "date": "2025-05-06",
+      "observed": 26624,
+      "seasonal": 23467.0,
+      "model": 19856.8
+    },
+    {
+      "date": "2025-05-07",
+      "observed": 25251,
+      "seasonal": 21918.33,
+      "model": 19720.56
+    },
+    {
+      "date": "2025-05-08",
+      "observed": 25599,
+      "seasonal": 22115.33,
+      "model": 19625.08
+    },
+    {
+      "date": "2025-05-09",
+      "observed": 26103,
+      "seasonal": 22323.33,
+      "model": 19655.61
+    },
+    {
+      "date": "2025-05-10",
+      "observed": 26778,
+      "seasonal": 22695.0,
+      "model": 19780.12
+    },
+    {
+      "date": "2025-05-11",
+      "observed": 28265,
+      "seasonal": 23740.67,
+      "model": 16970.03
+    },
+    {
+      "date": "2025-05-12",
+      "observed": 29764,
+      "seasonal": 24756.33,
+      "model": 20160.47
+    },
+    {
+      "date": "2025-05-13",
+      "observed": 28805,
+      "seasonal": 23495.33,
+      "model": 19998.87
+    },
+    {
+      "date": "2025-05-14",
+      "observed": 27456,
+      "seasonal": 22120.33,
+      "model": 19540.77
+    },
+    {
+      "date": "2025-05-15",
+      "observed": 27693,
+      "seasonal": 22295.0,
+      "model": 19631.14
+    },
+    {
+      "date": "2025-05-16",
+      "observed": 28213,
+      "seasonal": 22643.0,
+      "model": 19592.09
+    },
+    {
+      "date": "2025-05-17",
+      "observed": 28715,
+      "seasonal": 23071.33,
+      "model": 19642.05
+    },
+    {
+      "date": "2025-05-18",
+      "observed": 29876,
+      "seasonal": 24073.0,
+      "model": 17297.62
+    },
+    {
+      "date": "2025-05-19",
+      "observed": 31094,
+      "seasonal": 25060.67,
+      "model": 20724.33
+    },
+    {
+      "date": "2025-05-20",
+      "observed": 29744,
+      "seasonal": 23823.33,
+      "model": 20286.54
+    },
+    {
+      "date": "2025-05-21",
+      "observed": 28027,
+      "seasonal": 22268.0,
+      "model": 19719.63
+    },
+    {
+      "date": "2025-05-22",
+      "observed": 28115,
+      "seasonal": 22029.67,
+      "model": 19495.74
+    },
+    {
+      "date": "2025-05-23",
+      "observed": 28247,
+      "seasonal": 21891.0,
+      "model": 19544.47
+    },
+    {
+      "date": "2025-05-24",
+      "observed": 28332,
+      "seasonal": 22169.33,
+      "model": 19628.72
+    },
+    {
+      "date": "2025-05-25",
+      "observed": 28777,
+      "seasonal": 22999.0,
+      "model": 18209.74
+    },
+    {
+      "date": "2025-05-26",
+      "observed": 29274,
+      "seasonal": 23801.33,
+      "model": 20029.16
+    },
+    {
+      "date": "2025-05-27",
+      "observed": 27452,
+      "seasonal": 23161.0,
+      "model": 19859.87
+    },
+    {
+      "date": "2025-05-28",
+      "observed": 26670,
+      "seasonal": 22052.67,
+      "model": 19641.53
+    },
+    {
+      "date": "2025-05-29",
+      "observed": 27071,
+      "seasonal": 22101.33,
+      "model": 19673.94
+    },
+    {
+      "date": "2025-05-30",
+      "observed": 27861,
+      "seasonal": 22383.33,
+      "model": 19792.41
+    },
+    {
+      "date": "2025-05-31",
+      "observed": 29061,
+      "seasonal": 22832.0,
+      "model": 19936.97
+    },
+    {
+      "date": "2025-06-01",
+      "observed": 30634,
+      "seasonal": 23264.67,
+      "model": 19479.13
+    },
+    {
+      "date": "2025-06-02",
+      "observed": 30912,
+      "seasonal": 24099.67,
+      "model": 19527.28
+    },
+    {
+      "date": "2025-06-03",
+      "observed": 29364,
+      "seasonal": 22886.33,
+      "model": 19446.85
+    },
+    {
+      "date": "2025-06-04",
+      "observed": 27714,
+      "seasonal": 21506.33,
+      "model": 18833.59
+    },
+    {
+      "date": "2025-06-05",
+      "observed": 27456,
+      "seasonal": 21581.67,
+      "model": 18717.59
+    },
+    {
+      "date": "2025-06-06",
+      "observed": 27471,
+      "seasonal": 21940.67,
+      "model": 18663.3
+    },
+    {
+      "date": "2025-06-07",
+      "observed": 27627,
+      "seasonal": 22213.33,
+      "model": 18641.32
+    },
+    {
+      "date": "2025-06-08",
+      "observed": 28440,
+      "seasonal": 22940.33,
+      "model": 18491.76
+    },
+    {
+      "date": "2025-06-09",
+      "observed": 29452,
+      "seasonal": 23768.33,
+      "model": 19415.23
+    },
+    {
+      "date": "2025-06-10",
+      "observed": 27926,
+      "seasonal": 22565.33,
+      "model": 19261.49
+    },
+    {
+      "date": "2025-06-11",
+      "observed": 26257,
+      "seasonal": 21167.0,
+      "model": 18532.51
+    },
+    {
+      "date": "2025-06-12",
+      "observed": 26492,
+      "seasonal": 21327.0,
+      "model": 18612.87
+    },
+    {
+      "date": "2025-06-13",
+      "observed": 26812,
+      "seasonal": 21693.0,
+      "model": 18675.12
+    },
+    {
+      "date": "2025-06-14",
+      "observed": 26857,
+      "seasonal": 22022.33,
+      "model": 18791.47
+    },
+    {
+      "date": "2025-06-15",
+      "observed": 27043,
+      "seasonal": 22863.0,
+      "model": 18531.59
+    },
+    {
+      "date": "2025-06-16",
+      "observed": 27675,
+      "seasonal": 23665.0,
+      "model": 19954.85
+    },
+    {
+      "date": "2025-06-17",
+      "observed": 25924,
+      "seasonal": 22296.33,
+      "model": 19213.79
+    },
+    {
+      "date": "2025-06-18",
+      "observed": 24302,
+      "seasonal": 20855.0,
+      "model": 18454.46
+    },
+    {
+      "date": "2025-06-19",
+      "observed": 24205,
+      "seasonal": 20831.67,
+      "model": 18423.02
+    },
+    {
+      "date": "2025-06-20",
+      "observed": 24615,
+      "seasonal": 20944.67,
+      "model": 18383.66
+    },
+    {
+      "date": "2025-06-21",
+      "observed": 24784,
+      "seasonal": 21084.0,
+      "model": 18250.19
+    },
+    {
+      "date": "2025-06-22",
+      "observed": 25587,
+      "seasonal": 21888.33,
+      "model": 18155.64
+    },
+    {
+      "date": "2025-06-23",
+      "observed": 26330,
+      "seasonal": 22847.0,
+      "model": 19708.44
+    },
+    {
+      "date": "2025-06-24",
+      "observed": 24806,
+      "seasonal": 21778.67,
+      "model": 18969.1
+    },
+    {
+      "date": "2025-06-25",
+      "observed": 23173,
+      "seasonal": 20471.33,
+      "model": 18243.28
+    },
+    {
+      "date": "2025-06-26",
+      "observed": 23274,
+      "seasonal": 20909.0,
+      "model": 18150.55
+    },
+    {
+      "date": "2025-06-27",
+      "observed": 24071,
+      "seasonal": 21089.67,
+      "model": 18148.95
+    },
+    {
+      "date": "2025-06-28",
+      "observed": 24218,
+      "seasonal": 21391.67,
+      "model": 18146.22
+    },
+    {
+      "date": "2025-06-29",
+      "observed": 25080,
+      "seasonal": 22187.33,
+      "model": 18150.09
+    },
+    {
+      "date": "2025-06-30",
+      "observed": 26115,
+      "seasonal": 23010.67,
+      "model": 16040.65
+    },
+    {
+      "date": "2025-07-01",
+      "observed": 24704,
+      "seasonal": 21509.0,
+      "model": 17037.51
+    },
+    {
+      "date": "2025-07-02",
+      "observed": 22363,
+      "seasonal": 20221.33,
+      "model": 16281.93
+    },
+    {
+      "date": "2025-07-03",
+      "observed": 22325,
+      "seasonal": 20158.0,
+      "model": 16287.44
+    },
+    {
+      "date": "2025-07-04",
+      "observed": 22496,
+      "seasonal": 20138.0,
+      "model": 16230.72
+    },
+    {
+      "date": "2025-07-05",
+      "observed": 22693,
+      "seasonal": 20352.67,
+      "model": 16243.36
+    },
+    {
+      "date": "2025-07-06",
+      "observed": 23811,
+      "seasonal": 21249.33,
+      "model": 16221.18
+    },
+    {
+      "date": "2025-07-07",
+      "observed": 24889,
+      "seasonal": 21989.33,
+      "model": 14446.07
+    },
+    {
+      "date": "2025-07-08",
+      "observed": 23638,
+      "seasonal": 20638.67,
+      "model": 16782.33
+    },
+    {
+      "date": "2025-07-09",
+      "observed": 22108,
+      "seasonal": 19222.33,
+      "model": 16019.7
+    },
+    {
+      "date": "2025-07-10",
+      "observed": 22247,
+      "seasonal": 18986.67,
+      "model": 16010.6
+    },
+    {
+      "date": "2025-07-11",
+      "observed": 22049,
+      "seasonal": 18834.33,
+      "model": 16041.06
+    },
+    {
+      "date": "2025-07-12",
+      "observed": 21988,
+      "seasonal": 18899.33,
+      "model": 16074.75
+    },
+    {
+      "date": "2025-07-13",
+      "observed": 22764,
+      "seasonal": 19635.33,
+      "model": 15884.36
+    },
+    {
+      "date": "2025-07-14",
+      "observed": 23891,
+      "seasonal": 20383.0,
+      "model": 17114.09
+    },
+    {
+      "date": "2025-07-15",
+      "observed": 22570,
+      "seasonal": 19322.0,
+      "model": 16423.68
+    },
+    {
+      "date": "2025-07-16",
+      "observed": 21269,
+      "seasonal": 17910.67,
+      "model": 15700.73
+    },
+    {
+      "date": "2025-07-17",
+      "observed": 21294,
+      "seasonal": 17747.0,
+      "model": 15758.34
+    },
+    {
+      "date": "2025-07-18",
+      "observed": 21305,
+      "seasonal": 17586.33,
+      "model": 15662.5
+    },
+    {
+      "date": "2025-07-19",
+      "observed": 21167,
+      "seasonal": 17611.33,
+      "model": 15671.83
+    },
+    {
+      "date": "2025-07-20",
+      "observed": 21771,
+      "seasonal": 18152.0,
+      "model": 16121.51
+    },
+    {
+      "date": "2025-07-21",
+      "observed": 22502,
+      "seasonal": 18874.0,
+      "model": 16884.31
+    },
+    {
+      "date": "2025-07-22",
+      "observed": 21007,
+      "seasonal": 17673.0,
+      "model": 16201.95
+    },
+    {
+      "date": "2025-07-23",
+      "observed": 19335,
+      "seasonal": 16320.0,
+      "model": 15421.0
+    },
+    {
+      "date": "2025-07-24",
+      "observed": 19049,
+      "seasonal": 16381.67,
+      "model": 15423.46
+    },
+    {
+      "date": "2025-07-25",
+      "observed": 18799,
+      "seasonal": 16679.33,
+      "model": 15416.1
+    },
+    {
+      "date": "2025-07-26",
+      "observed": 18262,
+      "seasonal": 16962.67,
+      "model": 15571.64
+    },
+    {
+      "date": "2025-07-27",
+      "observed": 18967,
+      "seasonal": 18263.0,
+      "model": 15624.3
+    },
+    {
+      "date": "2025-07-28",
+      "observed": 20498,
+      "seasonal": 19281.0,
+      "model": 16924.39
+    },
+    {
+      "date": "2025-07-29",
+      "observed": 19403,
+      "seasonal": 18343.33,
+      "model": 16187.67
+    },
+    {
+      "date": "2025-07-30",
+      "observed": 18348,
+      "seasonal": 17098.67,
+      "model": 15613.07
+    },
+    {
+      "date": "2025-07-31",
+      "observed": 18825,
+      "seasonal": 17225.0,
+      "model": 15608.06
+    },
+    {
+      "date": "2025-08-01",
+      "observed": 19010,
+      "seasonal": 17141.0,
+      "model": 14827.11
+    },
+    {
+      "date": "2025-08-02",
+      "observed": 18515,
+      "seasonal": 17400.0,
+      "model": 15174.74
+    },
+    {
+      "date": "2025-08-03",
+      "observed": 19410,
+      "seasonal": 18264.0,
+      "model": 15683.0
+    },
+    {
+      "date": "2025-08-04",
+      "observed": 20366,
+      "seasonal": 19121.0,
+      "model": 16299.95
+    },
+    {
+      "date": "2025-08-05",
+      "observed": 19282,
+      "seasonal": 18157.67,
+      "model": 15660.4
+    },
+    {
+      "date": "2025-08-06",
+      "observed": 17912,
+      "seasonal": 16926.67,
+      "model": 14972.97
+    },
+    {
+      "date": "2025-08-07",
+      "observed": 18135,
+      "seasonal": 17023.0,
+      "model": 15007.98
+    },
+    {
+      "date": "2025-08-08",
+      "observed": 18420,
+      "seasonal": 17201.33,
+      "model": 15147.11
+    },
+    {
+      "date": "2025-08-09",
+      "observed": 18803,
+      "seasonal": 17540.33,
+      "model": 15250.38
+    },
+    {
+      "date": "2025-08-10",
+      "observed": 19785,
+      "seasonal": 18536.0,
+      "model": 15726.12
+    },
+    {
+      "date": "2025-08-11",
+      "observed": 21089,
+      "seasonal": 19528.33,
+      "model": 16418.39
+    },
+    {
+      "date": "2025-08-12",
+      "observed": 20221,
+      "seasonal": 18687.0,
+      "model": 15760.58
+    },
+    {
+      "date": "2025-08-13",
+      "observed": 19097,
+      "seasonal": 17593.67,
+      "model": 15126.12
+    },
+    {
+      "date": "2025-08-14",
+      "observed": 19349,
+      "seasonal": 17852.67,
+      "model": 14951.11
+    },
+    {
+      "date": "2025-08-15",
+      "observed": 19734,
+      "seasonal": 18158.67,
+      "model": 14996.59
+    },
+    {
+      "date": "2025-08-16",
+      "observed": 19995,
+      "seasonal": 18538.67,
+      "model": 15466.26
+    },
+    {
+      "date": "2025-08-17",
+      "observed": 21092,
+      "seasonal": 19452.67,
+      "model": 15959.42
+    },
+    {
+      "date": "2025-08-18",
+      "observed": 22261,
+      "seasonal": 20336.67,
+      "model": 16716.21
+    },
+    {
+      "date": "2025-08-19",
+      "observed": 20996,
+      "seasonal": 19156.67,
+      "model": 15968.69
+    },
+    {
+      "date": "2025-08-20",
+      "observed": 19624,
+      "seasonal": 17827.0,
+      "model": 15205.46
+    },
+    {
+      "date": "2025-08-21",
+      "observed": 19642,
+      "seasonal": 17601.0,
+      "model": 15152.49
+    },
+    {
+      "date": "2025-08-22",
+      "observed": 19568,
+      "seasonal": 17447.0,
+      "model": 15107.02
+    },
+    {
+      "date": "2025-08-23",
+      "observed": 19471,
+      "seasonal": 17455.33,
+      "model": 15174.69
+    },
+    {
+      "date": "2025-08-24",
+      "observed": 20155,
+      "seasonal": 18374.0,
+      "model": 15700.33
+    },
+    {
+      "date": "2025-08-25",
+      "observed": 21030,
+      "seasonal": 19332.33,
+      "model": 15527.34
+    },
+    {
+      "date": "2025-08-26",
+      "observed": 19834,
+      "seasonal": 18483.33,
+      "model": 15715.39
+    },
+    {
+      "date": "2025-08-27",
+      "observed": 18505,
+      "seasonal": 17810.0,
+      "model": 15149.6
+    },
+    {
+      "date": "2025-08-28",
+      "observed": 19235,
+      "seasonal": 18088.0,
+      "model": 15274.93
+    },
+    {
+      "date": "2025-08-29",
+      "observed": 19533,
+      "seasonal": 18257.33,
+      "model": 15247.1
+    },
+    {
+      "date": "2025-08-30",
+      "observed": 19736,
+      "seasonal": 18144.67,
+      "model": 15149.33
+    },
+    {
+      "date": "2025-08-31",
+      "observed": 20692,
+      "seasonal": 18706.0,
+      "model": 15514.14
+    },
+    {
+      "date": "2025-09-01",
+      "observed": 21613,
+      "seasonal": 19188.67,
+      "model": 16786.55
+    },
+    {
+      "date": "2025-09-02",
+      "observed": 19800,
+      "seasonal": 18149.33,
+      "model": 15878.74
+    },
+    {
+      "date": "2025-09-03",
+      "observed": 18503,
+      "seasonal": 16866.33,
+      "model": 14942.11
+    },
+    {
+      "date": "2025-09-04",
+      "observed": 18630,
+      "seasonal": 17182.33,
+      "model": 15020.37
+    },
+    {
+      "date": "2025-09-05",
+      "observed": 18765,
+      "seasonal": 17681.33,
+      "model": 15123.27
+    },
+    {
+      "date": "2025-09-06",
+      "observed": 18945,
+      "seasonal": 17988.67,
+      "model": 15185.49
+    },
+    {
+      "date": "2025-09-07",
+      "observed": 19882,
+      "seasonal": 18705.67,
+      "model": 15446.72
+    },
+    {
+      "date": "2025-09-08",
+      "observed": 21044,
+      "seasonal": 19499.67,
+      "model": 16143.86
+    },
+    {
+      "date": "2025-09-09",
+      "observed": 19983,
+      "seasonal": 18391.33,
+      "model": 15950.91
+    },
+    {
+      "date": "2025-09-10",
+      "observed": 18721,
+      "seasonal": 17039.33,
+      "model": 15054.61
+    },
+    {
+      "date": "2025-09-11",
+      "observed": 18799,
+      "seasonal": 16992.67,
+      "model": 14984.15
+    },
+    {
+      "date": "2025-09-12",
+      "observed": 18972,
+      "seasonal": 17095.0,
+      "model": 14800.99
+    },
+    {
+      "date": "2025-09-13",
+      "observed": 19141,
+      "seasonal": 17274.67,
+      "model": 14882.89
+    },
+    {
+      "date": "2025-09-14",
+      "observed": 19990,
+      "seasonal": 18093.33,
+      "model": 15404.09
+    },
+    {
+      "date": "2025-09-15",
+      "observed": 20939,
+      "seasonal": 18939.33,
+      "model": 15048.17
+    },
+    {
+      "date": "2025-09-16",
+      "observed": 19701,
+      "seasonal": 17907.33,
+      "model": 15649.43
+    },
+    {
+      "date": "2025-09-17",
+      "observed": 18310,
+      "seasonal": 16812.33,
+      "model": 14880.32
+    },
+    {
+      "date": "2025-09-18",
+      "observed": 18360,
+      "seasonal": 16866.67,
+      "model": 14928.5
+    },
+    {
+      "date": "2025-09-19",
+      "observed": 18388,
+      "seasonal": 17037.0,
+      "model": 14939.91
+    },
+    {
+      "date": "2025-09-20",
+      "observed": 18373,
+      "seasonal": 17232.33,
+      "model": 15065.27
+    },
+    {
+      "date": "2025-09-21",
+      "observed": 19399,
+      "seasonal": 17941.0,
+      "model": 15321.76
+    },
+    {
+      "date": "2025-09-22",
+      "observed": 20213,
+      "seasonal": 18590.33,
+      "model": 15117.18
+    },
+    {
+      "date": "2025-09-23",
+      "observed": 18754,
+      "seasonal": 17681.33,
+      "model": 15499.14
+    },
+    {
+      "date": "2025-09-24",
+      "observed": 17430,
+      "seasonal": 16502.33,
+      "model": 14900.53
+    },
+    {
+      "date": "2025-09-25",
+      "observed": 17358,
+      "seasonal": 16506.67,
+      "model": 14939.29
+    },
+    {
+      "date": "2025-09-26",
+      "observed": 17471,
+      "seasonal": 17051.33,
+      "model": 15065.31
+    },
+    {
+      "date": "2025-09-27",
+      "observed": 18471,
+      "seasonal": 17393.67,
+      "model": 15407.57
+    },
+    {
+      "date": "2025-09-28",
+      "observed": 19560,
+      "seasonal": 18182.67,
+      "model": 15936.89
+    },
+    {
+      "date": "2025-09-29",
+      "observed": 20565,
+      "seasonal": 18860.67,
+      "model": 15586.57
+    },
+    {
+      "date": "2025-09-30",
+      "observed": 19720,
+      "seasonal": 17982.33,
+      "model": 16018.23
+    },
+    {
+      "date": "2025-10-01",
+      "observed": 18447,
+      "seasonal": 16439.0,
+      "model": 16191.8
+    },
+    {
+      "date": "2025-10-02",
+      "observed": 17767,
+      "seasonal": 16395.33,
+      "model": 16129.09
+    },
+    {
+      "date": "2025-10-03",
+      "observed": 17637,
+      "seasonal": 16469.67,
+      "model": 16139.19
+    },
+    {
+      "date": "2025-10-04",
+      "observed": 17675,
+      "seasonal": 16447.33,
+      "model": 16047.0
+    },
+    {
+      "date": "2025-10-05",
+      "observed": 18506,
+      "seasonal": 16955.0,
+      "model": 16520.06
+    },
+    {
+      "date": "2025-10-06",
+      "observed": 19462,
+      "seasonal": 17741.33,
+      "model": 16110.45
+    },
+    {
+      "date": "2025-10-07",
+      "observed": 18407,
+      "seasonal": 16761.33,
+      "model": 16477.16
+    },
+    {
+      "date": "2025-10-08",
+      "observed": 17291,
+      "seasonal": 15542.0,
+      "model": 15625.88
+    },
+    {
+      "date": "2025-10-09",
+      "observed": 17639,
+      "seasonal": 15882.33,
+      "model": 15749.7
+    },
+    {
+      "date": "2025-10-10",
+      "observed": 17979,
+      "seasonal": 16265.67,
+      "model": 15742.75
+    },
+    {
+      "date": "2025-10-11",
+      "observed": 18128,
+      "seasonal": 16626.0,
+      "model": 15948.41
+    },
+    {
+      "date": "2025-10-12",
+      "observed": 19117,
+      "seasonal": 17607.67,
+      "model": 16496.88
+    },
+    {
+      "date": "2025-10-13",
+      "observed": 20269,
+      "seasonal": 18525.67,
+      "model": 17677.98
+    },
+    {
+      "date": "2025-10-14",
+      "observed": 19316,
+      "seasonal": 17599.0,
+      "model": 16799.34
+    },
+    {
+      "date": "2025-10-15",
+      "observed": 17815,
+      "seasonal": 16390.33,
+      "model": 15964.99
+    },
+    {
+      "date": "2025-10-16",
+      "observed": 17831,
+      "seasonal": 16429.67,
+      "model": 15960.71
+    },
+    {
+      "date": "2025-10-17",
+      "observed": 17685,
+      "seasonal": 16508.67,
+      "model": 15980.6
+    },
+    {
+      "date": "2025-10-18",
+      "observed": 17623,
+      "seasonal": 16706.0,
+      "model": 16004.88
+    },
+    {
+      "date": "2025-10-19",
+      "observed": 18199,
+      "seasonal": 17530.33,
+      "model": 16695.41
+    },
+    {
+      "date": "2025-10-20",
+      "observed": 19197,
+      "seasonal": 18349.67,
+      "model": 17490.06
+    },
+    {
+      "date": "2025-10-21",
+      "observed": 18168,
+      "seasonal": 17286.33,
+      "model": 16598.34
+    },
+    {
+      "date": "2025-10-22",
+      "observed": 17215,
+      "seasonal": 15910.67,
+      "model": 15792.72
+    },
+    {
+      "date": "2025-10-23",
+      "observed": 17468,
+      "seasonal": 15682.33,
+      "model": 15700.63
+    },
+    {
+      "date": "2025-10-24",
+      "observed": 17539,
+      "seasonal": 15709.33,
+      "model": 15650.62
+    },
+    {
+      "date": "2025-10-25",
+      "observed": 17654,
+      "seasonal": 15790.0,
+      "model": 15632.17
+    },
+    {
+      "date": "2025-10-26",
+      "observed": 18275,
+      "seasonal": 16300.67,
+      "model": 16153.84
+    },
+    {
+      "date": "2025-10-27",
+      "observed": 19129,
+      "seasonal": 17339.0,
+      "model": 16355.04
+    },
+    {
+      "date": "2025-10-28",
+      "observed": 18730,
+      "seasonal": 16551.33,
+      "model": 15972.9
+    },
+    {
+      "date": "2025-10-29",
+      "observed": 17690,
+      "seasonal": 15372.33,
+      "model": 15321.64
+    },
+    {
+      "date": "2025-10-30",
+      "observed": 17926,
+      "seasonal": 15461.33,
+      "model": 15201.17
+    },
+    {
+      "date": "2025-10-31",
+      "observed": 18263,
+      "seasonal": 15893.33,
+      "model": 15619.41
+    },
+    {
+      "date": "2025-11-01",
+      "observed": 18526,
+      "seasonal": 15983.67,
+      "model": 17376.33
+    },
+    {
+      "date": "2025-11-02",
+      "observed": 18684,
+      "seasonal": 16868.67,
+      "model": 18113.19
+    },
+    {
+      "date": "2025-11-03",
+      "observed": 19440,
+      "seasonal": 17869.0,
+      "model": 19526.41
+    },
+    {
+      "date": "2025-11-04",
+      "observed": 18394,
+      "seasonal": 17075.0,
+      "model": 18318.64
+    },
+    {
+      "date": "2025-11-05",
+      "observed": 17151,
+      "seasonal": 15999.0,
+      "model": 17233.87
+    },
+    {
+      "date": "2025-11-06",
+      "observed": 16964,
+      "seasonal": 16032.33,
+      "model": 17301.98
+    },
+    {
+      "date": "2025-11-07",
+      "observed": 16942,
+      "seasonal": 15894.67,
+      "model": 16834.59
+    },
+    {
+      "date": "2025-11-08",
+      "observed": 17310,
+      "seasonal": 15771.0,
+      "model": 16916.07
+    },
+    {
+      "date": "2025-11-09",
+      "observed": 18280,
+      "seasonal": 16523.0,
+      "model": 17620.27
+    },
+    {
+      "date": "2025-11-10",
+      "observed": 19375,
+      "seasonal": 17140.67,
+      "model": 18754.72
+    },
+    {
+      "date": "2025-11-11",
+      "observed": 18459,
+      "seasonal": 16288.0,
+      "model": 17528.76
+    },
+    {
+      "date": "2025-11-12",
+      "observed": 17414,
+      "seasonal": 15405.67,
+      "model": 16600.8
+    },
+    {
+      "date": "2025-11-13",
+      "observed": 17372,
+      "seasonal": 15550.33,
+      "model": 16637.81
+    },
+    {
+      "date": "2025-11-14",
+      "observed": 17430,
+      "seasonal": 15528.0,
+      "model": 16653.46
+    },
+    {
+      "date": "2025-11-15",
+      "observed": 17316,
+      "seasonal": 15631.33,
+      "model": 16971.77
+    },
+    {
+      "date": "2025-11-16",
+      "observed": 17547,
+      "seasonal": 16266.33,
+      "model": 17597.14
+    },
+    {
+      "date": "2025-11-17",
+      "observed": 17994,
+      "seasonal": 16897.33,
+      "model": 18338.19
+    },
+    {
+      "date": "2025-11-18",
+      "observed": 16854,
+      "seasonal": 15928.67,
+      "model": 17413.57
+    },
+    {
+      "date": "2025-11-19",
+      "observed": 15536,
+      "seasonal": 14828.0,
+      "model": 16289.24
+    },
+    {
+      "date": "2025-11-20",
+      "observed": 15571,
+      "seasonal": 14867.33,
+      "model": 15865.84
+    },
+    {
+      "date": "2025-11-21",
+      "observed": 16182,
+      "seasonal": 14821.67,
+      "model": 15972.13
+    },
+    {
+      "date": "2025-11-22",
+      "observed": 16598,
+      "seasonal": 14925.33,
+      "model": 16365.24
+    },
+    {
+      "date": "2025-11-23",
+      "observed": 17497,
+      "seasonal": 15869.33,
+      "model": 16882.29
+    },
+    {
+      "date": "2025-11-24",
+      "observed": 18247,
+      "seasonal": 16680.33,
+      "model": 17680.39
+    },
+    {
+      "date": "2025-11-25",
+      "observed": 17126,
+      "seasonal": 15972.33,
+      "model": 17163.98
+    },
+    {
+      "date": "2025-11-26",
+      "observed": 16153,
+      "seasonal": 15387.33,
+      "model": 16474.02
+    },
+    {
+      "date": "2025-11-27",
+      "observed": 17044,
+      "seasonal": 15520.67,
+      "model": 16569.33
+    },
+    {
+      "date": "2025-11-28",
+      "observed": 17265,
+      "seasonal": 15425.0,
+      "model": 16359.58
+    },
+    {
+      "date": "2025-11-29",
+      "observed": 17506,
+      "seasonal": 15600.0,
+      "model": 16530.88
+    },
+    {
+      "date": "2025-11-30",
+      "observed": 18647,
+      "seasonal": 16246.0,
+      "model": 17295.64
+    },
+    {
+      "date": "2025-12-01",
+      "observed": 19507,
+      "seasonal": 16569.67,
+      "model": 19181.86
+    },
+    {
+      "date": "2025-12-02",
+      "observed": 17774,
+      "seasonal": 15714.0,
+      "model": 18058.83
+    },
+    {
+      "date": "2025-12-03",
+      "observed": 16492,
+      "seasonal": 14744.33,
+      "model": 16877.24
+    },
+    {
+      "date": "2025-12-04",
+      "observed": 16264,
+      "seasonal": 14807.0,
+      "model": 16917.08
+    },
+    {
+      "date": "2025-12-05",
+      "observed": 15984,
+      "seasonal": 14887.67,
+      "model": 16997.84
+    },
+    {
+      "date": "2025-12-06",
+      "observed": 16044,
+      "seasonal": 15131.33,
+      "model": 17240.8
+    },
+    {
+      "date": "2025-12-07",
+      "observed": 16845,
+      "seasonal": 15854.33,
+      "model": 18137.98
+    },
+    {
+      "date": "2025-12-08",
+      "observed": 17685,
+      "seasonal": 16480.0,
+      "model": 19159.67
+    },
+    {
+      "date": "2025-12-09",
+      "observed": 17065,
+      "seasonal": 15484.67,
+      "model": 17975.62
+    },
+    {
+      "date": "2025-12-10",
+      "observed": 16212,
+      "seasonal": 14492.0,
+      "model": 16600.6
+    },
+    {
+      "date": "2025-12-11",
+      "observed": 16031,
+      "seasonal": 14396.67,
+      "model": 16256.59
+    },
+    {
+      "date": "2025-12-12",
+      "observed": 15782,
+      "seasonal": 14260.67,
+      "model": 16277.05
+    },
+    {
+      "date": "2025-12-13",
+      "observed": 15683,
+      "seasonal": 14167.33,
+      "model": 16078.63
+    },
+    {
+      "date": "2025-12-14",
+      "observed": 16122,
+      "seasonal": 14615.67,
+      "model": 16778.09
+    },
+    {
+      "date": "2025-12-15",
+      "observed": 16555,
+      "seasonal": 14912.67,
+      "model": 17820.05
+    },
+    {
+      "date": "2025-12-16",
+      "observed": 15528,
+      "seasonal": 13753.33,
+      "model": 16479.68
+    },
+    {
+      "date": "2025-12-17",
+      "observed": 14521,
+      "seasonal": 12572.0,
+      "model": 15060.55
+    },
+    {
+      "date": "2025-12-18",
+      "observed": 14111,
+      "seasonal": 12153.67,
+      "model": 14790.14
+    },
+    {
+      "date": "2025-12-19",
+      "observed": 13531,
+      "seasonal": 11837.33,
+      "model": 14601.17
+    },
+    {
+      "date": "2025-12-20",
+      "observed": 12668,
+      "seasonal": 11717.67,
+      "model": 14238.95
+    },
+    {
+      "date": "2025-12-21",
+      "observed": 12416,
+      "seasonal": 12370.33,
+      "model": 14473.31
+    },
+    {
+      "date": "2025-12-22",
+      "observed": 12915,
+      "seasonal": 12819.67,
+      "model": 15222.03
+    },
+    {
+      "date": "2025-12-23",
+      "observed": 12441,
+      "seasonal": 12258.67,
+      "model": 14726.4
+    },
+    {
+      "date": "2025-12-24",
+      "observed": 12211,
+      "seasonal": 11798.0,
+      "model": 14021.35
+    },
+    {
+      "date": "2025-12-25",
+      "observed": 12862,
+      "seasonal": 11866.0,
+      "model": 13813.74
+    },
+    {
+      "date": "2025-12-26",
+      "observed": 13179,
+      "seasonal": 11796.0,
+      "model": 13988.09
+    },
+    {
+      "date": "2025-12-27",
+      "observed": 12513,
+      "seasonal": 12240.33,
+      "model": 14370.16
+    },
+    {
+      "date": "2025-12-28",
+      "observed": 12837,
+      "seasonal": 13065.67,
+      "model": 14260.1
+    },
+    {
+      "date": "2025-12-29",
+      "observed": 13188,
+      "seasonal": 13702.0,
+      "model": 15069.83
+    },
+    {
+      "date": "2025-12-30",
+      "observed": 12811,
+      "seasonal": 13310.33,
+      "model": 15049.86
+    },
+    {
+      "date": "2025-12-31",
+      "observed": 12580,
+      "seasonal": 12807.0,
+      "model": 15240.09
+    }
+  ]
+}

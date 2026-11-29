@@ -31,6 +31,8 @@ Primeira versão, novembro de 2026. **Não há previsão operacional validada.**
 
 ## Antes de reconsiderar previsões públicas de internações
 
+Um experimento de aprendizado de máquina nas 439 regiões avaliou os totais respiratórios de cinco dias de todas as emissões de 2025, usando calendário e histórico do SIH com seis meses de maturação simulada. O erro absoluto médio foi de 11,98 internações por região e emissão, ante 9,22 da referência sazonal. A cobertura observada do intervalo nominal de 80% foi de 78,42%. O teste usa dados clínicos consolidados e aproxima sua disponibilidade na época. [Protocolo e resultados](modelo-internacoes-ml.md)
+
 1. Congelar e documentar versões de fontes, regionalizações e denominadores populacionais compatíveis com cada ano. O snapshot atual não reconstrói municípios antigos automaticamente.
 2. Processar SIH, conciliar revisões e comparar totais por ano de internação com TabNet. Auditar códigos e idades ausentes.
 3. Preparar exposição populacional e meteorologia, verificar picos conhecidos em 2019 e resolver a distinção PM2,5 total versus fumaça.

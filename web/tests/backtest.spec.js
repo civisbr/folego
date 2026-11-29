@@ -287,3 +287,47 @@ for (const sourcePath of [
     else await expect(link).toHaveCount(0);
   });
 }
+
+test("national hospital admissions chart can be explored by month and keyboard", async ({
+  page,
+}) => {
+  const report = await (
+    await page.request.get("/data/admissions-history.json")
+  ).json();
+  await page.goto("/#avaliacao");
+  const chart = page.getByRole("region", {
+    name: "Série histórica de internações",
+  });
+  await expect(chart.locator("polyline")).toHaveCount(3);
+  await expect(chart).toContainText("9,22 internações");
+  await chart.getByLabel("Período exibido").selectOption("11");
+  const date = chart.getByRole("slider", { name: "Data de emissão" });
+  await date.press("End");
+  await expect(date).toHaveAttribute(
+    "aria-valuetext",
+    "31 de dezembro de 2025",
+  );
+  await expect(chart.locator("#admissions-reading")).toContainText(
+    "4 de janeiro de 2026",
+  );
+  await expect(chart.locator("dd").first()).toHaveText(
+    report.series.at(-1).observed.toLocaleString("pt-BR"),
+  );
+});
+
+test("hospital admissions chart rejects nonhistorical data independently", async ({
+  page,
+}) => {
+  const report = await (
+    await page.request.get("/data/admissions-history.json")
+  ).json();
+  report.series[0].date = "2027-01-01";
+  await page.route("**/data/admissions-history.json", (route) =>
+    route.fulfill({ json: report }),
+  );
+  await page.goto("/#avaliacao");
+  await expect(page.locator("#admissions-history")).toContainText(
+    "Não foi possível",
+  );
+  await expect(page.locator("#backtest-scope")).toContainText("413 regiões");
+});
