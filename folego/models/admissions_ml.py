@@ -180,8 +180,10 @@ def build_admissions_ml_features(daily: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def predict_admissions_ml(features: pl.DataFrame) -> tuple[pl.DataFrame, pl.DataFrame, dict]:
-    """Train once and return scoring rows for calibration and the untouched holdout."""
+def predict_admissions_ml(
+    features: pl.DataFrame, *, issuance: pl.DataFrame | None = None
+) -> tuple[pl.DataFrame, pl.DataFrame, dict]:
+    """Fit the fixed protocol and predict its holdout or a separate future issuance."""
     partitions = {}
     metadata_partitions = {}
     region_count = features[REGION].n_unique()
@@ -211,6 +213,11 @@ def predict_admissions_ml(features: pl.DataFrame) -> tuple[pl.DataFrame, pl.Data
         }
 
     train = partitions["training"]
+    prediction_frames = [partitions["calibration"]]
+    if issuance is None:
+        prediction_frames.append(partitions["test"])
+    else:
+        prediction_frames.append(issuance)
     thresholds = train.group_by(REGION).agg(
         pl.col(TARGET).quantile(0.9, interpolation="linear").alias("peak_threshold")
     )
@@ -219,11 +226,15 @@ def predict_admissions_ml(features: pl.DataFrame) -> tuple[pl.DataFrame, pl.Data
     # Bound native threads so large national runs don't oversubscribe the host.
     with threadpool_limits(limits=4, user_api="openmp"):
         model.fit(train.select(MODEL_FEATURES).to_numpy(), train[TARGET].to_numpy())
-        for name in ("calibration", "test"):
-            frame = partitions[name]
+        for frame in prediction_frames:
             predicted = model.predict(frame.select(MODEL_FEATURES).to_numpy())
             predictions.append(
-                frame.select(REGION, ISSUE, TARGET, BASELINE)
+                frame.select(
+                    REGION,
+                    ISSUE,
+                    pl.col(TARGET) if TARGET in frame.columns else pl.lit(None).alias(TARGET),
+                    BASELINE,
+                )
                 .with_columns(pl.Series("ml_prediction", predicted))
                 .join(thresholds, on=REGION, how="left", maintain_order="left")
             )

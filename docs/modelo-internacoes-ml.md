@@ -111,3 +111,56 @@ A página Avaliação oferece o recorte fixo de 2025. Cada ponto soma os totais 
 ```sh
 uv run folego admissions-ml-backtest --public-history web/public/data/admissions-history.json
 ```
+
+### Piloto prospectivo privado
+
+O piloto emite as estimativas dos dois métodos para a data local da execução e os quatro dias seguintes. O ajuste e a calibração usam cópias congeladas dos insumos da primeira execução. Cada emissão registra a hora, a versão disponível do mart SIH, o corte nominal, o corte efetivo, a projeção por região e a faixa nominal de 80%. Quando o último mês certificado antecede o corte nominal, a emissão usa o último dia certificado e registra a diferença em dias. Essa defasagem deve constar na análise de desempenho.
+
+Em um checkout com o mart SIH e o calendário disponíveis, executar a partir da raiz do projeto.
+
+```sh
+uv run --frozen python -m folego.evaluate.admissions_pilot
+```
+
+Os resultados ficam em `data/marts/admissions-pilot/issues/`, com uma emissão por data. Os insumos são arquivados por hash em `data/marts/admissions-pilot/inputs/`. Uma repetição no mesmo dia preserva a primeira emissão. Se o computador estiver desligado, as emissões perdidas ficam ausentes. O comando usa a data efetiva da execução.
+
+O piloto registra a versão que chegou ao mart local. A atualização do mart segue o fluxo de ingestão do SIH e deve ser registrada. Para a primeira avaliação, cruzar as janelas emitidas com as contagens observadas após a maturação, comparar as duas estimativas nas mesmas regiões e datas e relatar MAE, detecção de picos, cobertura e largura dos intervalos. As metas de aprovação e o período de avaliação devem ser fixados antes de consultar os resultados.
+
+#### Critérios do piloto registrados em 29/11/2026
+
+A avaliação principal cobre as 365 datas de emissão entre 29/11/2026 e 28/11/2027. As metas foram definidas após a primeira emissão e antes de haver desfechos maduros para qualquer emissão do piloto.
+
+- Pelo menos 90% das datas programadas devem ter uma emissão completa para as 439 regiões, com o histórico certificado alcançando o corte nominal. As emissões com histórico mais antigo entram na análise descritiva separada e nas métricas do conjunto completo.
+- O modelo de árvores deve reduzir o erro absoluto médio em pelo menos 5% em comparação com a referência sazonal, nos mesmos pares de região e emissão com histórico no corte nominal.
+- A faixa nominal de 80% do modelo deve conter entre 75% e 85% dos totais observados nesses pares. O relatório apresenta também a largura das faixas e o desempenho por região.
+- A sensibilidade e a precisão para picos devem alcançar pelo menos as da referência sazonal, usando o percentil 90 regional congelado no ajuste original. Uma métrica de pico indefinida impede a aprovação automática.
+
+O relatório pode apresentar resultados parciais à medida que os dados amadurecem. A decisão principal aguarda a certificação da janela de cinco dias da última emissão programada, que termina em 02/12/2027. Os critérios servem para avaliar o piloto. Qualquer publicação operacional exige a revisão científica e os demais critérios de validação do projeto. [Critérios de publicação](validation.md)
+
+Neste computador, a conferência roda diariamente após a emissão e grava `data/marts/admissions-pilot/evaluation.json`. Para executar manualmente com o SIH certificado disponível no checkout:
+
+```sh
+uv run --frozen python -m folego.evaluate.admissions_pilot_scoring
+```
+
+#### Atualização semanal e acompanhamento das emissões
+
+Neste computador, a atualização privada do SIH está agendada para as segundas-feiras às 2h, no horário de Brasília. A rotina começa na primeira competência após a última incorporada ao mart, verifica as 27 UFs e para na primeira lacuna. Se houver avanço, reconstrói o mart fora do caminho ativo, confere o novo período certificado e as regiões do piloto, e ativa juntos o Parquet e seu manifesto. A cópia anterior fica disponível no armazenamento local. O ajuste e a calibração do piloto continuam usando os insumos congelados.
+
+Depois que a rotina ativar a primeira versão nova, use o comando abaixo para atualizar o mart utilizado pelo piloto. Para reconstruções manuais com `folego outcomes`, indique outro destino com `--output` e preserve o par ativo.
+
+```sh
+uv run --frozen --extra sih python -m folego.evaluate.admissions_pilot_refresh
+```
+
+O último resultado da atualização fica em `data/marts/admissions-pilot/sih-refresh.json`. A seção `attendance` de `evaluation.json` conta dias encerrados sem emissão e dias encerrados com histórico anterior ao corte nominal. O relatório também indica a defasagem da emissão de hoje e quantos dias adicionais podem ficar abaixo do corte ou sem emissão antes que a meta de 90% se torne inalcançável. Esses indicadores de execução estão disponíveis antes que os desfechos amadureçam.
+
+#### Execução no GitHub Actions
+
+A execução regular roda no workflow `admissions-pilot.yml` em `main`. A emissão e a conferência rodam juntas às 6h07, e a busca de novas competências do SIH roda às segundas-feiras às 2h11, no horário de Brasília. Os horários do GitHub Actions são previstos e o início pode atrasar. O agendamento local foi desativado. O computador pode continuar sendo usado para estudos separados.
+
+O bucket R2 privado `folego-admissions-pilot` guarda o histórico de emissões, o mart certificado com o manifesto e as versões congeladas. As partições do SIH usadas para reconstruir o mart são guardadas em arquivos criptografados por lado cliente. Cada execução restaura o estado por SHA-256 em um runner novo. A atualização do índice é a última escrita da execução. O backup original é mantido no prefixo `backups/`, e o workflow trabalha no prefixo `pilot-v1/`.
+
+O ambiente GitHub `admissions-pilot` aceita a branch `main`. Ele fornece `FOLEGO_R2_ACCOUNT`, `FOLEGO_R2_API_TOKEN` e `FOLEGO_R2_CACHE_PASSPHRASE`. O workflow não disponibiliza os dados como artefatos do GitHub. Antes de fazer upload, a rotina confere a classe Standard, o acesso privado e o limite de **2 GB** com base no armazenamento reportado na conta e nos objetos encontrados no bucket. A sincronização para quando o próximo conjunto de objetos ultrapassaria esse limite. O atraso do DATASUS continua registrado no relatório semanal.
+
+Para verificar a leitura no runner, executar o workflow manualmente com `operation=verify`. `daily` e `weekly` repetem as respectivas tarefas. Uma execução diária no mesmo dia preserva a primeira emissão registrada. Para restaurar também o cache SIH, é necessária a chave de criptografia mantida no ambiente privado e em uma cópia de recuperação fora do repositório.
