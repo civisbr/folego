@@ -55,6 +55,7 @@ def test_public_assets_contain_only_real_research_and_territory():
         "pm25-forecast.json",
         "study.json",
         "backtest.json",
+        "admissions-history.json",
         "schema.json",
         "manifest.json",
         "municipalities.json",
@@ -70,6 +71,7 @@ def test_public_assets_contain_only_real_research_and_territory():
         ("pm25-forecast.json", "pm25Forecast"),
         ("study.json", "study"),
         ("backtest.json", "admissionsBacktest"),
+        ("admissions-history.json", "admissionsHistory"),
     ]:
         payload = json.loads((root / filename).read_text())
         assert payload["mode"] == "research" and payload["validated"] is False
