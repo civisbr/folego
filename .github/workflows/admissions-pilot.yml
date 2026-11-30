@@ -1,13 +1,11 @@
 name: Private admissions pilot
-run-name: Private admissions pilot (${{ inputs.operation || (github.event.schedule == '37 7 * * *' && 'confirm') || 'scheduled' }})
+run-name: Private admissions pilot (${{ inputs.operation || 'scheduled' }})
 on:
   schedule:
-    - cron: "11 2 * * 1"
-      timezone: America/Sao_Paulo
-    - cron: "7 6 * * *"
-      timezone: America/Sao_Paulo
-    - cron: "37 7 * * *"
-      timezone: America/Sao_Paulo
+    - cron: "11 5 * * 1" # 02:11 Brasília
+    - cron: "7 9 * * *" # 06:07 Brasília
+    - cron: "37 10 * * *" # 07:37 Brasília
+    - cron: "21,26 14 30 11 *" # Temporary read-only cron probe
   workflow_dispatch:
     inputs:
       operation:
@@ -44,8 +42,18 @@ jobs:
           FOLEGO_R2_ACCOUNT: ${{ vars.FOLEGO_R2_ACCOUNT }}
           FOLEGO_R2_API_TOKEN: ${{ secrets.FOLEGO_R2_API_TOKEN }}
           FOLEGO_R2_CACHE_PASSPHRASE: ${{ secrets.FOLEGO_R2_CACHE_PASSPHRASE }}
-          PILOT_OPERATION: ${{ inputs.operation || (github.event.schedule == '11 2 * * 1' && 'weekly') || (github.event.schedule == '37 7 * * *' && 'confirm') || 'daily' }}
+          PILOT_OPERATION: ${{ inputs.operation }}
+          PILOT_SCHEDULE: ${{ github.event.schedule }}
           OPENBLAS_NUM_THREADS: "1"
           POLARS_MAX_THREADS: "4"
           PYTHONUNBUFFERED: "1"
-        run: uv run --frozen --no-sync python -m folego.evaluate.admissions_pilot_r2 "$PILOT_OPERATION"
+        run: |
+          if [[ -z "$PILOT_OPERATION" ]]; then
+            case "$PILOT_SCHEDULE" in
+              '11 5 * * 1') PILOT_OPERATION=weekly ;;
+              '7 9 * * *') PILOT_OPERATION=daily ;;
+              '37 10 * * *'|'21,26 14 30 11 *') PILOT_OPERATION=confirm ;;
+              *) printf '%s\n' 'Unknown pilot schedule'; exit 1 ;;
+            esac
+          fi
+          uv run --frozen --no-sync python -m folego.evaluate.admissions_pilot_r2 "$PILOT_OPERATION"
