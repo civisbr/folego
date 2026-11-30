@@ -1,10 +1,12 @@
 name: Private admissions pilot
-run-name: Private admissions pilot (${{ inputs.operation || 'scheduled' }})
+run-name: Private admissions pilot (${{ inputs.operation || (github.event.schedule == '37 7 * * *' && 'confirm') || 'scheduled' }})
 on:
   schedule:
     - cron: "11 2 * * 1"
       timezone: America/Sao_Paulo
     - cron: "7 6 * * *"
+      timezone: America/Sao_Paulo
+    - cron: "37 7 * * *"
       timezone: America/Sao_Paulo
   workflow_dispatch:
     inputs:
@@ -16,6 +18,7 @@ on:
           - daily
           - weekly
           - verify
+          - confirm
         default: daily
 permissions:
   contents: read
@@ -41,7 +44,7 @@ jobs:
           FOLEGO_R2_ACCOUNT: ${{ vars.FOLEGO_R2_ACCOUNT }}
           FOLEGO_R2_API_TOKEN: ${{ secrets.FOLEGO_R2_API_TOKEN }}
           FOLEGO_R2_CACHE_PASSPHRASE: ${{ secrets.FOLEGO_R2_CACHE_PASSPHRASE }}
-          PILOT_OPERATION: ${{ inputs.operation || (github.event.schedule == '11 2 * * 1' && 'weekly') || 'daily' }}
+          PILOT_OPERATION: ${{ inputs.operation || (github.event.schedule == '11 2 * * 1' && 'weekly') || (github.event.schedule == '37 7 * * *' && 'confirm') || 'daily' }}
           OPENBLAS_NUM_THREADS: "1"
           POLARS_MAX_THREADS: "4"
           PYTHONUNBUFFERED: "1"

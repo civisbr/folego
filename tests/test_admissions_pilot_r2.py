@@ -70,3 +70,62 @@ def test_actions_summary_uses_only_operational_fields():
     assert "1,88 GB" in summary
     assert "aguardando arquivos das UFs" in summary
     assert "private" not in summary
+
+
+def test_marker_only_identifies_a_new_scheduled_issue(tmp_path, monkeypatch):
+    import json
+
+    from folego.evaluate import admissions_pilot_r2 as pilot
+
+    marker = tmp_path / "first-scheduled-issue.json"
+    monkeypatch.setattr(pilot, "FIRST_SCHEDULED", marker)
+    issue = tmp_path / "2026-11-30.json"
+    issue.write_bytes(b"private issue")
+    monkeypatch.setenv("GITHUB_RUN_ID", "123")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "workflow_dispatch")
+    assert not pilot._record_first_scheduled(issue, {})
+
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    assert not pilot._record_first_scheduled(issue, {issue.as_posix(): "already stored"})
+    assert not marker.exists()
+    assert pilot._record_first_scheduled(issue, {})
+    assert json.loads(marker.read_text())["issue_date"] == "2026-11-30"
+
+    later = tmp_path / "2026-12-01.json"
+    assert not pilot._record_first_scheduled(later, {})
+    assert json.loads(marker.read_text())["run_id"] == "123"
+
+
+def test_confirmation_rechecks_saved_issue_without_showing_forecasts(tmp_path):
+    import json
+
+    from folego.evaluate import admissions_pilot_r2 as pilot
+
+    marker_sha = "a" * 64
+    issue_sha = "b" * 64
+    reads = []
+
+    class FakeR2:
+        def download(self, key, path, sha):
+            reads.append((key, sha))
+            if sha == marker_sha:
+                path.write_text(
+                    json.dumps(
+                        {"issue_date": "2026-11-30", "issue_sha256": issue_sha, "run_id": "123"}
+                    )
+                )
+            else:
+                path.write_text("private issue")
+
+    r2 = FakeR2()
+    assert "Ainda não há" in pilot._confirm_first_scheduled(r2, {}, tmp_path)
+    assert reads == []
+    files = {
+        pilot.FIRST_SCHEDULED.as_posix(): marker_sha,
+        (pilot.ROOT / "issues/2026-11-30.json").as_posix(): issue_sha,
+    }
+    text = pilot._confirm_first_scheduled(r2, files, tmp_path)
+    assert reads == [(pilot._key(marker_sha), marker_sha), (pilot._key(issue_sha), issue_sha)]
+    assert "2026-11-30" in text
+    assert "actions/runs/123" in text
+    assert "private issue" not in text

@@ -14,7 +14,7 @@ from tempfile import TemporaryDirectory
 
 import httpx
 
-from ..ingest.common import sha256_file
+from ..ingest.common import atomic_write_text, sha256_file
 from .admissions_pilot import OUTCOMES, ROOT, run_pilot
 from .admissions_pilot_refresh import run_refresh
 from .admissions_pilot_scoring import run_scoring
@@ -25,6 +25,7 @@ INDEX = "pilot-v1/index.json"
 BUDGET = 3_000_000_000
 MAX_OBJECT = 300_000_000
 STAGING = Path("data/staging/sih/national")
+FIRST_SCHEDULED = ROOT / "first-scheduled-issue.json"
 SUPPORT = (
     Path("data/staging/municipalities.parquet"),
     Path("data/marts/ipca.parquet"),
@@ -36,6 +37,7 @@ PILOT_DOCUMENTS = (
     "evaluation-contract-v1.json",
     "evaluation.json",
     "sih-refresh.json",
+    FIRST_SCHEDULED.name,
 )
 SHA = re.compile(r"[0-9a-f]{64}")
 STAGE_FILE = re.compile(r"\d{4}/[A-Z]{2}/\d{6}(?:\.parquet|\.source\.json)")
@@ -321,9 +323,57 @@ def operational_summary(
     return "\n".join(lines) + "\n"
 
 
+def _record_first_scheduled(issue: Path, files: dict[str, str]) -> bool:
+    run_id = os.getenv("GITHUB_RUN_ID", "")
+    if (
+        os.getenv("GITHUB_EVENT_NAME") != "schedule"
+        or re.fullmatch(r"[0-9]+", run_id) is None
+        or issue.as_posix() in files
+        or FIRST_SCHEDULED.exists()
+    ):
+        return False
+    marker = {
+        "issue_date": date.fromisoformat(issue.stem).isoformat(),
+        "issue_sha256": sha256_file(issue),
+        "run_id": run_id,
+    }
+    atomic_write_text(FIRST_SCHEDULED, _json(marker))
+    return True
+
+
+def _confirm_first_scheduled(r2: R2, files: dict[str, str], scratch: Path) -> str:
+    heading = "## Primeira emissão inédita do agendamento na nuvem"
+    if (marker_sha := files.get(FIRST_SCHEDULED.as_posix())) is None:
+        return f"{heading}\n\nAinda não há uma emissão inédita do agendamento no R2.\n"
+
+    marker_path = scratch / FIRST_SCHEDULED.name
+    r2.download(_key(marker_sha), marker_path, marker_sha)
+    marker = json.loads(marker_path.read_text())
+    day = date.fromisoformat(marker["issue_date"]).isoformat()
+    run_id = marker["run_id"]
+    issue_sha = files.get((ROOT / "issues" / f"{day}.json").as_posix())
+    if (
+        issue_sha is None
+        or issue_sha != marker["issue_sha256"]
+        or re.fullmatch(r"[0-9]+", run_id) is None
+    ):
+        raise ValueError("The first scheduled issuance does not match the saved R2 state")
+    r2.download(_key(issue_sha), scratch / "verified-issue.json", issue_sha)
+    return (
+        f"{heading}\n\nEmissão de **{day}** confirmada no R2. "
+        f"[Execução de origem](https://github.com/civisbr/folego/actions/runs/{run_id}).\n"
+    )
+
+
+def _job_summary(text: str) -> None:
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with Path(summary).open("a", encoding="utf-8") as handle:
+            handle.write(text)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=("seed", "daily", "weekly", "verify"))
+    parser.add_argument("operation", choices=("seed", "daily", "weekly", "verify", "confirm"))
     action = parser.parse_args().operation
     os.umask(0o077)
     token = os.environ["FOLEGO_R2_API_TOKEN"]
@@ -349,31 +399,40 @@ def main() -> None:
         if ROOT.exists() or OUTCOMES.exists() or STAGING.exists():
             raise ValueError("Restore requires a fresh workspace")
         index = _index(r2, scratch)
+        if action == "confirm":
+            result = _confirm_first_scheduled(r2, index["files"], scratch)
+            _job_summary(result)
+            print(result, flush=True)
+            return
+
         weekly = action == "weekly"
         _restore(r2, index, scratch, weekly=weekly)
         if action == "verify":
             print("R2 pilot restored and verified", flush=True)
             return
 
+        first_scheduled = False
         try:
             refresh = run_refresh() if weekly else None
             if not weekly:
-                run_pilot()
+                issue = run_pilot()
+                first_scheduled = _record_first_scheduled(issue, index["files"])
             report = run_scoring()
         finally:
             used_bytes = _store(r2, index, scratch, weekly=weekly)
 
-        if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        if os.getenv("GITHUB_STEP_SUMMARY"):
             last_issue = max(
                 (date.fromisoformat(path.stem) for path in (ROOT / "issues").glob("*.json")),
                 default=None,
             )
-            with Path(summary).open("a", encoding="utf-8") as handle:
-                handle.write(
-                    operational_summary(
-                        report, last_issue=last_issue, used_bytes=used_bytes, refresh=refresh
-                    )
+            _job_summary(
+                operational_summary(
+                    report, last_issue=last_issue, used_bytes=used_bytes, refresh=refresh
                 )
+            )
+            if first_scheduled:
+                _job_summary("\nPrimeira emissão inédita do agendamento gravada no R2.\n")
             print("Resumo operacional gravado no GitHub Actions", flush=True)
 
 
