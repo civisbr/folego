@@ -1,10 +1,10 @@
 # Onde estão os dados do Fôlego
 
-Use este guia ao retomar um estudo neste repositório. Confira primeiro o cache local. Se o arquivo estiver ausente, procure no R2 e restaure apenas o recorte necessário. Consulte o Copernicus para datas, variáveis ou resoluções que estejam fora do acervo.
+Use este guia ao retomar um estudo neste repositório. Confira primeiro o cache local. Se o arquivo estiver ausente, procure no R2 e restaure apenas o recorte necessário. Consulte o Copernicus ou a NASA para datas, variáveis ou resoluções que estejam fora do acervo.
 
-## CAMS e ERA5
+## CAMS, ERA5 e MERRA-2
 
-O bucket privado `folego-environmental-archive` guarda o acervo verificado em 29/11/2026, com 56 arquivos e cerca de 962 MB. O objeto **`manifest-v1.json`** é o inventário. Cada entrada informa o caminho original relativo à raiz do repositório, tamanho, SHA-256 e chaves dos objetos na ordem em que devem ser lidos. Os manifestos `.source.json` e as solicitações disponíveis registram a procedência e o recorte original.
+O bucket privado `folego-environmental-archive` guarda os arquivos verificados de CAMS, ERA5 e MERRA-2. O objeto **`manifest-v1.json`** é o inventário. Cada entrada informa o caminho original relativo à raiz do repositório, tamanho, SHA-256 e chaves dos objetos na ordem em que devem ser lidos. Os manifestos `.source.json` e as solicitações disponíveis registram a procedência e o recorte original.
 
 | O que você procura | Caminho no repositório | Cobertura |
 | --- | --- | --- |
@@ -13,6 +13,12 @@ O bucket privado `folego-environmental-archive` guarda o acervo verificado em 29
 | Temperatura e umidade diárias do ERA5 | `data/marts/exposure/meteorology-daily.parquet` | 439 regiões, de 01/01/2012 a 30/12/2025 |
 | Arquivos brutos e metadados CAMS | `data/raw/cams/` | Reanálise EAC4 e arquivos de previsão disponíveis quando a cópia foi feita. |
 | Arquivos brutos, solicitações e manifestos ERA5 | `data/raw/era5/` | Consulte `request.json` e `source.json` de cada arquivo para confirmar variáveis, resolução, área e datas. |
+| PM2,5 diário do MERRA-2 | `data/marts/exposure/pm25-merra2-daily.parquet` | De 01/01/2012 a 31/12/2025. |
+| Temperatura e umidade diárias do MERRA-2 | `data/marts/exposure/meteorology-merra2-daily.parquet` | De 01/01/2012 a 31/12/2025. |
+| Cache recortado de aerossóis do MERRA-2 | `data/staging/merra2/` | NetCDFs mensais e manifestos, de jan/2012 a dez/2025. |
+| Cache recortado de meteorologia do MERRA-2 | `data/staging/merra2-slv/` | NetCDFs mensais e manifestos, de jan/2012 a dez/2025. |
+
+O cache MERRA-2 preserva os recortes mensais usados pelo Fôlego. Ele permite reprocessar esses recortes para as variáveis preservadas. Consulte a [fonte de aerossóis](https://doi.org/10.5067/KLICLTZ8EM9D) e a [fonte de meteorologia](https://doi.org/10.5067/VJAFPLI1CSIV) se precisar de campos ou domínios além do recorte.
 
 Para trabalhar com séries por região, restaure o Parquet e seu `.parquet.source.json`. Para refazer a agregação espacial ou mudar as variáveis, confira os brutos disponíveis no inventário. A cobertura das séries agregadas pode ser maior que a cobertura dos respectivos brutos preservados.
 

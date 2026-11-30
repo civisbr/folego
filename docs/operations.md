@@ -219,11 +219,11 @@ A consulta de referência é construída a partir das opções do formulário of
 
 A exportação do relatório mantém só totais amplos e proveniência dos arquivos públicos. Identificadores, contagens por arquivo da coorte e células diárias não são publicados; a tabela mensal inteira é omitida se houver contagem menor que 5. O recorte por ano de processamento não certifica uma coorte madura por data da internação: dados do início podem se referir a admissões anteriores, e admissões do fim podem aparecer em competências posteriores. Por isso não há preenchimento de zeros nem liberação para ajuste do modelo neste piloto.
 
-## Arquivo de CAMS e ERA5 no R2
+## Arquivo de CAMS, ERA5 e MERRA-2 no R2
 
 Consulte o [inventário e o guia de restauração do R2](dados-r2.md) para localizar e baixar os arquivos preservados.
 
-O bucket privado Standard `folego-environmental-archive` guarda as cópias de `data/raw/cams/` e `data/raw/era5/`, com as solicitações e os manifestos disponíveis. Inclui também as séries `pm25-daily`, `pm25-forecast-daily` e `meteorology-daily` de `data/marts/exposure/`, com seus manifestos.
+O bucket privado Standard `folego-environmental-archive` guarda as cópias de `data/raw/cams/` e `data/raw/era5/`, com as solicitações e os manifestos disponíveis. Inclui também as séries `pm25-daily`, `pm25-forecast-daily` e `meteorology-daily` de `data/marts/exposure/`, com seus manifestos. O acervo inclui ainda os caches recortados `data/staging/merra2/` e `data/staging/merra2-slv/` e as séries `pm25-merra2-daily` e `meteorology-merra2-daily` com a proveniência original.
 
 Para restaurar dados para um estudo, consulte `manifest-v1.json` no bucket. Cada entrada lista o caminho original no checkout, o tamanho, o SHA-256 e os objetos do R2 na ordem correta. Arquivos com um único objeto já estão no formato original. Para arquivos divididos, baixe os objetos indicados, concatene-os na ordem do manifesto e confira o SHA-256 do arquivo completo antes de colocá-lo no caminho de destino. As séries processadas podem ser baixadas diretamente pelos seus caminhos, sem restaurar os arquivos brutos.
 
