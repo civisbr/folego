@@ -5,7 +5,6 @@ on:
     - cron: "11 5 * * 1" # 02:11 Brasília
     - cron: "7 9 * * *" # 06:07 Brasília
     - cron: "37 10 * * *" # 07:37 Brasília
-    - cron: "21,26 14 30 11 *" # Temporary read-only cron probe
   workflow_dispatch:
     inputs:
       operation:
@@ -52,7 +51,7 @@ jobs:
             case "$PILOT_SCHEDULE" in
               '11 5 * * 1') PILOT_OPERATION=weekly ;;
               '7 9 * * *') PILOT_OPERATION=daily ;;
-              '37 10 * * *'|'21,26 14 30 11 *') PILOT_OPERATION=confirm ;;
+              '37 10 * * *') PILOT_OPERATION=confirm ;;
               *) printf '%s\n' 'Unknown pilot schedule'; exit 1 ;;
             esac
           fi
