@@ -39,3 +39,34 @@ def test_usage_includes_archive_even_when_account_metrics_lag():
         base_url="https://test.invalid", transport=httpx.MockTransport(handle)
     ) as client:
         assert R2(client, "a" * 32).usage({"pilot-v1/index.json": 90}) == 1040
+
+
+def test_actions_summary_uses_only_operational_fields():
+    from datetime import date
+
+    from folego.evaluate.admissions_pilot_r2 import operational_summary
+
+    report = {
+        "sih_certified_through": "2026-01-31",
+        "attendance": {
+            "coverage_risk": "limited_margin",
+            "remaining_days_allowed_without_nominal_history": 9,
+            "missing_days": 3,
+            "older_history_days": 24,
+            "today_history_shortfall_days": 89,
+        },
+        "predictions": "private predictions",
+        "regional": "private regional metrics",
+    }
+    summary = operational_summary(
+        report,
+        last_issue=date(2026, 11, 29),
+        used_bytes=1_879_499_734,
+        refresh={"status": "awaiting_partitions", "error": "private error"},
+    )
+    assert "2026-11-29" in summary
+    assert "2026-01-31" in summary
+    assert "margem reduzida" in summary
+    assert "1,88 GB" in summary
+    assert "aguardando arquivos das UFs" in summary
+    assert "private" not in summary

@@ -8,6 +8,7 @@ import re
 import subprocess
 import tarfile
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -219,7 +220,7 @@ def _restore(r2: R2, index: dict, scratch: Path, *, weekly: bool) -> None:
             list(pool.map(restore_shard, index["sih"].values()))
 
 
-def _store(r2: R2, index: dict, scratch: Path, *, weekly: bool) -> dict:
+def _store(r2: R2, index: dict, scratch: Path, *, weekly: bool) -> int:
     files = [
         *SUPPORT,
         OUTCOMES,
@@ -274,14 +275,50 @@ def _store(r2: R2, index: dict, scratch: Path, *, weekly: bool) -> dict:
     pointer = scratch / "next-index.json"
     pointer.write_text(_json(index))
     growth = pointer.stat().st_size + sum(path.stat().st_size for path in pending.values())
-    if r2.usage(objects) + growth > BUDGET:
+    projected = r2.usage(objects) + growth
+    if projected > BUDGET:
         raise ValueError(f"R2 upload stopped before the {BUDGET / 1_000_000_000:g} GB budget")
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(lambda item: r2.upload(*item), pending.items()))
     # Commit the index last. An interrupted upload leaves the previous index usable.
     r2.upload(INDEX, pointer)
     print(f"R2 state saved ({len(pending)} new objects, {growth} bytes written)", flush=True)
-    return index
+    return projected - objects.get(INDEX, 0)
+
+
+def operational_summary(
+    report: dict, *, last_issue: date | None, used_bytes: int, refresh: dict | None = None
+) -> str:
+    attendance = report["attendance"]
+    risk = {
+        "on_track": "dentro da margem",
+        "limited_margin": "margem reduzida",
+        "threshold_unreachable": "meta inalcançável",
+    }[attendance["coverage_risk"]]
+    remaining = int(attendance["remaining_days_allowed_without_nominal_history"])
+    cutoff = date.fromisoformat(report["sih_certified_through"]).isoformat()
+    storage = f"{used_bytes / 1_000_000_000:.2f}".replace(".", ",")
+    lines = [
+        "## Acompanhamento do piloto de internações",
+        "",
+        f"- Última emissão registrada: **{last_issue or 'nenhuma'}**",
+        f"- Internações certificadas no SIH até: **{cutoff}**",
+        f"- Dias encerrados sem emissão: **{int(attendance['missing_days'])}**",
+        f"- Dias encerrados com histórico atrasado: **{int(attendance['older_history_days'])}**",
+        f"- Margem para a meta de 90%: **{risk}** ({max(0, remaining)} dias adicionais)",
+        f"- Armazenamento estimado no R2: **{storage} GB** de "
+        f"**{BUDGET / 1_000_000_000:g} GB** de teto interno",
+    ]
+    if (shortfall := attendance["today_history_shortfall_days"]) is not None:
+        lines.append(f"- Defasagem na emissão de hoje: **{int(shortfall)} dias**")
+    if refresh is not None:
+        outcome = {
+            "advanced": "base certificada atualizada",
+            "awaiting_partitions": "aguardando arquivos das UFs",
+            "up_to_date": "competências encerradas já incorporadas",
+        }[refresh["status"]]
+        lines.append(f"- Verificação semanal do SIH: **{outcome}**")
+    return "\n".join(lines) + "\n"
 
 
 def main() -> None:
@@ -319,13 +356,25 @@ def main() -> None:
             return
 
         try:
-            if weekly:
-                run_refresh()
-            else:
+            refresh = run_refresh() if weekly else None
+            if not weekly:
                 run_pilot()
-            run_scoring()
+            report = run_scoring()
         finally:
-            _store(r2, index, scratch, weekly=weekly)
+            used_bytes = _store(r2, index, scratch, weekly=weekly)
+
+        if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+            last_issue = max(
+                (date.fromisoformat(path.stem) for path in (ROOT / "issues").glob("*.json")),
+                default=None,
+            )
+            with Path(summary).open("a", encoding="utf-8") as handle:
+                handle.write(
+                    operational_summary(
+                        report, last_issue=last_issue, used_bytes=used_bytes, refresh=refresh
+                    )
+                )
+            print("Resumo operacional gravado no GitHub Actions", flush=True)
 
 
 if __name__ == "__main__":
