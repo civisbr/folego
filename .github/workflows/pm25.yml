@@ -1,9 +1,11 @@
 name: Daily PM2.5 forecast
 on:
   schedule:
-    # The 00 UTC CAMS run reaches the ADS in the morning; the second time retries a miss.
-    - cron: '30 12 * * *'
-    - cron: '30 18 * * *'
+    # The 00 UTC CAMS run reaches the ADS in the morning. GitHub delays or drops scheduled
+    # runs, sometimes by hours, so three off-the-hour times; each skips a published run.
+    - cron: '17 11 * * *'
+    - cron: '47 15 * * *'
+    - cron: '23 20 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -34,7 +36,8 @@ jobs:
         env:
           FORCE: ${{ inputs.force }}
         run: |
-          today="$(date -u +%F)"
+          # A run delayed past midnight UTC would ask for a 00 UTC run not yet on the ADS.
+          today="$(date -u -d '-10 hours' +%F)"
           echo "today=$today" >> "$GITHUB_OUTPUT"
           if [ "$FORCE" != "true" ] && python3 -I -c "import json,sys; sys.exit(json.load(open('web/public/data/pm25-forecast.json'))['issued_on'] != sys.argv[1])" "$today" 2>/dev/null; then
             echo "done=true" >> "$GITHUB_OUTPUT"

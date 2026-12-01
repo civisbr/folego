@@ -48,7 +48,7 @@ uv run --extra climate folego pm25-forecast --date AAAA-MM-DD
 
 Baixa do ADS a rodada das 00 UTC da data (passos de 3 a 120 h, mesma área do pedido nacional), agrega como `forecast-exposure` e grava `web/public/data/pm25-forecast.json`: as datas dos dias 0–4 e, por região, os cinco valores diários em µg/m³ com uma casa decimal, marcados `mode: research`, com o SHA-256 do arquivo do ADS e o encaixe de Noronha. Recusa a rodada se faltar algum dia ou região ou houver valor não finito; o arquivo anterior fica intacto.
 
-O workflow `pm25.yml` roda às 12h30 e às 18h30 UTC (a segunda é repescagem e pula se a rodada do dia já foi publicada; o disparo manual aceita `force` para publicar de novo), só a partir da `main`. São três jobs:
+O workflow `pm25.yml` roda às 11h17, 15h47 e 20h23 UTC (o GitHub atrasa ou descarta execuções agendadas; cada uma pula se a rodada do dia já foi publicada, e a data da rodada é a de 10 horas antes, para uma execução atrasada além da meia-noite não pedir uma rodada ainda inexistente; o disparo manual aceita `force` para publicar de novo), só a partir da `main`. São três jobs:
 
 - `build`, só com leitura, recebe o segredo `ADS_API_KEY`, roda `folego pm25-forecast` e entrega o JSON como artefato (retido 90 dias). `~/.cdsapirc` é gravado com permissão 600 e apagado ao fim, mesmo em falha.
 - `publish` tem permissão de escrita, mas não recebe o segredo nem instala dependências. Confere o JSON com a biblioteca padrão (data de emissão, 5 dias, as mesmas regiões do `regions.geojson`, valores entre 0 e 1.000 µg/m³), recusa o commit se qualquer outro arquivo mudou, faz commit na `main` como `github-actions[bot]` com o link da execução e dispara `ci.yml`, porque pushes feitos com o token do workflow não iniciam outros workflows.
