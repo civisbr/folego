@@ -781,6 +781,11 @@ th button {
 .data-card a {
   font-size: 13px;
 }
+.research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
 .content-callout {
   border-left: 3px solid #8aa56d;
   background: #eef1e5;

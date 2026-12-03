@@ -15,7 +15,7 @@ const percent = (e) =>
   `${e.rr >= 1 ? "+" : "−"}${(Math.abs(e.rr - 1) * 100).toFixed(1).replace(".", ",")}%`;
 
 export const studyPage = () =>
-  `<div class="eyebrow">ESTUDO DE ASSOCIAÇÃO · PESQUISA, NÃO VALIDADO</div><h1>PM2,5 e internações.</h1><p>Quanto sobem as internações hospitalares nos dias em que o PM2,5 está mais alto. Cada região de saúde tem seu próprio modelo; os resultados são combinados por meta-análise de efeitos aleatórios. Estes números vêm de dados reais do SIH/SUS; descrevem associação e não uma previsão de internações.</p><p id="study-scope" class="study-muted">Carregando resultados…</p><div id="study-body"></div>`;
+  `<div class="eyebrow">ESTUDO DE ASSOCIAÇÃO · PESQUISA, NÃO VALIDADO</div><h1>PM2,5 e internações.</h1><p>Quanto sobem as internações hospitalares nos dias em que o PM2,5 está mais alto. Cada região de saúde tem seu próprio modelo; os resultados são combinados por meta-análise de efeitos aleatórios. Estes números vêm de dados reais do SIH/SUS; descrevem associação e não uma previsão de internações.</p><p><a href="#pesquisas">Explore os estudos e notebooks do Fôlego</a>.</p><p id="study-scope" class="study-muted">Carregando resultados…</p><div id="study-body"></div>`;
 
 function sorted(strata) {
   return Object.keys(OUTCOMES).flatMap((o) =>
