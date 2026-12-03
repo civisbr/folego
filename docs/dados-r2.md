@@ -93,3 +93,18 @@ Para listar os caminhos sem baixar os dados, baixe somente o inventário. Depois
 | Previsão ambiental do site e avaliação histórica publicada | Arquivos públicos versionados em `web/public/data/`. |
 
 O [workflow privado do piloto](../.github/workflows/admissions-pilot.yml) restaura e salva o estado no R2. O comando `operation=verify` confere a restauração do estado diário no runner. Para detalhes de horários, critérios e arquitetura, consulte o [protocolo do piloto](modelo-internacoes-ml.md). O [guia operacional](operations.md) descreve o fluxo de ingestão e agregação para estudos novos.
+
+### Ambiente congelado e alerta do piloto
+
+As operações de emissão, atualização semanal e verificação de restauração usam a revisão
+`e7ab32ef0ba565e01883129707c0f471be6f4e02` e seu `uv.lock`. Os hashes dos fontes e
+as versões de NumPy, Polars, scikit-learn e holidays dessa revisão coincidem com o
+`protocol-v1.json` do R2. A revisão do workflow pode avançar em `main` sem mudar o
+ambiente do estudo. Mudanças do protocolo exigem uma decisão de pesquisa e preservação
+do piloto vigente.
+
+Às 12h20 de Brasília, a operação `watch` consulta o índice do R2 e verifica o hash do
+arquivo da emissão do dia. Se ela estiver ausente, o GitHub Actions marca o job como
+falho e registra a data no resumo. A conferência das 7h37 continua verificando o
+registro da primeira emissão inédita. As duas conferências usam a versão atual do
+workflow e leem somente o necessário.

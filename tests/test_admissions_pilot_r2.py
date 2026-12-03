@@ -129,3 +129,49 @@ def test_confirmation_rechecks_saved_issue_without_showing_forecasts(tmp_path):
     assert "2026-11-30" in text
     assert "actions/runs/123" in text
     assert "private issue" not in text
+
+
+def test_watch_fails_when_current_issue_is_missing_without_exposing_data(tmp_path, monkeypatch):
+    from datetime import date
+    from unittest.mock import Mock
+
+    import pytest
+
+    from folego.evaluate import admissions_pilot_r2 as pilot
+
+    summary = tmp_path / "summary"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    r2 = Mock()
+    earlier = {(pilot.ROOT / "issues/2026-12-02.json").as_posix(): "a" * 64}
+    with pytest.raises(SystemExit, match="2026-12-03.*ausente"):
+        pilot._watch_daily_issuance(r2, earlier, tmp_path, date(2026, 12, 3))
+    assert "2026-12-03" in summary.read_text()
+    assert "2026-12-02" not in summary.read_text()
+    assert r2.mock_calls == []
+
+
+def test_watch_reads_only_the_current_issuance_and_checks_its_identity(tmp_path):
+    import json
+    from datetime import date
+    from unittest.mock import Mock
+
+    import pytest
+
+    from folego.evaluate import admissions_pilot_r2 as pilot
+
+    day = date(2026, 12, 3)
+    sha = "b" * 64
+    files = {(pilot.ROOT / f"issues/{day}.json").as_posix(): sha}
+    issue = {"issue_date": str(day), "classification": "private", "predictions": ["private"]}
+    r2 = Mock()
+    r2.download.side_effect = lambda key, path, checksum: path.write_text(json.dumps(issue))
+    message = pilot._watch_daily_issuance(r2, files, tmp_path, day)
+    r2.download.assert_called_once_with(
+        pilot._key(sha), tmp_path / "verified-daily-issue.json", sha
+    )
+    assert str(day) in message
+    assert "predictions" not in message
+    assert "private" not in message
+    issue["issue_date"] = "2026-12-02"
+    with pytest.raises(ValueError, match="does not match"):
+        pilot._watch_daily_issuance(r2, files, tmp_path, day)
