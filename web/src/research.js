@@ -9,6 +9,13 @@ const studies = [
     report: "estudo-habilidade-previsao-pm25.md",
   },
   {
+    title: "PM2,5 previsto e medido em superfície",
+    summary:
+      "Na estação de Irajá, em 321 dias de 2025, a previsão regional no dia 0 ficou em média 11,88 µg/m³ acima da medição. A análise descreve uma estação.",
+    notebook: "monitorar-pm25-2025.ipynb",
+    report: "estudo-monitorar-pm25.md",
+  },
+  {
     title: "Atlas histórico de exposição a PM2,5",
     summary:
       "Mapas e tabelas com a duração dos episódios e a população das regiões expostas. CAMS e MERRA-2 concordaram pouco sobre os dias de episódio no recorte de três regiões.",
@@ -33,7 +40,7 @@ const studies = [
 
 export const researchPage = () => `
   <h1>Estudos e notebooks</h1>
-  <p>Explore quatro análises históricas do Fôlego. Os notebooks Jupyter incluem exemplos sintéticos executáveis. Os relatórios detalham os dados, métodos, resultados e limitações de cada estudo.</p>
+  <p>Explore as análises históricas do Fôlego. Os notebooks Jupyter incluem exemplos sintéticos executáveis. Os relatórios detalham os dados, métodos, resultados e limitações de cada estudo.</p>
   <div class="data-cards">
     ${studies
       .map(

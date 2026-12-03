@@ -52,6 +52,7 @@ test("research page links each historical study to its notebook and report", asy
   const repository = "https://github.com/civisbr/folego/blob/main/";
   const studies = [
     ["habilidade-previsao-pm25", "estudo-habilidade-previsao-pm25"],
+    ["monitorar-pm25-2025", "estudo-monitorar-pm25"],
     ["atlas-exposicao", "atlas-exposicao"],
     ["transporte-fumaca", "transporte-fumaca"],
     ["calor-pm25-internacoes", "calor-pm25-internacoes"],
