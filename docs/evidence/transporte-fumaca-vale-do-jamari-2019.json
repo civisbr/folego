@@ -1,0 +1,178 @@
+{
+  "data": "real",
+  "status": "historical_exploratory",
+  "receiver": "11001",
+  "target_period_utc_minus_3": [
+    "2019-08-02",
+    "2019-09-30"
+  ],
+  "era5_dataset": "reanalysis-era5-single-levels",
+  "era5_request": {
+    "product_type": [
+      "reanalysis"
+    ],
+    "variable": [
+      "10m_u_component_of_wind",
+      "10m_v_component_of_wind"
+    ],
+    "year": [
+      "2019"
+    ],
+    "month": [
+      "08",
+      "09"
+    ],
+    "day": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "time": [
+      "00:00",
+      "06:00",
+      "12:00",
+      "18:00"
+    ],
+    "area": [
+      -7,
+      -74,
+      -15,
+      -59
+    ],
+    "data_format": "netcdf",
+    "download_format": "unarchived"
+  },
+  "wind": {
+    "utc_samples": 240,
+    "local_days_incomplete": [
+      "2019-07-31",
+      "2019-08-30",
+      "2019-08-31",
+      "2019-09-30"
+    ],
+    "local_sample_hours": [
+      3,
+      9,
+      15,
+      21
+    ],
+    "grid_resolution_degrees": 0.25,
+    "grid_cells": [
+      {
+        "health_region_code": "11003",
+        "latitude": -10.75,
+        "longitude": -62.5,
+        "distance_km": 123.59369851602922
+      },
+      {
+        "health_region_code": "11004",
+        "latitude": -10.25,
+        "longitude": -64.75,
+        "distance_km": 208.42008946050743
+      },
+      {
+        "health_region_code": "11005",
+        "latitude": -12.25,
+        "longitude": -62.0,
+        "distance_km": 299.8047083852821
+      },
+      {
+        "health_region_code": "11007",
+        "latitude": -12.25,
+        "longitude": -63.5,
+        "distance_km": 286.4287024078131
+      }
+    ]
+  },
+  "inputs": {
+    "fires": {
+      "bytes": 5490870,
+      "sha256": "0775e16f1a85300bdffb246ea4c37910fe9ec373a1d85144853a8cac5dca10a3"
+    },
+    "pm25": {
+      "bytes": 18160866,
+      "sha256": "4e9d20bc4342a0253da32b9edb8fb60d19b2a837b1c69c2bf33e9f14ad2708f8"
+    },
+    "era5": {
+      "bytes": 2154416,
+      "sha256": "ab582bf80543394d768b2ee9db45b716a477a022edf4b8ace53715767d3337cf"
+    },
+    "request": {
+      "bytes": 687,
+      "sha256": "596a46175b1aba647b17a1d0bdab16c4cd7bbbafa395db0abedcd6892e003369"
+    },
+    "regions": {
+      "bytes": 459274,
+      "sha256": "d00170834e93367ef936a1d6704f440382011d5a487f6f0404764c87f9a00cbc"
+    },
+    "fires_manifest": {
+      "bytes": 2267,
+      "sha256": "e9279058b6a8cb51b54500aff047b271b2b2e503292e7ef920695e4ac9b56f75"
+    },
+    "pm25_manifest": {
+      "bytes": 2418,
+      "sha256": "81cf236420426fbb7457faab0d5857522ae0539db08266c393ab90c96f8c3eb1"
+    }
+  },
+  "target_days": 60,
+  "source_regions": 4,
+  "source_codes": [
+    "11003",
+    "11004",
+    "11005",
+    "11007"
+  ],
+  "excluded_days_by_status": {
+    "missing_fire": 0,
+    "missing_wind": 2,
+    "missing_pm25": 0
+  },
+  "days_missing_by_input": {
+    "fire": 0,
+    "wind": 2,
+    "pm25": 0
+  },
+  "excluded_target_dates": [
+    "2019-08-31",
+    "2019-09-01"
+  ],
+  "association": {
+    "status": "descriptive",
+    "paired_days": 58,
+    "aligned_positive_days": 14,
+    "reversed_positive_days": 7,
+    "both_positive_days": 0,
+    "both_zero_days": 37,
+    "aligned_log_frp": 2.743591830388487,
+    "reversed_log_frp": 4.542651543307323,
+    "local_log_frp": 7.336735053681527,
+    "previous_pm25": 0.2799763162317168
+  }
+}
