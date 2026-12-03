@@ -37,3 +37,43 @@ test("study page shows pooled results from real data", async ({ page }) => {
   expect(axe.violations).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+test("research page links each historical study to its notebook and report", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Estudos e notebooks" }).click();
+  await expect(page).toHaveURL(/#pesquisas$/);
+  await expect(page).toHaveTitle("Estudos e notebooks · Fôlego");
+  await expect(
+    page.getByRole("heading", { name: "Estudos e notebooks", level: 1 }),
+  ).toBeVisible();
+
+  const repository = "https://github.com/civisbr/folego/blob/main/";
+  const studies = [
+    ["habilidade-previsao-pm25", "estudo-habilidade-previsao-pm25"],
+    ["atlas-exposicao", "atlas-exposicao"],
+    ["transporte-fumaca", "transporte-fumaca"],
+    ["calor-pm25-internacoes", "calor-pm25-internacoes"],
+  ];
+  const cards = page.locator("#content-page").getByRole("article");
+  await expect(cards).toHaveCount(studies.length);
+  for (const [index, [notebook, report]] of studies.entries()) {
+    const card = cards.nth(index);
+    await expect(
+      card.getByRole("link", { name: /^Abrir notebook/ }),
+    ).toHaveAttribute("href", repository + "notebooks/" + notebook + ".ipynb");
+    await expect(
+      card.getByRole("link", { name: /^Ler relatório/ }),
+    ).toHaveAttribute("href", repository + "docs/" + report + ".md");
+  }
+  const axe = await new AxeBuilder({ page }).include("#content-page").analyze();
+  expect(axe.violations).toEqual([]);
+
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Estudo" })
+    .click();
+  await page.getByRole("link", { name: /estudos e notebooks/ }).click();
+  await expect(cards).toHaveCount(studies.length);
+});
