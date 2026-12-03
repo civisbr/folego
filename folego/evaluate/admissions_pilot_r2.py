@@ -8,14 +8,14 @@ import re
 import subprocess
 import tarfile
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import httpx
 
 from ..ingest.common import atomic_write_text, sha256_file
-from .admissions_pilot import OUTCOMES, ROOT, run_pilot
+from .admissions_pilot import OUTCOMES, ROOT, ZONE, run_pilot
 from .admissions_pilot_refresh import run_refresh
 from .admissions_pilot_scoring import run_scoring
 
@@ -365,6 +365,22 @@ def _confirm_first_scheduled(r2: R2, files: dict[str, str], scratch: Path) -> st
     )
 
 
+def _watch_daily_issuance(r2: R2, files: dict[str, str], scratch: Path, day: date) -> str:
+    heading = "## Emissão diária do piloto"
+    issue_sha = files.get((ROOT / "issues" / f"{day.isoformat()}.json").as_posix())
+    if issue_sha is None:
+        detail = f"Emissão de **{day}** ausente no R2."
+        _job_summary(f"{heading}\n\n{detail}\n")
+        raise SystemExit(detail.replace("**", ""))
+
+    issue_path = scratch / "verified-daily-issue.json"
+    r2.download(_key(issue_sha), issue_path, issue_sha)
+    issue = json.loads(issue_path.read_text())
+    if issue.get("issue_date") != day.isoformat() or issue.get("classification") != "private":
+        raise ValueError("Daily issuance does not match the private R2 index")
+    return f"{heading}\n\nEmissão de **{day}** verificada no R2.\n"
+
+
 def _job_summary(text: str) -> None:
     if summary := os.getenv("GITHUB_STEP_SUMMARY"):
         with Path(summary).open("a", encoding="utf-8") as handle:
@@ -373,7 +389,9 @@ def _job_summary(text: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("operation", choices=("seed", "daily", "weekly", "verify", "confirm"))
+    parser.add_argument(
+        "operation", choices=("seed", "daily", "weekly", "verify", "confirm", "watch")
+    )
     action = parser.parse_args().operation
     os.umask(0o077)
     token = os.environ["FOLEGO_R2_API_TOKEN"]
@@ -401,6 +419,11 @@ def main() -> None:
         index = _index(r2, scratch)
         if action == "confirm":
             result = _confirm_first_scheduled(r2, index["files"], scratch)
+            _job_summary(result)
+            print(result, flush=True)
+            return
+        if action == "watch":
+            result = _watch_daily_issuance(r2, index["files"], scratch, datetime.now(ZONE).date())
             _job_summary(result)
             print(result, flush=True)
             return
