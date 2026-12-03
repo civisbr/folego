@@ -1,0 +1,324 @@
+{
+  "mode": "historical_research",
+  "period": [
+    "2025-01-01",
+    "2025-12-31"
+  ],
+  "minimum_hours": 18,
+  "minimum_days": 240,
+  "timestamp_offsets_hours": [
+    0,
+    -3
+  ],
+  "selection": {
+    "3304557": {
+      "station": "383",
+      "name": "Irajá",
+      "best_days": 321,
+      "candidates_with_eligible_days": 33
+    },
+    "3550308": {
+      "station": null,
+      "name": null,
+      "best_days": 0,
+      "candidates_with_eligible_days": 0
+    },
+    "5300108": {
+      "station": null,
+      "name": null,
+      "best_days": 64,
+      "candidates_with_eligible_days": 2
+    }
+  },
+  "scores": {
+    "0": [
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 0,
+        "observed_days": 321,
+        "outside_window": 0,
+        "missing_forecast": 0,
+        "n": 321,
+        "mae": 12.208885679271207,
+        "bias": 11.881481896477966,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 44,
+            "fp": 194,
+            "fn": 1,
+            "tn": 82
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "tn": 310
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 1,
+        "observed_days": 320,
+        "outside_window": 1,
+        "missing_forecast": 0,
+        "n": 320,
+        "mae": 12.65062927203667,
+        "bias": 12.316440418693965,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 42,
+            "fp": 206,
+            "fn": 3,
+            "tn": 69
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 1,
+            "tn": 305
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 2,
+        "observed_days": 319,
+        "outside_window": 2,
+        "missing_forecast": 0,
+        "n": 319,
+        "mae": 12.470503245733761,
+        "bias": 12.046462676776033,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 41,
+            "fp": 202,
+            "fn": 4,
+            "tn": 72
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 1,
+            "tn": 304
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 3,
+        "observed_days": 318,
+        "outside_window": 3,
+        "missing_forecast": 0,
+        "n": 318,
+        "mae": 12.435008675279507,
+        "bias": 11.790664704586806,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 41,
+            "fp": 196,
+            "fn": 4,
+            "tn": 77
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 1,
+            "tn": 301
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 4,
+        "observed_days": 317,
+        "outside_window": 4,
+        "missing_forecast": 0,
+        "n": 317,
+        "mae": 12.709153698349878,
+        "bias": 12.161197999288685,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 42,
+            "fp": 192,
+            "fn": 3,
+            "tn": 80
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 17,
+            "fn": 1,
+            "tn": 299
+          }
+        ]
+      }
+    ],
+    "-3": [
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 0,
+        "observed_days": 321,
+        "outside_window": 0,
+        "missing_forecast": 0,
+        "n": 321,
+        "mae": 12.191471948617608,
+        "bias": 11.865492451278179,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 42,
+            "fp": 195,
+            "fn": 3,
+            "tn": 81
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 1,
+            "tn": 310
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 1,
+        "observed_days": 320,
+        "outside_window": 1,
+        "missing_forecast": 0,
+        "n": 320,
+        "mae": 12.631242713042043,
+        "bias": 12.296877269776889,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 41,
+            "fp": 207,
+            "fn": 4,
+            "tn": 68
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 1,
+            "tn": 305
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 2,
+        "observed_days": 319,
+        "outside_window": 2,
+        "missing_forecast": 0,
+        "n": 319,
+        "mae": 12.483686681197922,
+        "bias": 12.0437872357174,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 40,
+            "fp": 203,
+            "fn": 5,
+            "tn": 71
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 14,
+            "fn": 1,
+            "tn": 304
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 3,
+        "observed_days": 318,
+        "outside_window": 3,
+        "missing_forecast": 0,
+        "n": 318,
+        "mae": 12.415040128003884,
+        "bias": 11.803635314316635,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 40,
+            "fp": 198,
+            "fn": 5,
+            "tn": 75
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 16,
+            "fn": 1,
+            "tn": 301
+          }
+        ]
+      },
+      {
+        "municipality": "3304557",
+        "health_region_code": "33005",
+        "station": "383",
+        "lead_day": 4,
+        "observed_days": 317,
+        "outside_window": 4,
+        "missing_forecast": 0,
+        "n": 317,
+        "mae": 12.666346145678903,
+        "bias": 12.137556897703115,
+        "events": [
+          {
+            "threshold": 15.0,
+            "tp": 40,
+            "fp": 194,
+            "fn": 5,
+            "tn": 78
+          },
+          {
+            "threshold": 35.0,
+            "tp": 0,
+            "fp": 17,
+            "fn": 1,
+            "tn": 299
+          }
+        ]
+      }
+    ]
+  },
+  "inputs": {
+    "monitorar_zip_sha256": "5a19031caf1c989286ed4fa49f62b1dab2ce2ae6a19200c731d60ebcfee7b010",
+    "cams_forecast_sha256": "31e9bdd6d01292fdb56970ea8f19f2bd20015714b58cd9d6a6c5483d0bbcf3d9",
+    "territory_sha256": "9bd65868d27139030df35e1c570b8008cbdf44469b3068fdc68d4478070f33db"
+  }
+}
