@@ -157,7 +157,7 @@ O último resultado da atualização fica em `data/marts/admissions-pilot/sih-re
 
 #### Execução no GitHub Actions
 
-A execução regular roda no workflow `admissions-pilot.yml` em `main`. A emissão e a conferência rodam juntas às 6h07, e a busca de novas competências do SIH roda às segundas-feiras às 2h11, no horário de Brasília. Os horários do GitHub Actions são previstos e o início pode atrasar. O agendamento local foi desativado. O computador pode continuar sendo usado para estudos separados.
+O workflow `admissions-pilot.yml` em `main` executa a emissão às 6h07 a partir do Cloudflare. A busca de novas competências do SIH roda às segundas-feiras às 2h11 e a operação `watch` das 12h20 verifica a emissão do dia. Os horários são de Brasília.
 
 O bucket R2 privado `folego-admissions-pilot` guarda o histórico de emissões, o mart certificado com o manifesto e as versões congeladas. As partições do SIH usadas para reconstruir o mart são guardadas em arquivos criptografados por lado cliente. Cada execução restaura o estado por SHA-256 em um runner novo. A atualização do índice é a última escrita da execução. O backup original é mantido no prefixo `backups/`, e o workflow trabalha no prefixo `pilot-v1/`.
 
@@ -168,3 +168,10 @@ Para verificar a leitura no runner, executar o workflow manualmente com `operati
 O resumo de uma execução diária ou semanal no GitHub Actions mostra a data da última emissão gravada, o corte certificado do SIH, a frequência de emissões perdidas ou atrasadas e o armazenamento estimado nos buckets do projeto. O resumo usa indicadores operacionais. As estimativas e as métricas por região permanecem no R2 privado.
 
 Todos os dias às 7h37, no horário de Brasília, a operação `confirm` do GitHub Actions procura o registro da primeira emissão inédita gerada pelo agendamento. O workflow grava esse registro somente quando a execução diária foi disparada pelo cron e a data ainda não constava no R2. A conferência relê o arquivo por SHA-256 e aponta para a execução de origem no resumo, usando somente a data e o link. Pode ser iniciada manualmente com `operation=confirm`.
+
+
+#### Disparo diário pelo Cloudflare Workers
+
+O Worker `folego-admissions-confirm` chama o workflow no GitHub Actions com `operation=daily` às 6h07 de Brasília (`7 9 * * *` UTC) e com `operation=confirm` às 7h37 (`37 10 * * *` UTC). A confirmação das 7h37 relê o registro histórico da primeira emissão. A operação `watch` verifica a emissão do próprio dia. O GitHub registra os disparos do Worker como `workflow_dispatch`. Confira a operação e o ID da execução nos logs do Worker. [Código e configuração](../infra/cloudflare/admissions-confirm/) · [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+
+As URLs públicas e de prévia do Worker ficam desativadas. O único segredo do Worker é `GITHUB_ACTIONS_TOKEN`, um token do GitHub restrito ao repositório `civisbr/folego` com permissão **Actions: Read and write**. O executor e as credenciais do R2 permanecem no GitHub Actions. [Permissão de disparo no GitHub](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event)

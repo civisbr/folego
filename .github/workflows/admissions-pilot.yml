@@ -3,7 +3,6 @@ run-name: Private admissions pilot (${{ inputs.operation || 'scheduled' }})
 on:
   schedule:
     - cron: "11 5 * * 1" # 02:11 Brasília
-    - cron: "7 9 * * *" # 06:07 Brasília
     - cron: "37 10 * * *" # 07:37 Brasília
     - cron: "20 15 * * *" # 12:20 Brasília
   workflow_dispatch:
@@ -42,7 +41,6 @@ jobs:
           if [[ -z "$PILOT_OPERATION" ]]; then
             case "$PILOT_SCHEDULE" in
               '11 5 * * 1') PILOT_OPERATION=weekly ;;
-              '7 9 * * *') PILOT_OPERATION=daily ;;
               '37 10 * * *') PILOT_OPERATION=confirm ;;
               '20 15 * * *') PILOT_OPERATION=watch ;;
               *) printf '%s\n' 'Unknown pilot schedule'; exit 1 ;;
