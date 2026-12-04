@@ -1,0 +1,202 @@
+{
+  "source": "https://services1.arcgis.com/OlP4dGNtIcnD3RYf/arcgis/rest/services/Qualidade_do_ar_dados_horarios_2011_2018/FeatureServer/2/query",
+  "station": {
+    "name": "Irajá",
+    "codnum": 5,
+    "municipal_code": "IR"
+  },
+  "mode": "retrospective_research",
+  "training_start": "2024-01-01",
+  "holdout_start": "2025-01-01",
+  "holdout_end_exclusive": "2026-04-01",
+  "source_timestamp_first_as_encoded": "2024-01-01T00:30:00+00:00",
+  "source_timestamp_last_as_encoded": "2026-03-31T23:30:00+00:00",
+  "source_rows": 18084,
+  "normalized_rows_sha256": "1ffa61da2c7796a5c6f5e382d0bf014c7973c0fe416e237ce24fd14b74d3a29c",
+  "morning_hours": [
+    7,
+    8,
+    9
+  ],
+  "afternoon_hours": [
+    13,
+    14,
+    15
+  ],
+  "switch_margin_ug_m3": 2.0,
+  "minimum_monthly_training_days": 7,
+  "local_clock_as_described_by_publisher": {
+    "training_paired_days": 236,
+    "monthly_rule": [
+      {
+        "month": 1,
+        "training_paired_days": 18,
+        "median_morning_minus_afternoon": 1.5,
+        "choose_afternoon": false
+      },
+      {
+        "month": 2,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": 4.666666666666667,
+        "choose_afternoon": true
+      },
+      {
+        "month": 3,
+        "training_paired_days": 18,
+        "median_morning_minus_afternoon": 0.666666666666667,
+        "choose_afternoon": false
+      },
+      {
+        "month": 4,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": 2.166666666666666,
+        "choose_afternoon": true
+      },
+      {
+        "month": 5,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": 7.166666666666666,
+        "choose_afternoon": true
+      },
+      {
+        "month": 6,
+        "training_paired_days": 17,
+        "median_morning_minus_afternoon": 17.333333333333336,
+        "choose_afternoon": true
+      },
+      {
+        "month": 7,
+        "training_paired_days": 22,
+        "median_morning_minus_afternoon": 4.166666666666667,
+        "choose_afternoon": true
+      },
+      {
+        "month": 8,
+        "training_paired_days": 22,
+        "median_morning_minus_afternoon": 12.5,
+        "choose_afternoon": true
+      },
+      {
+        "month": 9,
+        "training_paired_days": 19,
+        "median_morning_minus_afternoon": 5.333333333333334,
+        "choose_afternoon": true
+      },
+      {
+        "month": 10,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": 1.0,
+        "choose_afternoon": false
+      },
+      {
+        "month": 11,
+        "training_paired_days": 18,
+        "median_morning_minus_afternoon": 1.6666666666666674,
+        "choose_afternoon": false
+      },
+      {
+        "month": 12,
+        "training_paired_days": 22,
+        "median_morning_minus_afternoon": 1.8333333333333333,
+        "choose_afternoon": false
+      }
+    ],
+    "eligible_weekdays": 325,
+    "paired_days": 276,
+    "days_without_monthly_rule": 0,
+    "changes": 141,
+    "improved_changes": 99,
+    "worse_changes": 37,
+    "equal_changes": 5,
+    "mean_reduction_vs_morning": 3.178743961352657,
+    "always_afternoon_mean_reduction_vs_morning": 4.24054347826087,
+    "oracle_mean_reduction_vs_morning": 5.3393719806763285
+  },
+  "utc_to_local_sensitivity": {
+    "training_paired_days": 229,
+    "monthly_rule": [
+      {
+        "month": 1,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": 0.33333333333333337,
+        "choose_afternoon": false
+      },
+      {
+        "month": 2,
+        "training_paired_days": 19,
+        "median_morning_minus_afternoon": 3.666666666666666,
+        "choose_afternoon": true
+      },
+      {
+        "month": 3,
+        "training_paired_days": 18,
+        "median_morning_minus_afternoon": -1.1666666666666665,
+        "choose_afternoon": false
+      },
+      {
+        "month": 4,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": 1.5,
+        "choose_afternoon": false
+      },
+      {
+        "month": 5,
+        "training_paired_days": 19,
+        "median_morning_minus_afternoon": 0.666666666666667,
+        "choose_afternoon": false
+      },
+      {
+        "month": 6,
+        "training_paired_days": 16,
+        "median_morning_minus_afternoon": 3.1666666666666656,
+        "choose_afternoon": true
+      },
+      {
+        "month": 7,
+        "training_paired_days": 21,
+        "median_morning_minus_afternoon": 3.333333333333333,
+        "choose_afternoon": true
+      },
+      {
+        "month": 8,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": -0.3333333333333328,
+        "choose_afternoon": false
+      },
+      {
+        "month": 9,
+        "training_paired_days": 18,
+        "median_morning_minus_afternoon": -2.499999999999999,
+        "choose_afternoon": false
+      },
+      {
+        "month": 10,
+        "training_paired_days": 20,
+        "median_morning_minus_afternoon": -0.6666666666666661,
+        "choose_afternoon": false
+      },
+      {
+        "month": 11,
+        "training_paired_days": 17,
+        "median_morning_minus_afternoon": 0,
+        "choose_afternoon": false
+      },
+      {
+        "month": 12,
+        "training_paired_days": 21,
+        "median_morning_minus_afternoon": 2.000000000000001,
+        "choose_afternoon": true
+      }
+    ],
+    "eligible_weekdays": 325,
+    "paired_days": 271,
+    "days_without_monthly_rule": 0,
+    "changes": 90,
+    "improved_changes": 56,
+    "worse_changes": 33,
+    "equal_changes": 1,
+    "mean_reduction_vs_morning": 0.8031980319803197,
+    "always_afternoon_mean_reduction_vs_morning": 1.7515375153751538,
+    "oracle_mean_reduction_vs_morning": 3.046740467404674
+  }
+}
