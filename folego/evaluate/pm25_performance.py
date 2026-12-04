@@ -125,7 +125,8 @@ def export(archive: Path, forecast: Path, output: Path, *, point: Path | None = 
             }
         )
     report = {
-        "mode": "historical_research",
+        "mode": "research",
+        "validated": False,
         "sources": {
             "monitorar_sha256": sha256_file(archive),
             "regional_sha256": sha256_file(forecast),

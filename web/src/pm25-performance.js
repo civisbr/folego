@@ -58,7 +58,8 @@ export function renderPerformance(section, report) {
     values.length === 5 &&
     values.every((value) => value === null || number(value));
   if (
-    report?.mode !== "historical_research" ||
+    report?.mode !== "research" ||
+    report.validated !== false ||
     !Array.isArray(report.stations) ||
     report.stations.length !== Object.keys(stations).length ||
     new Set(report.stations.map((station) => station?.id)).size !==

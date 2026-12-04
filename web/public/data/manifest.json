@@ -67,6 +67,13 @@
       "provenance": "Totais nacionais de cinco dias das 439 regiões. Hashes dos insumos e do código no próprio arquivo.",
       "mode": "research",
       "validated": false
+    },
+    "pm25-performance.json": {
+      "schema": "schema.json#/$defs/pm25Performance",
+      "source": "MonitorAr e previsões Copernicus/CAMS de 2025.",
+      "provenance": "Séries ambientais diárias por estação e antecedência, com hashes dos insumos.",
+      "mode": "research",
+      "validated": false
     }
   }
 }
