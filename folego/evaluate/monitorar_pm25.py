@@ -48,7 +48,12 @@ class DailyObservation(NamedTuple):
     hours: int
 
 
-def read_monitorar(archive: Path) -> Iterator[HourlyObservation]:
+def read_monitorar(
+    archive: Path,
+    *,
+    municipalities: tuple[str, ...] = MUNICIPALITIES,
+    require_validation_flag: bool = False,
+) -> Iterator[HourlyObservation]:
     """Read the official 2025 ZIP in place, retaining only the declared pilot municipalities."""
     with ZipFile(archive) as zipped:
         [member] = [entry for entry in zipped.namelist() if entry.lower().endswith(".csv")]
@@ -68,10 +73,10 @@ def read_monitorar(archive: Path) -> Iterator[HourlyObservation]:
                     row[index] for index in columns
                 )
                 if (
-                    municipality not in MUNICIPALITIES
+                    municipality not in municipalities
                     or pollutant != "MP2,5"
                     or state != "VA"
-                    or flag not in ("", "V")
+                    or flag not in (("V",) if require_validation_flag else ("", "V"))
                     or not station
                     or not value
                 ):

@@ -39,3 +39,24 @@ OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=1 uv run --frozen python -m folego.eva
   --monitorar /caminho/dados_monitorar_2025.zip \
   --forecast /caminho/pm25-forecast-daily.parquet
 ```
+
+## Comparador de estação e célula CAMS
+
+A [página de desempenho](https://civisbr.github.io/folego/#desempenho-pm25) permite filtrar estação, mês, antecedência e limiar. A previsão regional tem um resultado com todos os pares disponíveis. Em Irajá, as duas linhas adicionais usam o mesmo conjunto de dias com medição e ambas as previsões, para comparar as escalas sem mudar a amostra.
+
+Para Irajá, usamos a célula CAMS mais próxima de −22,902778°, −43,2075° no recorte de 1º a 31 de julho de 2025. A célula ficou centrada em −22,8°, −43,2°. A requisição ao ADS usou área norte/oeste/sul/leste `[-22.4, -43.8, -23.4, -42.8]`, rodada 00 UTC e passos de 3 a 120 horas, de três em três horas. O agregador usa as mesmas médias diárias UTC−3 da previsão regional. O arquivo de grade tem SHA‑256 `b07a8c668109a0e60fb0cebd31423bf24d0b53b1c8f792e5fc47ed3b17535b47`.
+
+Em 31 dias comuns no D0 de julho, o erro absoluto médio foi **12,41 µg/m³** para a média regional e **12,82 µg/m³** para a célula. Os vieses foram +10,55 e +10,41 µg/m³, respectivamente. O recorte não mostrou melhora do erro absoluto médio ao aproximar a previsão da estação.
+
+A segunda etapa examinou o arquivo nacional de 2025 para estações em UFs no fuso UTC−3, exigindo código de validação explícito `V` além do status `VA`. Para limitar o primeiro comparador, selecionamos as estações com mais dias elegíveis nas duas primeiras UFs distintas do ranking de cobertura. A seleção usou somente a cobertura antes de parear as previsões. A estação CIC em Curitiba (126593, região 41002) teve 335 dias elegíveis. Leandrinho em Dias d’Ávila (188, região 29004) teve 317. O erro absoluto médio D0 foi de 3,36 e 3,04 µg/m³, respectivamente. A marcação consta da exportação nacional e não certifica o conjunto completo junto aos operadores. A referência horária também requer confirmação. A camada pública de MP2,5 do QUALAR oferece as últimas 48 horas e o serviço histórico consultado exige autenticação. [Camada pública da CETESB](https://arcgis.cetesb.sp.gov.br/server/rest/services/QUALAR/CETESB_QUALAR/MapServer/2) · [Acesso ao QUALAR](https://qualar.cetesb.sp.gov.br/qualar/)
+
+O [JSON do painel](../web/public/data/pm25-performance.json) contém somente médias diárias ambientais e a identificação pública das estações. Reproduza com:
+
+```sh
+OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=1 uv run --frozen --extra climate \
+  python -m folego.evaluate.pm25_performance \
+  --monitorar /caminho/dados_monitorar_2025.zip \
+  --forecast /caminho/pm25-forecast-daily.parquet \
+  --point /caminho/cams-iraja-julho-2025.zip \
+  --output web/public/data/pm25-performance.json
+```

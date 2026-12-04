@@ -1548,3 +1548,69 @@ path.study-merra2 {
 .admissions-reading + h3 {
   margin-block-start: 1.5rem;
 }
+
+#pm25-performance .admissions-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.pm25-performance-chart {
+  cursor: default;
+}
+
+.pm25-performance-chart path,
+.pm25-performance-chart line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.pm25-series-observed {
+  --line: #193f32;
+}
+
+.pm25-series-regional {
+  --line: #a84019;
+  stroke-dasharray: 5 3;
+}
+
+.pm25-series-cell {
+  --line: #395591;
+  stroke-dasharray: 2 3;
+}
+
+.pm25-performance-legend .pm25-series-regional {
+  border-top-style: dashed;
+}
+
+.pm25-performance-legend .pm25-series-cell {
+  border-top-style: dotted;
+}
+
+.pm25-performance-legend [hidden] {
+  display: none;
+}
+
+.pm25-performance-grid {
+  --line: #c3cec3;
+}
+
+.pm25-performance-limit {
+  --line: #758074;
+  stroke-dasharray: 3 3;
+}
+
+.pm25-performance-marker {
+  --line: #4d534e;
+}
+
+.pm25-performance-chart text {
+  fill: #3e493f;
+  font-size: 13px;
+}
+
+#pm25-performance-reading {
+  margin-block: 1rem;
+}
