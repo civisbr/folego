@@ -60,3 +60,5 @@ OPENBLAS_NUM_THREADS=1 POLARS_MAX_THREADS=1 uv run --frozen --extra climate \
   --point /caminho/cams-iraja-julho-2025.zip \
   --output web/public/data/pm25-performance.json
 ```
+
+O [estudo de escolha por turno em Irajá](estudo-pm25-turnos-iraja.md) avalia a cobertura horária municipal e uma regra de calendário fora da amostra.
