@@ -28,6 +28,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - run: node --test infra/cloudflare/curitiba-pm25-prospective/worker.test.mjs
       - run: npm ci
         working-directory: web
       - run: npx playwright install --with-deps chromium
