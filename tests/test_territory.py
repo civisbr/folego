@@ -53,6 +53,7 @@ def test_public_assets_contain_only_real_research_and_territory():
     root = Path("web/public/data")
     assert {path.name for path in root.iterdir()} == {
         "pm25-forecast.json",
+        "pm25-performance.json",
         "study.json",
         "backtest.json",
         "admissions-history.json",
@@ -69,6 +70,7 @@ def test_public_assets_contain_only_real_research_and_territory():
     validator = public_validator()
     for filename, definition in [
         ("pm25-forecast.json", "pm25Forecast"),
+        ("pm25-performance.json", "pm25Performance"),
         ("study.json", "study"),
         ("backtest.json", "admissionsBacktest"),
         ("admissions-history.json", "admissionsHistory"),

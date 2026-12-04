@@ -1,6 +1,7 @@
 import "./style.css";
 import { renderStudy, studyPage } from "./study.js";
 import { researchPage } from "./research.js";
+import { performancePage, renderPerformance } from "./pm25-performance.js";
 import { renderAdmissionsHistory } from "./admissions-history.js";
 import { renderBacktest, backtestPage } from "./backtest.js";
 import { forecastView, dayLabel, f1, GUIDELINE, qualityText } from "./pm25.js";
@@ -388,6 +389,7 @@ const repo = "https://github.com/civisbr/folego/blob/main/docs/";
 const pages = {
   estudo: studyPage,
   pesquisas: researchPage,
+  "desempenho-pm25": performancePage,
   avaliacao: backtestPage,
   "como-funciona": () =>
     `<div class="eyebrow">METODOLOGIA E LIMITAÇÕES</div><h1>Exposição e associação com a saúde.</h1><h2>Previsão de PM2,5</h2><p>O painel mostra o PM2,5 total previsto pelo Copernicus/CAMS, ponderado pela população WorldPop 2020 em cada região de saúde. Cada média diária segue o dia local UTC−3; Fernando de Noronha é encaixado na célula mais próxima da grade. Dias passados são ocultados e rodadas antigas recebem aviso.</p><h2>Estudo de associação</h2><p>Modelos quasi-Poisson por região relacionam o PM2,5 às internações do SIH/SUS, com defasagens de 0 a 7 dias e ajuste por meteorologia, sazonalidade e outros confundidores. Uma meta-análise de efeitos aleatórios combina as estimativas de 413 regiões.</p><h2>Por que não prevemos internações</h2><p>Nos backtests nacionais de 2019 a 2025, acrescentar o PM2,5 observado ou previsto não melhorou a previsão de internações. A razão de MAE com/sem PM2,5 ficou entre 1,001 e 1,007, com detecção semelhante dos picos. Associação não garante capacidade de prever. Por isso o site publica exposição e associação, sem previsão de internações ou pagamentos. <a href="#avaliacao">Confira os erros históricos e os limites da previsão de internações.</a></p><h2>Limitações</h2><ul><li>PM2,5 total não é só fumaça de queimadas.</li><li>Dados ecológicos descrevem associações populacionais e não certificam causalidade individual.</li><li>A previsão subestima a época de queimadas; os valores indicam tendências, não medições locais.</li><li>O SIH cobre internações financiadas pelo SUS, sem toda a saúde suplementar, e está sujeito a erros de registro.</li></ul><p>Consulte a <a href="${repo}methodology.md">metodologia</a> e os <a href="${repo}validation.md">resultados e critérios de validação</a>.</p>`,
@@ -454,6 +456,7 @@ function route() {
     sobre: "Sobre",
     estudo: "Estudo PM2,5",
     pesquisas: "Estudos e notebooks",
+    "desempenho-pm25": "Desempenho da previsão de PM2,5",
     avaliacao: "Avaliação de internações",
     "como-funciona": "Como funciona",
   };
@@ -461,9 +464,25 @@ function route() {
   if (!isPanel) {
     $("content-page").innerHTML = pages[key]();
     if (key === "estudo") loadStudy();
+    if (key === "desempenho-pm25") loadPerformance();
     if (key === "avaliacao") loadBacktest();
   } else if (map) requestAnimationFrame(() => map.resize());
   if (loadFailed) $("error").hidden = false;
+}
+
+let performance;
+async function loadPerformance() {
+  const section = $("pm25-performance");
+  try {
+    const candidate = performance ?? (await getJSON("pm25-performance.json"));
+    if (section === $("pm25-performance")) {
+      renderPerformance(section, candidate);
+      performance = candidate;
+    }
+  } catch {
+    if (section === $("pm25-performance"))
+      section.textContent = "Não foi possível carregar a comparação histórica.";
+  }
 }
 
 let study;
