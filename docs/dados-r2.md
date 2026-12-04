@@ -22,6 +22,10 @@ O cache MERRA-2 preserva os recortes mensais usados pelo Fôlego. Ele permite re
 
 Para trabalhar com séries por região, restaure o Parquet e seu `.parquet.source.json`. Para refazer a agregação espacial ou mudar as variáveis, confira os brutos disponíveis no inventário. A cobertura das séries agregadas pode ser maior que a cobertura dos respectivos brutos preservados.
 
+## Piloto prospectivo de PM2,5 em Curitiba
+
+O bucket privado `folego-pm25-prospective` guarda as consultas ao boletim da estação CIC em `v1/iat/` e as tentativas de emissão para o dia seguinte em `v1/d1/`. Os [procedimentos do piloto](piloto-pm25-curitiba.md) descrevem horários, chaves e critérios de avaliação. O arquivo é mantido pelo Worker do piloto.
+
 ## Como restaurar um arquivo
 
 Na interface do R2, abra o bucket ambiental e baixe `manifest-v1.json`. Objetos únicos podem ser baixados diretamente. Se uma entrada tiver várias chaves no campo `objects`, concatene-as na ordem indicada. Confira o SHA-256 do arquivo completo antes de colocá-lo no caminho do manifesto.
