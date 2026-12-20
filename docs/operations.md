@@ -52,7 +52,7 @@ O workflow `pm25.yml` roda às 11h17, 15h47 e 20h23 UTC (o GitHub atrasa ou desc
 
 - `build`, só com leitura, recebe o segredo `ADS_API_KEY`, roda `folego pm25-forecast` e entrega o JSON como artefato (retido 90 dias). `~/.cdsapirc` é gravado com permissão 600 e apagado ao fim, mesmo em falha.
 - `publish` tem permissão de escrita, mas não recebe o segredo nem instala dependências. Confere o JSON com a biblioteca padrão (data de emissão, 5 dias, as mesmas regiões do `regions.geojson`, valores entre 0 e 1.000 µg/m³), recusa o commit se qualquer outro arquivo mudou, faz commit na `main` como `github-actions[bot]` com o link da execução e dispara `ci.yml`, porque pushes feitos com o token do workflow não iniciam outros workflows.
-- `alert` abre uma issue “Daily PM2.5 forecast failed”, ou comenta na que estiver aberta, quando um dos dois falha. Feche-a quando a publicação voltar.
+- `alert` consulta a previsão no site quando um dos dois jobs falha. Se a rodada esperada ou uma mais recente já estiver no ar, a execução registra o resultado e dispensa o alerta. Se a rodada estiver atrasada ou a consulta falhar, o job abre ou atualiza a issue “Daily PM2.5 forecast failed”.
 
 O Worker privado `folego-admissions-confirm` também dispara `pm25.yml` na `main` às **8h07 de Brasília** (11h07 UTC). Ele usa o segredo `GITHUB_ACTIONS_TOKEN`, compartilhado com os disparos de internações das 6h07 e 7h37. A expressão `7 9,11 * * *` agrupa os horários com o mesmo minuto. Os agendamentos nativos do GitHub servem como retentativas. O workflow serializa as execuções e pula uma rodada já publicada. Nos logs do Worker, filtre `workflow: pm25.yml` para encontrar a aceitação do disparo e o ID da execução quando a API o retornar.
 
