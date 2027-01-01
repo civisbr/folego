@@ -56,7 +56,7 @@ jobs:
         with:
           ref: ${{ steps.runtime.outputs.ref }}
           persist-credentials: false
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # reviewed SHA
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # reviewed SHA
         with:
           enable-cache: true
       - run: uv sync --frozen --extra sih

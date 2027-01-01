@@ -46,7 +46,7 @@ jobs:
           if [ "$FORCE" != "true" ] && python3 -I -c "import json,sys; sys.exit(json.load(open('web/public/data/pm25-forecast.json'))['issued_on'] != sys.argv[1])" "$TODAY" 2>/dev/null; then
             echo "done=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.check.outputs.done != 'true'
       - run: uv sync --frozen --extra climate
         if: steps.check.outputs.done != 'true'
